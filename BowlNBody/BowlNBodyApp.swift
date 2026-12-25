@@ -33,17 +33,33 @@ struct BowlNBodyApp: App {
 struct RootView: View {
     @Query private var profiles: [Profile]
     @Query(sort: \WeightEntry.date, order: .reverse) private var weights: [WeightEntry]
+    @Query private var planDays: [PlanDay]
     @State private var editing = false
+    @State private var showTargets = false
+    @State private var timers = StepTimers()
 
     var body: some View {
         let profile = profiles.first
         let weight = weights.first
         if !editing, let profile, let result = profile.result(weightKg: weight?.kg) {
-            NavigationStack {
-                ResultScreen(profile: profile, weightKg: weight?.kg, result: result) { editing = true }
+            Group {
+                // Only ok has targets, so nobody behind a gate can reach a plan
+                if case .ok(let targets) = result, let request = profile.planRequest(targets) {
+                    MainTabs(profile: profile, request: request, startOnTargets: showTargets || planDays.isEmpty) {
+                        editing = true
+                    }
+                } else {
+                    NavigationStack {
+                        ResultScreen(profile: profile, weightKg: weight?.kg, result: result) { editing = true }
+                    }
+                }
             }
+            .environment(timers)
         } else {
-            OnboardingView(profile: profile, weight: weight, canCancel: editing) { editing = false }
+            OnboardingView(profile: profile, weight: weight, canCancel: editing) {
+                showTargets = true
+                editing = false
+            }
         }
     }
 }

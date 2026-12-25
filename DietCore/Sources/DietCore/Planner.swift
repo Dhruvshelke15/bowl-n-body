@@ -4,7 +4,7 @@
 public enum Slot: String, Codable, CaseIterable, Sendable { case breakfast, lunch, snack, dinner }
 
 // Needs Targets, which only exist when every safety gate has passed
-public struct PlanRequest: Sendable {
+public struct PlanRequest: Codable, Equatable, Sendable {
     public var targets: Targets
     public var sex: Sex
     public var goalKg: Double
@@ -34,12 +34,30 @@ public struct PlanRequest: Sendable {
     // The budget covers everyone who eats. The plan is for one person
     var weeklyBudget: Double? { monthlyBudget.map { $0 / Double(max(1, people)) * 7 / 30.4 } }
 
+    // No planned day may go under this
+    public var floor: Double { min(calorieFloor(sex), Double(targets.calories)) }
+
     public var ranges: PlanRanges {
         let target = Double(targets.calories)
         // 5 in 100 under the target must not slip below the floor
-        let low = max(0.95 * target, min(calorieFloor(sex), target))
+        let low = max(0.95 * target, floor)
         return PlanRanges(calories: low...(1.05 * target), minProtein: 0.95 * Double(targets.proteinG),
                           minFiber: 25, minFat: 0.6 * goalKg)
+    }
+
+    // Which targets these days miss. The budget is for 7 days, so it scales with the number of days
+    public func misses(_ days: [PlannedDay]) -> [Miss] {
+        let ranges = ranges
+        return Miss.allCases.filter { miss in
+            switch miss {
+            case .calories: days.contains { !ranges.calories.contains($0.macros.cal) }
+            case .protein: days.contains { $0.macros.protein < ranges.minProtein }
+            case .fiber: days.contains { $0.macros.fiber < ranges.minFiber }
+            case .fat: days.contains { $0.macros.fat < ranges.minFat }
+            case .cost:
+                days.reduce(0) { $0 + $1.cost } > (weeklyBudget ?? .infinity) * Double(days.count) / 7
+            }
+        }
     }
 }
 
@@ -50,17 +68,21 @@ public struct PlanRanges: Sendable {
     public let minFat: Double
 }
 
-public struct PlannedMeal: Equatable, Sendable {
+public struct PlannedMeal: Codable, Equatable, Sendable {
     public let slot: Slot
     public let recipeId: String?
     public let servings: Double
     public let sides: [Ingredient]
+    // Lunches and dinners with the same number are cooked together. Nil is made fresh
+    public let batch: Int?
 }
 
 public struct PlannedDay: Equatable, Sendable {
     public let meals: [PlannedMeal]
     public let macros: Macros
     public let cost: Double
+
+    public func meal(_ slot: Slot) -> PlannedMeal { meals.first { $0.slot == slot }! }
 }
 
 public enum Miss: String, CaseIterable, Sendable {
@@ -117,36 +139,41 @@ extension FoodData {
 
 // MARK: Sides
 
-// Plain foods added next to a recipe. Any one of the tools is enough. Empty means no tool is needed
-// ponytail: time to cook sides is not counted, add minutes here if people find days too long
-private struct SideFood {
+// Plain foods added next to a recipe. Any one of the tools is enough. Empty means no tool is needed.
+// Sides cook while the main dish cooks, so a day takes as long as the slower of the two
+struct SideFood {
     let id: String
     let step: Double
     let maxSteps: Int
     var tools: [String] = []
+    var minutes = 0
 }
 
 private let heat = ["stove", "microwave"]
 
-private enum Sides {
+enum Sides {
+    static func minutes(_ id: String) -> Int {
+        (mainCarbs + mainVeg + mainProtein).first { $0.id == id }?.minutes ?? 0
+    }
+
     static let mainCarbs = [
-        SideFood(id: "rice_dry", step: 25, maxSteps: 5, tools: ["stove", "microwave", "pressure_cooker"]),
-        SideFood(id: "roti_whole_wheat", step: 40, maxSteps: 4, tools: heat),
+        SideFood(id: "rice_dry", step: 25, maxSteps: 5, tools: ["stove", "microwave", "pressure_cooker"], minutes: 20),
+        SideFood(id: "roti_whole_wheat", step: 40, maxSteps: 4, tools: heat, minutes: 3),
     ]
     // Sliced bread with a curry is a last resort
     static let backupCarbs = [SideFood(id: "bread_multigrain", step: 45, maxSteps: 2)]
     static let mainVeg = [
-        SideFood(id: "mixed_veg_frozen", step: 50, maxSteps: 4, tools: heat),
-        SideFood(id: "broccoli", step: 50, maxSteps: 4, tools: heat),
-        SideFood(id: "green_beans", step: 50, maxSteps: 4, tools: heat),
-        SideFood(id: "peas_frozen", step: 50, maxSteps: 3, tools: heat),
+        SideFood(id: "mixed_veg_frozen", step: 50, maxSteps: 4, tools: heat, minutes: 5),
+        SideFood(id: "broccoli", step: 50, maxSteps: 4, tools: heat, minutes: 5),
+        SideFood(id: "green_beans", step: 50, maxSteps: 4, tools: heat, minutes: 8),
+        SideFood(id: "peas_frozen", step: 50, maxSteps: 3, tools: heat, minutes: 5),
         SideFood(id: "cabbage", step: 50, maxSteps: 4),
         SideFood(id: "cucumber", step: 50, maxSteps: 4),
         SideFood(id: "carrot", step: 50, maxSteps: 3),
     ]
     static let mainProtein = [
         SideFood(id: "greek_yogurt_nonfat", step: 50, maxSteps: 4),
-        SideFood(id: "soy_chunks_dry", step: 10, maxSteps: 4, tools: heat),
+        SideFood(id: "soy_chunks_dry", step: 10, maxSteps: 4, tools: heat, minutes: 10),
         SideFood(id: "tofu_extra_firm", step: 50, maxSteps: 4),
         SideFood(id: "black_beans_canned", step: 60, maxSteps: 3),
         SideFood(id: "tuna_light_drained", step: 56.5, maxSteps: 2),
@@ -243,7 +270,7 @@ private struct Planner {
     init(data: FoodData, request: PlanRequest, seed: UInt64) {
         self.request = request
         ranges = request.ranges
-        floor = min(calorieFloor(request.sex), Double(request.targets.calories))
+        floor = request.floor
         dailyBudget = request.weeklyBudget.map { $0 / 7 }
         rng = SplitMix(state: seed)
         foods = data.foods
@@ -286,7 +313,7 @@ private struct Planner {
         var best = score(menu, days)
         // Change one thing at a time and keep it when the week gets better
         for round in 0..<300 {
-            if round >= 40, misses(days.map(\.day)).isEmpty { break }
+            if round >= 40, request.misses(days.map(\.day)).isEmpty { break }
             guard let (next, changed) = mutate(menu) else { continue }
             var nextDays = days
             for day in changed { nextDays[day] = solve(next, day: day) }
@@ -298,7 +325,7 @@ private struct Planner {
         if week.contains(where: { $0.macros.cal < floor }) {
             return .underFloor(choices: Miss.calories.choices)
         }
-        return .week(WeekPlan(days: week, misses: misses(week)))
+        return .week(WeekPlan(days: week, misses: request.misses(week)))
     }
 
     // MARK: Menu
@@ -367,22 +394,10 @@ private struct Planner {
         return days.reduce(0) { $0 + $1.error } + 0.5 * repeats + 0.03 * Double(used.count)
     }
 
-    private func misses(_ days: [PlannedDay]) -> [Miss] {
-        Miss.allCases.filter { miss in
-            switch miss {
-            case .calories: days.contains { !ranges.calories.contains($0.macros.cal) }
-            case .protein: days.contains { $0.macros.protein < ranges.minProtein }
-            case .fiber: days.contains { $0.macros.fiber < ranges.minFiber }
-            case .fat: days.contains { $0.macros.fat < ranges.minFat }
-            case .cost: days.reduce(0) { $0 + $1.cost } > (request.weeklyBudget ?? .infinity)
-            }
-        }
-    }
-
     // MARK: One day
 
-    private func allowed(_ side: SideFood) -> Bool {
-        guard let food = foods[side.id], food.price != nil else { return false }
+    private func allowed(_ side: SideFood, within limit: Int) -> Bool {
+        guard side.minutes <= limit, let food = foods[side.id], food.price != nil else { return false }
         return food.fits(diet: request.diet, allergies: request.allergies, dislikes: request.dislikes)
             && (side.tools.isEmpty || !request.tools.isDisjoint(with: side.tools))
     }
@@ -390,14 +405,18 @@ private struct Planner {
     private func knobs(_ menu: Menu, day: Int) -> [Knob] {
         var rng = SplitMix(state: menu.sideSeeds[day])
         var result: [Knob] = []
+        let left = request.cookMinutes - minutes(menu.breakfasts[day % 2]) - minutes(menu.snacks[day % 2])
+        // No soy chunks next to a soy chunk curry
+        var inDish = [Set<String>](repeating: [], count: 4)
         func dish(_ index: Int?, _ slot: Int) {
             guard let index else { return }
+            inDish[slot] = Set(dishes[index].recipe.ingredients.map(\.foodId)).subtracting(["oil"])
             result.append(Knob(slot: slot, food: nil, step: 0.25, perStep: dishes[index].perServing * 0.25,
                                range: 3...8, count: 4))
         }
         // atLeast keeps the food on the plate even when the numbers do not need it
         func side(_ options: [SideFood], _ slot: Int, atLeast: Int = 0) {
-            guard let pick = options.filter(allowed).randomElement(using: &rng), let food = foods[pick.id] else { return }
+            guard let pick = options.filter({ allowed($0, within: left) && !inDish[slot].contains($0.id) }).randomElement(using: &rng), let food = foods[pick.id] else { return }
             result.append(Knob(slot: slot, food: pick.id, step: pick.step, perStep: Self.totals(food, pick.step),
                                range: atLeast...pick.maxSteps, count: atLeast))
         }
@@ -408,7 +427,7 @@ private struct Planner {
         side(Sides.seedsAndNuts, 0)
         for (slot, main) in [(1, menu.lunch(day)), (3, menu.dinner(day))] {
             dish(main, slot)
-            side(Sides.mainCarbs.contains(where: allowed) ? Sides.mainCarbs : Sides.backupCarbs, slot)
+            side(Sides.mainCarbs.contains(where: { allowed($0, within: left) }) ? Sides.mainCarbs : Sides.backupCarbs, slot)
             side(Sides.mainVeg, slot, atLeast: 2)
             side(Sides.mainProtein, slot)
             side(Sides.mainFat, slot)
@@ -471,6 +490,7 @@ private struct Planner {
         }
 
         let recipes: [Int?] = [menu.breakfasts[day % 2], menu.lunch(day), menu.snacks[day % 2], menu.dinner(day)]
+        let batches: [Int?] = [nil, day == 0 ? 0 : 4 + (day - 1) / 2, nil, day / 2]
         let meals = Slot.allCases.enumerated().map { index, slot in
             let mine = knobs.filter { $0.slot == index }
             return PlannedMeal(
@@ -479,7 +499,7 @@ private struct Planner {
                 sides: mine.compactMap { k in
                     guard let food = k.food, k.count > 0 else { return nil }
                     return Ingredient(foodId: food, grams: Double(k.count) * k.step)
-                })
+                }, batch: batches[index])
         }
         let macros = Macros(cal: total[0], protein: total[1], carbs: total[2], fiber: total[3], fat: total[4])
         return SolvedDay(day: PlannedDay(meals: meals, macros: macros, cost: total[5]), error: best)

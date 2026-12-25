@@ -12,6 +12,14 @@ public struct Macros: Codable, Equatable, Sendable {
     public var fiber = 0.0
     public var fat = 0.0
 
+    public init(cal: Double = 0, protein: Double = 0, carbs: Double = 0, fiber: Double = 0, fat: Double = 0) {
+        self.cal = cal
+        self.protein = protein
+        self.carbs = carbs
+        self.fiber = fiber
+        self.fat = fat
+    }
+
     // Keys as seen after snake case conversion
     enum CodingKeys: String, CodingKey {
         case cal, protein = "proteinG", carbs = "carbsG", fiber = "fiberG", fat = "fatG"
@@ -52,7 +60,7 @@ func blockedTags(_ allergies: Set<String>) -> Set<String> {
     allergies.contains("gluten") ? allergies.union(["gluten_risk"]) : allergies
 }
 
-public struct Ingredient: Decodable, Equatable, Sendable {
+public struct Ingredient: Codable, Equatable, Sendable {
     public let foodId: String
     public let grams: Double
 }

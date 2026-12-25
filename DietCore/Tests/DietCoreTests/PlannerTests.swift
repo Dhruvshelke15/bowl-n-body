@@ -105,17 +105,25 @@ private func problems(_ plan: WeekPlan, _ r: PlanRequest, _ data: FoodData) thro
     let dinners = Dictionary(grouping: plan.days.compactMap { $0.meals.last?.recipeId }) { $0 }
     if dinners.values.contains(where: { $0.count > 2 }) { found.append("dinner more than twice") }
 
-    // Cooking time counts a dish once when it repeats the day before
-    for (i, day) in plan.days.enumerated() {
-        var cooked = Set(day.meals.compactMap(\.recipeId))
-        if i > 0 {
-            let before = plan.days[i - 1].meals
-            for (now, old) in zip(day.meals, before) where now.recipeId == old.recipeId
-                && (now.slot == .lunch || now.slot == .dinner) { if let id = now.recipeId { cooked.remove(id) } }
+    // Cooking time, worked out here again. Leftovers are free and sides cook next to the main dish
+    let sideMinutes = ["rice_dry": 20, "roti_whole_wheat": 3, "mixed_veg_frozen": 5, "broccoli": 5,
+                       "green_beans": 8, "peas_frozen": 5, "soy_chunks_dry": 10]
+    var cookedBatches = Set<Int>()
+    for day in plan.days {
+        var light = 0, main = 0, side = 0
+        for meal in day.meals {
+            let minutes = meal.recipeId.map { recipes[$0]!.totalMinutes } ?? 0
+            guard let batch = meal.batch else { light += minutes; continue }
+            if cookedBatches.insert(batch).inserted { main += minutes }
+            side = max(side, meal.sides.map { sideMinutes[$0.foodId] ?? 0 }.max() ?? 0)
         }
-        // Lunch leftovers from the same day are already merged by the set
-        let minutes = cooked.reduce(0) { $0 + recipes[$1]!.totalMinutes }
-        if minutes > r.cookMinutes { found.append("time \(minutes) over \(r.cookMinutes)") }
+        if light + max(main, side) > r.cookMinutes { found.append("time over \(r.cookMinutes)") }
+    }
+    // A batch is one dish, eaten within 3 days
+    let batched = plan.days.enumerated().flatMap { i, day in day.meals.filter { $0.batch != nil }.map { (i, $0) } }
+    for (batch, meals) in Dictionary(grouping: batched, by: { $0.1.batch! }) {
+        if Set(meals.map(\.1.recipeId)).count != 1 { found.append("batch \(batch) mixes dishes") }
+        if meals.map(\.0).max()! - meals.map(\.0).min()! > 2 { found.append("batch \(batch) kept too long") }
     }
     return found
 }
@@ -134,6 +142,17 @@ private func problems(_ plan: WeekPlan, _ r: PlanRequest, _ data: FoodData) thro
         switch result {
         case .week(let plan):
             bad = (try? problems(plan, request, data)) ?? ["threw"]
+            // Swap two meals in every week. Each offer has to pass the same checks as a new plan
+            let refs = [MealRef(day: number % 7, slot: Slot.allCases[number % 4]),
+                        MealRef(day: (number / 7) % 7, slot: number % 2 == 0 ? .lunch : .dinner)]
+            for ref in refs {
+                let options = data.swaps(for: ref, in: plan.days, request: request)
+                keys.append(options.isEmpty ? "swaps none" : "swaps some")
+                for option in options {
+                    let week = WeekPlan(days: option.days, misses: request.misses(option.days))
+                    bad += ((try? problems(week, request, data)) ?? ["threw"]).map { "swap \(option.id): \($0)" }
+                }
+            }
             keys.append("\(request.diet) \(plan.misses.isEmpty ? "full" : "partial")")
             keys += plan.misses.map { "\(request.diet) missed \($0)" }
         case .tooFewRecipes: keys.append("\(request.diet) too few")
@@ -178,4 +197,38 @@ private func problems(_ plan: WeekPlan, _ r: PlanRequest, _ data: FoodData) thro
     // Hing often has wheat flour in it
     #expect(!data.recipes(diet: .jain, allergies: ["gluten"]).contains { $0.spices.contains("hing") })
     #expect(!data.recipes(diet: .jain).contains { $0.spices.contains("garlic powder") || $0.spices.contains("ginger") })
+}
+
+@Test func swapsFollowLeftoversAndKeepEatenMeals() throws {
+    let data = try loadData()
+    guard case .ok(let targets) = calculateTargets(BodyInput(
+        sex: .male, age: 26, heightCm: 168, weightKg: 75, goalWeightKg: 68, goal: .lose, activity: .light,
+        liftDays: 4)) else { Issue.record("gate"); return }
+    let request = PlanRequest(targets: targets, sex: .male, goalKg: 68, diet: .nonVegetarian, tools: Set(allTools), cookMinutes: 90)
+    guard case .week(let plan) = data.planWeek(request, seed: 5) else { Issue.record("no week"); return }
+    let cooked = MealRef(day: 2, slot: .dinner), leftover = MealRef(day: 3, slot: .dinner)
+    #expect(!plan.days.isLeftover(cooked) && plan.days.isLeftover(leftover))
+
+    // Swapping the leftover changes the cooked meal too
+    let both = try #require(data.swaps(for: leftover, in: plan.days, request: request).first)
+    #expect(both.changed == [cooked, leftover])
+    #expect(both.days[cooked].recipeId == both.meal.recipeId && !both.days.isLeftover(cooked))
+
+    // Once the first one is eaten it stays, and the new dish is cooked fresh
+    let one = try #require(data.swaps(for: leftover, in: plan.days, request: request, locked: [cooked]).first)
+    #expect(one.changed == [leftover])
+    #expect(one.days[cooked] == plan.days[cooked] && !one.days.isLeftover(leftover))
+    #expect(data.swaps(for: leftover, in: plan.days, request: request, locked: [leftover]).isEmpty)
+
+    // A tiny eaten lunch must not pull a new day under the floor
+    let tiny = PlannedMeal(slot: .lunch, recipeId: nil, servings: 0, sides: [Ingredient(foodId: "cucumber", grams: 100)], batch: 9)
+    let day = try data.keepEaten([tiny], in: plan.days[0], request: request)
+    #expect(day.meal(.lunch).sides == tiny.sides)
+    #expect(day.macros.cal >= request.floor)
+}
+
+@Test func timersReadSteps() throws {
+    #expect(timers(in: "Air fry at 380F for 20 to 22 minutes, flip halfway, then 2 minutes at 400F.") == [1200, 120])
+    #expect(timers(in: "Cook the oats for 90 seconds.") == [90])
+    #expect(timers(in: "Soak the beans 8 hours, then drain and rinse.").isEmpty)
 }

@@ -54,7 +54,7 @@ public struct BodyInput: Codable, Sendable {
     }
 }
 
-public struct Targets: Equatable, Sendable {
+public struct Targets: Codable, Equatable, Sendable {
     public let bmr: Int
     public let tdee: Int
     public let calories: Int

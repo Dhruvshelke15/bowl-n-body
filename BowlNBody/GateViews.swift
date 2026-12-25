@@ -73,41 +73,6 @@ private struct RecipeList: View {
     }
 }
 
-// Swaps are left out: some name blocked foods or mention calories
-private struct RecipeView: View {
-    let recipe: Recipe
-
-    var body: some View {
-        Page {
-            Title(recipe.name)
-            Note("Makes \(recipe.servings). Takes about \(recipe.totalMinutes) minutes.")
-            Card {
-                Text("Ingredients").font(.headline)
-                ForEach(recipe.ingredients, id: \.foodId) { item in
-                    Text("\(FoodData.bundled.foods[item.foodId]?.name ?? item.foodId): \(item.grams.formatted()) g")
-                }
-                if !recipe.spices.isEmpty { Text("Spices: \(recipe.spices.formatted(.list(type: .and)))") }
-                if !recipe.checkLabels.isEmpty {
-                    Note("Check the label on \(recipe.checkLabels.formatted(.list(type: .and))). Some brands add onion, garlic or wheat.")
-                }
-            }
-            Card {
-                Text("Steps").font(.headline)
-                ForEach(Array(recipe.steps.enumerated()), id: \.offset) { index, step in
-                    Text("\(index + 1). \(step)").fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            if !recipe.safety.isEmpty {
-                Card {
-                    Text("Food safety").font(.headline)
-                    ForEach(recipe.safety, id: \.self) { Text($0).fixedSize(horizontal: false, vertical: true) }
-                }
-            }
-        }
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
 struct HelpSheet: View {
     let canReport: Bool
     let onReport: () -> Void

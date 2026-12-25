@@ -87,6 +87,8 @@ final class NoNumbersTests: XCTestCase {
         let form = Form()
         form.finishNormally()
         form.expect("Your daily targets")
+        form.openTab("Today")
+        XCTAssertTrue(form.app.buttons["open-0-dinner"].waitForExistence(timeout: 20))
         form.tap("Help")
         form.tap("Yes, hide the numbers")
         checkScreens(form)
@@ -97,6 +99,8 @@ final class NoNumbersTests: XCTestCase {
 
     private func checkScreens(_ form: Form) {
         form.expect("We are glad you are here")
+        // No tabs means no way to reach the plan
+        XCTAssertEqual(form.app.tabBars.count, 0)
         form.expectNoWords(banned)
         form.snap("gate-no-numbers", in: self)
         form.tap("See recipes")

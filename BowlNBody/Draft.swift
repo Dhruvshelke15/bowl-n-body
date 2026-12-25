@@ -26,7 +26,8 @@ struct Draft {
     var diet: DietType?
     var allergies: Set<String> = []
     var dislikes: Set<String> = []
-    var tools: Set<String> = []
+    // Most kitchens have these. Without any tools there are too few recipes
+    var tools: Set<String> = ["stove", "microwave", "fridge"]
     var cookMinutes = 30
     var budget = ""
     var people = 1

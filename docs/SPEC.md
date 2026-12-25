@@ -127,13 +127,15 @@ Allowed protein range is 1.6 to 2.2 g per kg of goal weight when lifting, and 1.
 
 **Floor.** The calorie floor beats every other target, including budget. A week that goes under it is never shown.
 
-**Cooking time.** Breakfast, snack and one fresh main dish must fit in the daily cooking time. Sides are not counted yet.
+**Cooking time.** Breakfast, snack and one fresh main dish must fit in the daily cooking time. Sides cook next to the main dish, so a day takes as long as the slower of the two.
 
 **Variety.** The same dinner appears at most 2 times a week by default. Breakfast may repeat daily.
 
 **Batch cooking.** Cook for 2 to 3 days at a time. Mark cook days and leftover days. Leftovers last 3 to 4 days in the fridge.
 
-**Swaps.** The person can swap any meal for one with similar calories and protein. The day total updates right away.
+**Swaps.** The person can swap any meal for one with similar calories and protein. The day total updates right away. A swap follows every filter, keeps the day over the floor and changes the leftovers of the same dish too. Eaten and past meals stay.
+
+**Week.** It starts the day it is made. New answers make a new week from today and keep past days and eaten meals. `requestData` holds the answers a day was planned for, and a plan for other answers is never shown.
 
 **Low protein diets.** Vegan and Jain weeks can miss the protein target. Offer soy chunks, tofu, legumes or protein powder first.
 
@@ -268,7 +270,7 @@ Do not shame missed days. No red warnings for eating over target.
 |---|---|
 | Onboarding | One question group per page, with progress and a back button |
 | Result | Calories, protein, carbs, fiber, rough timeline, and why |
-| Today | Meals, what is left for the day, checklist |
+| Today | Meals, what is left for the day, checklist (milestone 6) |
 | Plan | The week, cook days, tap to swap |
 | Recipe | Serving stepper, grams, steps, timers, safety notes |
 | Grocery | List by aisle, checkboxes, prices, total |
@@ -286,8 +288,9 @@ Support Dynamic Type, VoiceOver and dark mode from the start.
 @Model LabValue     { kind, value, unit, date, rangeLow, rangeHigh }
 @Model WeightEntry  { date, kg }
 @Model WaistEntry   { date, cm }
-@Model PlanDay      { date, dayType, meals }
-@Model PlannedMeal  { slot, recipeId, servings, eaten, isLeftover }
+@Model PlanDay      { date, weekStart, mealsData, requestData }
+struct SavedMeal    { meal, eaten }
+struct PlannedMeal  { slot, recipeId, servings, sides, batch }
 @Model GroceryItem  { foodId, grams, packs, price, checked }
 @Model PriceOverride { foodId, packGrams, usd }
 @Model CheckEntry   { date, itemKey, done }

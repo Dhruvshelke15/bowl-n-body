@@ -39,6 +39,15 @@ import SwiftData
     }
 }
 
+extension Profile {
+    func planRequest(_ targets: Targets) -> PlanRequest? {
+        guard let sex, let goalKg, let dietType else { return nil }
+        return PlanRequest(targets: targets, sex: sex, goalKg: goalKg, diet: dietType, allergies: Set(allergies),
+                           dislikes: Set(dislikes), tools: Set(tools), cookMinutes: cookMinutes,
+                           monthlyBudget: monthlyBudget, people: people)
+    }
+}
+
 @Model final class WeightEntry {
     var date: Date
     var kg: Double
@@ -63,7 +72,7 @@ enum Store {
         values.isExcludedFromBackup = true
         try folder.setResourceValues(values)
         let config = ModelConfiguration(url: folder.appending(path: "diet.store"), cloudKitDatabase: .none)
-        return try ModelContainer(for: Profile.self, WeightEntry.self, configurations: config)
+        return try ModelContainer(for: Profile.self, WeightEntry.self, PlanDay.self, configurations: config)
     }
 }
 

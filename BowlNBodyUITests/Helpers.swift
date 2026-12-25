@@ -56,6 +56,12 @@ struct Form {
         finish()
     }
 
+    func openTab(_ name: String) { app.tabBars.buttons[name].tap() }
+
+    func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
+
+    func label(_ id: String) -> String { any(id).label }
+
     func finishNormally(yes: [String] = []) {
         start(yes: yes)
         born(year: 1996)

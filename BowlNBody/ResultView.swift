@@ -10,21 +10,10 @@ struct ResultScreen: View {
     let onEdit: () -> Void
 
     @Environment(\.modelContext) private var context
-    @State private var showHelp = false
     @State private var saveFailed = false
 
     var body: some View {
-        content
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) { Button("Edit answers", action: onEdit) }
-                ToolbarItem(placement: .topBarTrailing) { Button("Help") { showHelp = true } }
-            }
-            .sheet(isPresented: $showHelp) {
-                HelpSheet(canReport: result != .noNumbers) {
-                    change { profile.healthFlags.append(.eatingDisorderHistory) }
-                }
-            }
+        content.modifier(ProfileToolbar(profile: profile, canReport: result != .noNumbers, onEdit: onEdit))
             .alert("That could not be saved. Try again.", isPresented: $saveFailed) {}
     }
 
@@ -81,6 +70,36 @@ struct ResultScreen: View {
             context.rollback()
             saveFailed = true
         }
+    }
+}
+
+// Edit and Help sit on every main screen
+struct ProfileToolbar: ViewModifier {
+    let profile: Profile
+    let canReport: Bool
+    let onEdit: () -> Void
+
+    @Environment(\.modelContext) private var context
+    @State private var showHelp = false
+    @State private var saveFailed = false
+
+    func body(content: Content) -> some View {
+        content
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) { Button("Edit answers", action: onEdit) }
+                ToolbarItem(placement: .topBarTrailing) { Button("Help") { showHelp = true } }
+            }
+            .sheet(isPresented: $showHelp) {
+                HelpSheet(canReport: canReport) {
+                    profile.healthFlags.append(.eatingDisorderHistory)
+                    do { try context.save() } catch {
+                        context.rollback()
+                        saveFailed = true
+                    }
+                }
+            }
+            .alert("That could not be saved. Try again.", isPresented: $saveFailed) {}
     }
 }
 
