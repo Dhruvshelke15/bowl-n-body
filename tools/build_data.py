@@ -72,12 +72,19 @@ peas_frozen|Green peas, frozen|veg|77|5.2|13.6|4.5|0.4|none|340|1.20|estimate
 peanuts|Peanuts|fat|567|25.8|16.1|8.5|49.2|peanut|454|2.50|estimate
 cocoa_powder|Cocoa powder, unsweetened|pantry|228|19.6|57.9|33|13.7|none|227|3.50|estimate
 """
+# store aisle. pantry and frozen foods keep, so what is left carries into the next list
+AISLE={"Produce":"apple banana pear onion garlic tomato bell_pepper spinach broccoli carrot cucumber coriander_fresh lemon_juice coconut_grated cabbage zucchini green_beans",
+ "Meat":"chicken_breast_raw chicken_leg_bone_in chicken_boiled_meat",
+ "Dairy, eggs and tofu":"egg greek_yogurt_nonfat paneer_low_fat tofu_firm tofu_extra_firm milk_skim soy_milk cream_heavy",
+ "Bakery":"bread_multigrain roti_whole_wheat",
+ "Frozen":"chicken_breast_frozen berries_frozen mixed_veg_frozen peas_frozen"}
+AISLE={f:a for a,ids in AISLE.items() for f in ids.split()}
 foods, fi = [], {}
 for line in F.strip().splitlines():
     i,n,c,cal,p,cb,fb,ft,tags,pg,pp,src = line.split("|")
     tags = [] if tags=="none" else tags.split(",")
     d = dict(id=i,name=n,category=c,per_100g=dict(cal=float(cal),protein_g=float(p),carbs_g=float(cb),fiber_g=float(fb),fat_g=float(ft)),
-             tags=tags, price=None if src=="none" else dict(pack_g=int(pg),usd=float(pp),source=src))
+             tags=tags, aisle=AISLE.get(i,"Pantry"), keeps=AISLE.get(i,"Pantry") in ("Pantry","Frozen"), price=None if src=="none" else dict(pack_g=int(pg),usd=float(pp),source=src))
     foods.append(d); fi[i]=d
 
 BLOCK = dict(non_vegetarian=[], eggetarian=["meat","fish"], vegetarian=["meat","fish","egg"],
@@ -94,6 +101,8 @@ SP["ginger"]=["root"]; SP["garlic powder"]=["root","onion_garlic"]
 SP["hing"]=["gluten_risk"]
 # brands differ. some blends have onion, garlic or other extras so the app says to check the label
 LABEL=["garam masala","chaat masala","chicken masala","tandoori masala","hing"]
+
+assert set(AISLE)<=set(fi)
 
 GF="Cook poultry to 165F at the thickest part. Color alone is not a safe check."
 R=[]

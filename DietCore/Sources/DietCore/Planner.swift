@@ -32,7 +32,7 @@ public struct PlanRequest: Codable, Equatable, Sendable {
     }
 
     // The budget covers everyone who eats. The plan is for one person
-    var weeklyBudget: Double? { monthlyBudget.map { $0 / Double(max(1, people)) * 7 / 30.4 } }
+    public var weeklyBudget: Double? { monthlyBudget.map { $0 / Double(max(1, people)) * 7 / 30.4 } }
 
     // No planned day may go under this
     public var floor: Double { min(calorieFloor(sex), Double(targets.calories)) }
@@ -264,6 +264,8 @@ private struct Planner {
     let dailyBudget: Double?
     let foods: [String: Food]
     let dishes: [Dish]
+    let byId: [String: Recipe]
+    let people: Double
     let breakfasts, snacks, lunches, dinners: [Int]
     var rng: SplitMix
 
@@ -282,6 +284,8 @@ private struct Planner {
                 return Dish(recipe: recipe, perServing: total / Double(recipe.servings))
             }
         let dishes = self.dishes
+        byId = Dictionary(uniqueKeysWithValues: dishes.map { ($0.recipe.id, $0.recipe) })
+        people = Double(max(1, request.people))
         func pool(_ slot: Slot) -> [Int] {
             dishes.indices.filter { dishes[$0].recipe.slots.contains(slot.rawValue) }
         }
@@ -312,8 +316,7 @@ private struct Planner {
         var days = (0..<7).map { solve(menu, day: $0) }
         var best = score(menu, days)
         // Change one thing at a time and keep it when the week gets better
-        for round in 0..<300 {
-            if round >= 40, request.misses(days.map(\.day)).isEmpty { break }
+        for _ in 0..<300 {
             guard let (next, changed) = mutate(menu) else { continue }
             var nextDays = days
             for day in changed { nextDays[day] = solve(next, day: day) }
@@ -372,7 +375,8 @@ private struct Planner {
             changed = i == 3 ? [6] : [i * 2, i * 2 + 1]
         default:
             let day = Int.random(in: 0..<7, using: &rng)
-            menu.sideSeeds[day] = rng.next()
+            // Often copy the sides of another day, so fewer foods have to be bought
+            menu.sideSeeds[day] = Bool.random(using: &rng) ? menu.sideSeeds.randomElement(using: &rng)! : rng.next()
             changed = [day]
         }
         return fitsTime(menu) ? (menu, changed) : nil
@@ -382,16 +386,21 @@ private struct Planner {
     private func score(_ menu: Menu, _ days: [SolvedDay]) -> Double {
         let mains = menu.lunches + menu.dinners
         let repeats = Double(mains.count - Set(mains).count)
-        var used = Set<String>()
-        for day in days {
-            for meal in day.day.meals {
-                used.formUnion(meal.sides.map(\.foodId))
-                if let id = meal.recipeId, let dish = dishes.first(where: { $0.recipe.id == id }) {
-                    used.formUnion(dish.recipe.ingredients.map(\.foodId))
-                }
+        // What the week costs at the store in whole packs. This keeps the list short and wastes less
+        var grams: [String: Double] = [:]
+        for meal in days.flatMap(\.day.meals) {
+            for side in meal.sides { grams[side.foodId, default: 0] += side.grams }
+            guard let dish = meal.recipeId.flatMap({ byId[$0] }) else { continue }
+            for item in dish.ingredients {
+                grams[item.foodId, default: 0] += item.grams * meal.servings / Double(dish.servings)
             }
         }
-        return days.reduce(0) { $0 + $1.error } + 0.5 * repeats + 0.03 * Double(used.count)
+        // Sorted, so adding up gives the same total on every run
+        let store = grams.sorted { $0.key < $1.key }.reduce(0.0) { sum, item in
+            guard let price = foods[item.key]?.price else { return sum }
+            return sum + (item.value * people / Double(price.packG)).rounded(.up) * price.usd / people
+        }
+        return days.reduce(0) { $0 + $1.error } + 0.5 * repeats + 0.1 * store
     }
 
     // MARK: One day

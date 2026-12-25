@@ -2,17 +2,19 @@ import DietCore
 import SwiftData
 import SwiftUI
 
-// Today, Plan and Targets. Only opened when every safety gate has passed
+// Today, Plan, Grocery and Targets. Only opened when every safety gate has passed
 struct MainTabs: View {
     let profile: Profile
     let request: PlanRequest
     let onEdit: () -> Void
 
-    private enum Tab { case today, plan, targets }
+    private enum Tab { case today, plan, grocery, targets }
 
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
     @Query private var all: [PlanDay]
+    @Query private var prices: [PriceOverride]
+    @Query private var groceries: [GroceryItem]
     @State private var tab: Tab
     @State private var today = Day.today
     @State private var problem: PlanResult?
@@ -25,9 +27,14 @@ struct MainTabs: View {
         _tab = State(initialValue: startOnTargets ? .targets : .today)
     }
 
+    private var data: FoodData {
+        FoodData.bundled.with(prices: Dictionary(
+            prices.map { ($0.foodId, Price(packG: $0.packG, usd: $0.usd)) }, uniquingKeysWith: { a, _ in a }))
+    }
+
     // A plan made for other answers is never shown
     private var week: Week? {
-        guard let week = Week(all, today: today), week.saved[week.todayIndex].request == request else { return nil }
+        guard let week = Week(all, today: today, data: data), week.saved[week.todayIndex].request == request else { return nil }
         return week
     }
 
@@ -48,6 +55,13 @@ struct MainTabs: View {
                 } else { noPlan }
             }
             .tabItem { Label("Plan", systemImage: "calendar") }.tag(Tab.plan)
+            screen {
+                if let week {
+                    GroceryView(week: week, request: request, prices: prices,
+                                items: groceries.filter { $0.weekStart == week.saved[0].weekStart })
+                } else { noPlan }
+            }
+            .tabItem { Label("Grocery", systemImage: "cart") }.tag(Tab.grocery)
             NavigationStack {
                 ResultScreen(profile: profile, weightKg: nil, result: .ok(request.targets), onEdit: onEdit)
             }
@@ -70,14 +84,14 @@ struct MainTabs: View {
     }
 
     private func makePlan(seed: UInt64) async {
-        let request = request
-        let result = await Task.detached { FoodData.bundled.planWeek(request, seed: seed) }.value
+        let request = request, data = data
+        let result = await Task.detached { data.planWeek(request, seed: seed) }.value
         // The answers may have changed while this ran
         guard !Task.isCancelled, request == self.request else { return }
         var plan: WeekPlan?
         if case .week(let found) = result { plan = found }
         problem = plan == nil ? result : nil
-        do { try Week.replace(all, with: plan, request: request, today: today, in: context) } catch { failed = true }
+        do { try Week.replace(all, with: plan, request: request, today: today, groceries: groceries, in: context) } catch { failed = true }
     }
 
     @ViewBuilder private var noPlan: some View {
@@ -316,7 +330,7 @@ private struct SwapSheet: View {
             .toolbar { Button("Cancel") { dismiss() } }
         }
         .onAppear {
-            options = FoodData.bundled.swaps(for: ref, in: week.days, request: request, locked: week.locked)
+            options = week.data.swaps(for: ref, in: week.days, request: request, locked: week.locked)
         }
         .alert("That could not be saved. Try again.", isPresented: $failed) {}
     }

@@ -125,6 +125,8 @@ Allowed protein range is 1.6 to 2.2 g per kg of goal weight when lifting, and 1.
 
 **Real meals.** Lunch and dinner get at least 100 g of vegetables on the side, and the snack gets fruit. Curries go with rice or roti before bread. Bread stays at 2 slices a meal. No recipe goes under three quarters of a serving.
 
+**Store bill.** Weeks are also scored by what they cost in whole packs, so days share ingredients and less food is wasted.
+
 **Floor.** The calorie floor beats every other target, including budget. A week that goes under it is never shown.
 
 **Cooking time.** Breakfast, snack and one fresh main dish must fit in the daily cooking time. Sides cook next to the main dish, so a day takes as long as the slower of the two.
@@ -224,6 +226,8 @@ Typed in by hand and always optional. Labs differ, so use the range printed on t
 - Add up ingredient grams for the week or month, then turn them into packs to buy.
 - Carry leftovers of dry goods into the next list.
 - Show cost by food used and cost at checkout. They differ in the first month.
+- The list covers one planned week and everyone who eats. It assumes they eat the same amounts.
+- Pantry and frozen foods carry over (`keeps` in `foods.json`). Fresh food only carries over when a week is remade before it ends.
 - Every price can be edited. Local prices vary a lot, and a real user found apples at more than twice the first estimate.
 - `price.source` says where a price came from. `walmart_listing` and `user_seen` are from late 2026, `sale_price` was a sale, and `estimate` is a guess.
 - When over budget, swap in this order. Fresh berries and pears, bottled water, chicken breast to leg quarters, fresh veg to frozen, whey to eggs or legumes.
@@ -291,8 +295,8 @@ Support Dynamic Type, VoiceOver and dark mode from the start.
 @Model PlanDay      { date, weekStart, mealsData, requestData }
 struct SavedMeal    { meal, eaten }
 struct PlannedMeal  { slot, recipeId, servings, sides, batch }
-@Model GroceryItem  { foodId, grams, packs, price, checked }
-@Model PriceOverride { foodId, packGrams, usd }
+@Model GroceryItem  { foodId, weekStart, atHome, bought }
+@Model PriceOverride { foodId, packG, usd }
 @Model CheckEntry   { date, itemKey, done }
 struct Macros       { cal, protein, carbs, fiber, fat }
 ```

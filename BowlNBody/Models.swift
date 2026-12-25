@@ -72,7 +72,8 @@ enum Store {
         values.isExcludedFromBackup = true
         try folder.setResourceValues(values)
         let config = ModelConfiguration(url: folder.appending(path: "diet.store"), cloudKitDatabase: .none)
-        return try ModelContainer(for: Profile.self, WeightEntry.self, PlanDay.self, configurations: config)
+        return try ModelContainer(for: Profile.self, WeightEntry.self, PlanDay.self,
+                                  PriceOverride.self, GroceryItem.self, configurations: config)
     }
 }
 

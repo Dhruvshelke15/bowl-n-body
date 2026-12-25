@@ -27,6 +27,35 @@ struct SavedMeal: Codable, Equatable {
     var request: PlanRequest? { try? JSONDecoder().decode(PlanRequest.self, from: requestData) }
 }
 
+// What the person has of one food in the current week, in grams
+@Model final class GroceryItem {
+    var foodId: String
+    var weekStart: Int
+    var atHome: Double
+    var bought: Double
+
+    init(foodId: String, weekStart: Int, atHome: Double = 0, bought: Double = 0) {
+        self.foodId = foodId
+        self.weekStart = weekStart
+        self.atHome = atHome
+        self.bought = bought
+    }
+
+    var stock: Stock { Stock(atHome: atHome, bought: bought) }
+}
+
+@Model final class PriceOverride {
+    @Attribute(.unique) var foodId: String
+    var packG: Int
+    var usd: Double
+
+    init(foodId: String, packG: Int, usd: Double) {
+        self.foodId = foodId
+        self.packG = packG
+        self.usd = usd
+    }
+}
+
 enum Day {
     private static let calendar = Calendar(identifier: .gregorian)
 
@@ -67,15 +96,18 @@ struct Week {
     let days: [PlannedDay]
     let today: Int
     let todayIndex: Int
+    // Foods and recipes with the person's own prices
+    let data: FoodData
 
-    init?(_ all: [PlanDay], today: Int) {
+    init?(_ all: [PlanDay], today: Int, data: FoodData) {
         guard let current = all.first(where: { $0.date == today }) else { return nil }
         saved = all.filter { $0.weekStart == current.weekStart }.sorted { $0.date < $1.date }
         meals = saved.map(\.meals)
-        let days = meals.compactMap { try? FoodData.bundled.plannedDay($0.map(\.meal)) }
+        let days = meals.compactMap { try? data.plannedDay($0.map(\.meal)) }
         // Never show half a plan if something could not be read
         guard days.count == saved.count, meals.allSatisfy({ $0.count == 4 }) else { return nil }
         self.days = days
+        self.data = data
         self.today = today
         todayIndex = saved.firstIndex { $0.date == today }!
     }
@@ -110,11 +142,12 @@ struct Week {
 
     // Swaps in a new week from today. Past days and meals eaten today stay
     static func replace(_ all: [PlanDay], with plan: WeekPlan?, request: PlanRequest, today: Int,
-                        in context: ModelContext) throws {
+                        groceries: [GroceryItem], in context: ModelContext) throws {
+        try carryGroceries(groceries, from: all, today: today, in: context)
         let eaten = all.first { $0.date == today }?.meals.filter(\.eaten) ?? []
         for day in all where day.date >= today { context.delete(day) }
         // Deletes go first, because dates are unique
-        try save(context)
+        try context.save()
         for (i, day) in (plan?.days ?? []).enumerated() {
             let kept = i == 0 ? eaten : []
             let final = try FoodData.bundled.keepEaten(kept.map(\.meal), in: day, request: request)
@@ -124,6 +157,25 @@ struct Week {
                                        request: request))
         }
         try save(context)
+    }
+
+    // Moves food that is still at home to the new week. Meals eaten today are in the new week too,
+    // so only the days before today count as used
+    private static func carryGroceries(_ items: [GroceryItem], from all: [PlanDay], today: Int,
+                                       in context: ModelContext) throws {
+        guard let start = items.map(\.weekStart).max() else { return }
+        let old = items.filter { $0.weekStart == start }
+        let days = all.filter { $0.weekStart == start }
+        let people = days.first?.request?.people ?? 1
+        let used = days.filter { $0.date < today }.compactMap {
+            try? FoodData.bundled.plannedDay($0.meals.map(\.meal))
+        }
+        let left = FoodData.bundled.leftOver(
+            Dictionary(old.map { ($0.foodId, $0.stock) }, uniquingKeysWith: { a, _ in a }),
+            used: used, people: people, sameWeek: today < Day.adding(7, to: start))
+        for item in items { context.delete(item) }
+        try context.save()
+        for (id, grams) in left { context.insert(GroceryItem(foodId: id, weekStart: today, atHome: grams)) }
     }
 
     private func save(_ context: ModelContext) throws { try Self.save(context) }

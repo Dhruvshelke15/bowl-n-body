@@ -13,6 +13,11 @@ final class LightPlanAccessibilityTests: XCTestCase {
 }
 
 @MainActor
+final class LightGroceryAccessibilityTests: XCTestCase {
+    func testGrocery() throws { try auditGrocery("light") }
+}
+
+@MainActor
 final class DarkAccessibilityTests: XCTestCase {
     func testForm() throws { try auditForm("dark") }
 }
@@ -23,6 +28,11 @@ final class DarkPlanAccessibilityTests: XCTestCase {
 }
 
 @MainActor
+final class DarkGroceryAccessibilityTests: XCTestCase {
+    func testGrocery() throws { try auditGrocery("dark") }
+}
+
+@MainActor
 final class LargeTextAccessibilityTests: XCTestCase {
     func testForm() throws { try auditForm("large") }
 }
@@ -30,6 +40,11 @@ final class LargeTextAccessibilityTests: XCTestCase {
 @MainActor
 final class LargeTextPlanAccessibilityTests: XCTestCase {
     func testPlan() throws { try auditPlan("large") }
+}
+
+@MainActor
+final class LargeTextGroceryAccessibilityTests: XCTestCase {
+    func testGrocery() throws { try auditGrocery("large") }
 }
 
 @MainActor
@@ -64,7 +79,7 @@ private struct Auditor {
         let bar = form.app.tabBars.firstMatch
         let barTop = bar.exists && bar.isHittable ? bar.frame.minY : nil
         // iOS caps the text size of toolbar buttons itself
-        let toolbar = ["Edit answers", "Help", "Done", "Cancel", "Today", "Plan", "Targets", "Back"]
+        let toolbar = ["Edit answers", "Help", "Done", "Cancel", "Today", "Plan", "Grocery", "Targets", "Back"]
         func audit(_ handler: @escaping (XCUIAccessibilityAuditIssue) throws -> Bool) throws {
             do {
                 try form.app.performAccessibilityAudit(for: types, handler)
@@ -138,5 +153,20 @@ extension XCTestCase {
         form.app.buttons["open-0-dinner"].tap()
         form.expect("Ingredients")
         try audit.check("recipe")
+    }
+
+    @MainActor
+    fileprivate func auditGrocery(_ look: String) throws {
+        continueAfterFailure = true
+        let audit = Auditor(look, self)
+        let form = audit.form
+        form.finishNormally()
+        form.expect("Your daily targets")
+        form.openTab("Grocery")
+        form.expect("Grocery list")
+        try audit.check("grocery")
+        form.app.buttons["edit-oil"].tap()
+        form.expect("Cooking oil")
+        try audit.check("price")
     }
 }

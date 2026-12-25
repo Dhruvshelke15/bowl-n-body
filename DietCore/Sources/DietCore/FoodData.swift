@@ -38,6 +38,12 @@ public struct Price: Decodable, Sendable {
     public let packG: Int
     public let usd: Double
     public let source: String
+
+    public init(packG: Int, usd: Double, source: String = "yours") {
+        self.packG = packG
+        self.usd = usd
+        self.source = source
+    }
 }
 
 public struct Food: Decodable, Identifiable, Sendable {
@@ -46,7 +52,10 @@ public struct Food: Decodable, Identifiable, Sendable {
     public let category: String
     public let per100G: Macros
     public let tags: [String]
-    public let price: Price?
+    public let aisle: String
+    // Pantry and frozen foods. What is left can be used next week
+    public let keeps: Bool
+    public internal(set) var price: Price?
     public let allowedDiets: [DietType]
 
     // Hard filter for one food
@@ -90,7 +99,7 @@ public enum FoodDataError: Error, Equatable {
 }
 
 public struct FoodData: Sendable {
-    public let foods: [String: Food]
+    public private(set) var foods: [String: Food]
     public let recipes: [Recipe]
 
     // Takes the contents of foods.json and recipes.json
@@ -103,6 +112,13 @@ public struct FoodData: Sendable {
         foods = Dictionary(uniqueKeysWithValues: foodList.map { ($0.id, $0) })
         recipes = try decoder.decode(RecipeFile.self, from: recipesJSON).recipes
         for recipe in recipes { _ = try macrosPerServing(recipe) }
+    }
+
+    // The same data with prices the person typed in
+    public func with(prices: [String: Price]) -> FoodData {
+        var copy = self
+        for (id, price) in prices { copy.foods[id]?.price = price }
+        return copy
     }
 
     public func macrosPerServing(_ recipe: Recipe) throws -> Macros {
