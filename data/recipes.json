@@ -37,6 +37,7 @@
    "spices": [
     "cinnamon"
    ],
+   "check_labels": [],
    "steps": [
     "Cook the oats in the milk and a splash of water for 90 seconds.",
     "Let it cool a little so the yogurt does not split.",
@@ -99,6 +100,7 @@
     "chili powder",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Cook onion and tomato in oil with the spices until soft.",
     "Add 200 ml water and boil.",
@@ -171,6 +173,7 @@
     "baking powder",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Heat oven to 350F.",
     "Whisk eggs, yogurt and milk. Stir in the dry items and apple.",
@@ -235,6 +238,7 @@
     "green chili",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Beat the eggs with chopped veg and spices.",
     "Cook covered on medium in the oil until fully set."
@@ -294,6 +298,7 @@
     "coriander",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Cook onion in oil until soft.",
     "Add tomato and spices for 2 minutes.",
@@ -360,6 +365,9 @@
     "garam masala",
     "salt"
    ],
+   "check_labels": [
+    "garam masala"
+   ],
    "steps": [
     "Boil and peel the eggs.",
     "Cook onion golden in oil. Add paste, then tomato and spices until oil shows.",
@@ -425,6 +433,7 @@
    "spices": [
     "black pepper"
    ],
+   "check_labels": [],
    "steps": [
     "Use cold cooked rice.",
     "Scramble the eggs and set aside.",
@@ -492,6 +501,7 @@
     "coriander",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Beat eggs, milk, onion and spices.",
     "Soak the bread, then cook 2 to 3 minutes a side.",
@@ -564,6 +574,9 @@
     "garam masala",
     "salt"
    ],
+   "check_labels": [
+    "garam masala"
+   ],
    "steps": [
     "Soak the beans 8 hours, then drain and rinse.",
     "Pressure cook until a bean squashes easily, about 4 whistles and 5 minutes on low.",
@@ -627,6 +640,7 @@
     "chili powder",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Rinse the dal and boil with turmeric and salt 20 minutes until mushy.",
     "Fry cumin, fenugreek and garlic in oil until golden.",
@@ -697,6 +711,7 @@
     "amchur",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Soak the chickpeas 8 hours, then pressure cook until soft.",
     "Make the same onion tomato masala as rajma.",
@@ -761,6 +776,9 @@
    "spices": [
     "chaat masala",
     "green chili"
+   ],
+   "check_labels": [
+    "chaat masala"
    ],
    "steps": [
     "Rinse the beans well.",
@@ -827,6 +845,7 @@
     "black pepper",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Use cooked beans.",
     "Cook onion and garlic in oil. Add beans and 300 ml water with spices. Simmer 10 minutes.",
@@ -889,6 +908,7 @@
     "turmeric",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Use cooked and drained beans.",
     "Pop mustard seeds, curry leaves and chili in oil.",
@@ -956,6 +976,9 @@
     "garam masala",
     "salt"
    ],
+   "check_labels": [
+    "garam masala"
+   ],
    "steps": [
     "Soak chunks in hot water 10 minutes and squeeze dry.",
     "Cook onion golden, add paste, tomato and spices until oil shows.",
@@ -1020,6 +1043,9 @@
     "chili powder",
     "garam masala",
     "salt"
+   ],
+   "check_labels": [
+    "garam masala"
    ],
    "steps": [
     "Cook onion in oil with cumin.",
@@ -1088,6 +1114,9 @@
     "kashmiri chili",
     "kasuri methi",
     "salt"
+   ],
+   "check_labels": [
+    "tandoori masala"
    ],
    "steps": [
     "Trim fat, split at the joint and cut deep slits.",
@@ -1161,6 +1190,9 @@
     "coriander powder",
     "salt"
    ],
+   "check_labels": [
+    "garam masala"
+   ],
    "steps": [
     "Cut into 1.5 inch cubes, coat and rest 30 minutes.",
     "Air fry at 380F for 10 to 12 minutes in 2 batches. Shake halfway.",
@@ -1230,6 +1262,7 @@
     "black pepper",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Slit the pieces, rub in the paste and rest 30 minutes or overnight.",
     "Air fry at 380F for 20 to 24 minutes, flip halfway.",
@@ -1303,6 +1336,9 @@
     "garam masala",
     "salt"
    ],
+   "check_labels": [
+    "garam masala"
+   ],
    "steps": [
     "Blend everything except the chicken.",
     "Coat slit chicken and rest 30 minutes or more.",
@@ -1368,6 +1404,7 @@
     "kasuri methi",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Coat slit chicken and rest 2 hours or overnight.",
     "Air fry at 380F for 20 to 22 minutes, flip halfway."
@@ -1431,6 +1468,7 @@
     "cloves",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Rub the paste into slit chicken. Rest under 4 hours.",
     "Air fry at 380F for 20 to 22 minutes, flip halfway."
@@ -1501,6 +1539,9 @@
     "coriander powder",
     "kasuri methi",
     "salt"
+   ],
+   "check_labels": [
+    "chicken masala"
    ],
    "steps": [
     "Cook whole spices, then onion until golden.",
@@ -1578,6 +1619,7 @@
     "black pepper",
     "lemon"
    ],
+   "check_labels": [],
    "steps": [
     "Toss cubes in cornstarch and some soy. Sear on high 6 minutes. Set aside.",
     "Cook garlic, chili and veg on high 3 minutes.",
@@ -1646,6 +1688,9 @@
     "turmeric",
     "garam masala",
     "salt"
+   ],
+   "check_labels": [
+    "garam masala"
    ],
    "steps": [
     "Cook onion golden with cumin.",
@@ -1726,6 +1771,9 @@
     "turmeric",
     "salt"
    ],
+   "check_labels": [
+    "garam masala"
+   ],
    "steps": [
     "Rub the chicken with the powders and air fry at 390F for 11 to 13 minutes.",
     "Brown the onion, then add whole spices and paste.",
@@ -1790,6 +1838,7 @@
     "black pepper",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Dip strips in egg, then press into spiced crushed oats.",
     "Air fry at 390F for 10 to 12 minutes, flip at 6."
@@ -1803,7 +1852,9 @@
    "contains": [
     "egg",
     "gluten_risk",
-    "meat"
+    "meat",
+    "onion_garlic",
+    "root"
    ],
    "allowed_diets": [
     "non_vegetarian"
@@ -1872,6 +1923,7 @@
     "lemon",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Boil the pasta 1 minute short and save some water.",
     "Sear the chicken 6 minutes and set aside.",
@@ -1934,6 +1986,7 @@
     "chili powder",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Heat cooked rice and veg.",
     "Mix in tuna, lemon and spices."
@@ -1990,6 +2043,7 @@
     "black pepper",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Mix everything. No cooking."
    ],
@@ -2054,6 +2108,9 @@
     "coriander powder",
     "kasuri methi",
     "salt"
+   ],
+   "check_labels": [
+    "garam masala"
    ],
    "steps": [
     "Press the tofu 20 minutes and cube.",
@@ -2134,6 +2191,7 @@
     "black pepper",
     "lemon"
    ],
+   "check_labels": [],
    "steps": [
     "Press 15 minutes, cube, coat with some soy and cornstarch.",
     "Sear until golden and set aside.",
@@ -2198,6 +2256,9 @@
     "chili powder",
     "garam masala",
     "salt"
+   ],
+   "check_labels": [
+    "garam masala"
    ],
    "steps": [
     "Cook onion soft with cumin.",
@@ -2272,6 +2333,7 @@
     "cumin powder",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Wilt and blend the spinach.",
     "Cook onion, ginger and garlic. Add spinach and spices for 3 minutes.",
@@ -2344,6 +2406,7 @@
     "chili flakes",
     "black pepper"
    ],
+   "check_labels": [],
    "steps": [
     "Press, cube and coat tofu in oil and cornstarch.",
     "Air fry at 390F for 15 to 18 minutes in 2 batches.",
@@ -2429,6 +2492,7 @@
     "black pepper",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Press firm tofu 30 minutes and crumble it.",
     "Brown it 12 to 15 minutes and set aside.",
@@ -2492,6 +2556,7 @@
    "spices": [
     "cinnamon"
    ],
+   "check_labels": [],
    "steps": [
     "Mix chia, milk and yogurt. Chill overnight.",
     "Top with berries."
@@ -2544,6 +2609,7 @@
    "spices": [
     "cinnamon"
    ],
+   "check_labels": [],
    "steps": [
     "Dice the apple and mix."
    ],
@@ -2605,6 +2671,7 @@
     "baking powder",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Heat oven to 350F.",
     "Blend everything until smooth.",
@@ -2658,6 +2725,7 @@
     "mint",
     "salt"
    ],
+   "check_labels": [],
    "steps": [
     "Mix garlic with lemon and wait 5 minutes.",
     "Stir in yogurt and thin with water."
@@ -2680,6 +2748,1464 @@
     "carbs_g": 2.8,
     "fiber_g": 0.1,
     "fat_g": 0.2
+   }
+  },
+  {
+   "id": "besan_chilla",
+   "name": "Besan chilla",
+   "slots": [
+    "breakfast"
+   ],
+   "servings": 1,
+   "total_minutes": 15,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "besan",
+     "grams": 60
+    },
+    {
+     "food_id": "tomato",
+     "grams": 60
+    },
+    {
+     "food_id": "bell_pepper",
+     "grams": 40
+    },
+    {
+     "food_id": "coriander_fresh",
+     "grams": 10
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    }
+   ],
+   "spices": [
+    "cumin",
+    "turmeric",
+    "chili powder",
+    "green chili",
+    "salt"
+   ],
+   "check_labels": [],
+   "steps": [
+    "Whisk besan with 120 ml water and the spices until smooth.",
+    "Stir in finely chopped veg.",
+    "Cook thin pancakes in the oil, 2 to 3 minutes a side."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 295.0,
+    "protein_g": 14.6,
+    "carbs_g": 39.8,
+    "fiber_g": 8.3,
+    "fat_g": 8.8
+   }
+  },
+  {
+   "id": "moong_chilla",
+   "name": "Moong dal chilla",
+   "slots": [
+    "breakfast"
+   ],
+   "servings": 1,
+   "total_minutes": 25,
+   "tools": [
+    "stove",
+    "blender"
+   ],
+   "ingredients": [
+    {
+     "food_id": "moong_dal_dry",
+     "grams": 60
+    },
+    {
+     "food_id": "spinach",
+     "grams": 40
+    },
+    {
+     "food_id": "tomato",
+     "grams": 50
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    }
+   ],
+   "spices": [
+    "cumin",
+    "turmeric",
+    "green chili",
+    "hing",
+    "salt"
+   ],
+   "check_labels": [
+    "hing"
+   ],
+   "steps": [
+    "Soak the dal 4 hours or overnight, then drain.",
+    "Blend with a little water, the chili and spices.",
+    "Stir in chopped spinach and tomato.",
+    "Cook thin pancakes in the oil, 3 minutes a side."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "gluten_risk"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 266.0,
+    "protein_g": 16.0,
+    "carbs_g": 41.2,
+    "fiber_g": 6.4,
+    "fat_g": 5.5
+   }
+  },
+  {
+   "id": "peas_poha",
+   "name": "Poha with peas and peanuts",
+   "slots": [
+    "breakfast"
+   ],
+   "servings": 1,
+   "total_minutes": 15,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "poha_dry",
+     "grams": 55
+    },
+    {
+     "food_id": "peas_frozen",
+     "grams": 70
+    },
+    {
+     "food_id": "peanuts",
+     "grams": 15
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 5
+    },
+    {
+     "food_id": "coriander_fresh",
+     "grams": 5
+    }
+   ],
+   "spices": [
+    "mustard seeds",
+    "curry leaves",
+    "turmeric",
+    "green chili",
+    "salt"
+   ],
+   "check_labels": [],
+   "steps": [
+    "Rinse the poha and drain it well.",
+    "Fry peanuts in the oil until golden. Add mustard seeds and curry leaves.",
+    "Add peas, chili and turmeric for 3 minutes.",
+    "Fold in the poha and salt for 2 minutes. Finish with lemon and coriander."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "peanut"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 373.0,
+    "protein_g": 11.3,
+    "carbs_g": 54.8,
+    "fiber_g": 5.7,
+    "fat_g": 12.9
+   }
+  },
+  {
+   "id": "veg_upma",
+   "name": "Rava upma with peas and beans",
+   "slots": [
+    "breakfast"
+   ],
+   "servings": 1,
+   "total_minutes": 20,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "semolina",
+     "grams": 50
+    },
+    {
+     "food_id": "peas_frozen",
+     "grams": 60
+    },
+    {
+     "food_id": "green_beans",
+     "grams": 50
+    },
+    {
+     "food_id": "peanuts",
+     "grams": 10
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 5
+    }
+   ],
+   "spices": [
+    "mustard seeds",
+    "curry leaves",
+    "green chili",
+    "salt"
+   ],
+   "check_labels": [],
+   "steps": [
+    "Dry roast the semolina 4 minutes and set aside.",
+    "Pop mustard seeds, curry leaves and peanuts in the oil.",
+    "Add veg and 200 ml water. Boil until the beans are soft.",
+    "Stir in the semolina slowly. Cover on low for 3 minutes."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "gluten",
+    "peanut"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 339.0,
+    "protein_g": 13.0,
+    "carbs_g": 50.0,
+    "fiber_g": 6.9,
+    "fat_g": 10.3
+   }
+  },
+  {
+   "id": "tomato_tofu_scramble",
+   "name": "Tomato tofu scramble",
+   "slots": [
+    "breakfast",
+    "dinner"
+   ],
+   "servings": 1,
+   "total_minutes": 12,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "tofu_extra_firm",
+     "grams": 200
+    },
+    {
+     "food_id": "tomato",
+     "grams": 100
+    },
+    {
+     "food_id": "bell_pepper",
+     "grams": 60
+    },
+    {
+     "food_id": "spinach",
+     "grams": 40
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    }
+   ],
+   "spices": [
+    "cumin",
+    "turmeric",
+    "chili powder",
+    "black pepper",
+    "salt"
+   ],
+   "check_labels": [],
+   "steps": [
+    "Cook cumin, tomato and pepper in the oil for 3 minutes.",
+    "Crumble in the tofu with the spices and cook 5 minutes.",
+    "Stir in the spinach until it wilts."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "soy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 293.0,
+    "protein_g": 25.7,
+    "carbs_g": 13.9,
+    "fiber_g": 4.9,
+    "fat_g": 16.6
+   }
+  },
+  {
+   "id": "peanut_banana_oats",
+   "name": "Peanut butter banana oats",
+   "slots": [
+    "breakfast"
+   ],
+   "servings": 1,
+   "total_minutes": 5,
+   "tools": [
+    "microwave"
+   ],
+   "ingredients": [
+    {
+     "food_id": "oats_dry",
+     "grams": 45
+    },
+    {
+     "food_id": "soy_milk",
+     "grams": 240
+    },
+    {
+     "food_id": "peanut_butter",
+     "grams": 16
+    },
+    {
+     "food_id": "banana",
+     "grams": 100
+    }
+   ],
+   "spices": [
+    "cinnamon"
+   ],
+   "check_labels": [],
+   "steps": [
+    "Cook the oats in the soy milk for 2 minutes. Stir halfway.",
+    "Stir in the peanut butter.",
+    "Top with sliced banana and cinnamon."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "gluten_risk",
+    "peanut",
+    "soy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 434.0,
+    "protein_g": 17.5,
+    "carbs_g": 60.9,
+    "fiber_g": 9.1,
+    "fat_g": 15.7
+   }
+  },
+  {
+   "id": "soy_chia_pudding",
+   "name": "Soy milk chia pudding",
+   "slots": [
+    "breakfast"
+   ],
+   "servings": 1,
+   "total_minutes": 5,
+   "tools": [
+    "fridge"
+   ],
+   "ingredients": [
+    {
+     "food_id": "chia",
+     "grams": 24
+    },
+    {
+     "food_id": "soy_milk",
+     "grams": 200
+    },
+    {
+     "food_id": "pea_protein",
+     "grams": 15
+    },
+    {
+     "food_id": "berries_frozen",
+     "grams": 80
+    }
+   ],
+   "spices": [
+    "cinnamon"
+   ],
+   "check_labels": [],
+   "steps": [
+    "Whisk the soy milk and protein powder until smooth.",
+    "Stir in the chia. Wait 10 minutes and stir again.",
+    "Chill overnight and top with berries."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "soy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 281.0,
+    "protein_g": 22.1,
+    "carbs_g": 24.3,
+    "fiber_g": 12.1,
+    "fat_g": 12.0
+   }
+  },
+  {
+   "id": "banana_protein_shake",
+   "name": "Banana protein shake",
+   "slots": [
+    "breakfast",
+    "snack"
+   ],
+   "servings": 1,
+   "total_minutes": 5,
+   "tools": [
+    "blender"
+   ],
+   "ingredients": [
+    {
+     "food_id": "soy_milk",
+     "grams": 300
+    },
+    {
+     "food_id": "banana",
+     "grams": 100
+    },
+    {
+     "food_id": "pea_protein",
+     "grams": 30
+    },
+    {
+     "food_id": "peanut_butter",
+     "grams": 16
+    }
+   ],
+   "spices": [
+    "cinnamon"
+   ],
+   "check_labels": [],
+   "steps": [
+    "Blend everything until smooth."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "peanut",
+    "soy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 401.0,
+    "protein_g": 36.7,
+    "carbs_g": 33.8,
+    "fiber_g": 5.8,
+    "fat_g": 15.4
+   }
+  },
+  {
+   "id": "jain_moong_dal",
+   "name": "Moong dal with spinach",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 25,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "moong_dal_dry",
+     "grams": 120
+    },
+    {
+     "food_id": "tomato",
+     "grams": 120
+    },
+    {
+     "food_id": "spinach",
+     "grams": 100
+    },
+    {
+     "food_id": "oil",
+     "grams": 9
+    }
+   ],
+   "spices": [
+    "cumin",
+    "turmeric",
+    "chili powder",
+    "dry ginger powder",
+    "hing",
+    "salt"
+   ],
+   "check_labels": [
+    "hing"
+   ],
+   "steps": [
+    "Rinse the dal and boil with turmeric and salt for 18 minutes until soft.",
+    "Fry cumin and hing in the oil. Add tomato and the other spices until soft.",
+    "Stir into the dal with the spinach. Simmer 3 minutes."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "gluten_risk"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 270.0,
+    "protein_g": 16.4,
+    "carbs_g": 41.9,
+    "fiber_g": 6.7,
+    "fat_g": 5.5
+   }
+  },
+  {
+   "id": "jain_toor_dal",
+   "name": "Toor dal with zucchini",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 35,
+   "tools": [
+    "stove",
+    "pressure_cooker"
+   ],
+   "ingredients": [
+    {
+     "food_id": "toor_dal_dry",
+     "grams": 120
+    },
+    {
+     "food_id": "zucchini",
+     "grams": 150
+    },
+    {
+     "food_id": "tomato",
+     "grams": 150
+    },
+    {
+     "food_id": "oil",
+     "grams": 9
+    }
+   ],
+   "spices": [
+    "mustard seeds",
+    "cumin",
+    "curry leaves",
+    "turmeric",
+    "chili powder",
+    "hing",
+    "salt"
+   ],
+   "check_labels": [
+    "hing"
+   ],
+   "steps": [
+    "Rinse the dal. Pressure cook with zucchini, tomato, turmeric and 500 ml water for 4 whistles.",
+    "Pop mustard seeds, cumin, curry leaves and hing in the oil.",
+    "Pour over the dal, add salt and simmer 3 minutes."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "gluten_risk"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 272.0,
+    "protein_g": 14.6,
+    "carbs_g": 42.9,
+    "fiber_g": 10.7,
+    "fat_g": 5.8
+   }
+  },
+  {
+   "id": "jain_rajma",
+   "name": "Rajma in tomato gravy",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 50,
+   "tools": [
+    "stove",
+    "pressure_cooker"
+   ],
+   "ingredients": [
+    {
+     "food_id": "kidney_beans_dry",
+     "grams": 150
+    },
+    {
+     "food_id": "tomato",
+     "grams": 300
+    },
+    {
+     "food_id": "oil",
+     "grams": 9
+    }
+   ],
+   "spices": [
+    "cumin",
+    "coriander powder",
+    "turmeric",
+    "chili powder",
+    "dry ginger powder",
+    "garam masala",
+    "hing",
+    "salt"
+   ],
+   "check_labels": [
+    "garam masala",
+    "hing"
+   ],
+   "steps": [
+    "Soak the beans 8 hours, then drain and rinse.",
+    "Pressure cook until a bean squashes easily, about 5 whistles and 10 minutes on low.",
+    "Cook cumin, hing and tomato in the oil until the oil shows. Add the spices.",
+    "Add the beans and some cooking water. Simmer 10 minutes."
+   ],
+   "swaps": [],
+   "safety": [
+    "Red kidney beans must be boiled hard for at least 10 minutes. Never slow cook them from raw."
+   ],
+   "contains": [
+    "gluten_risk"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 320.0,
+    "protein_g": 18.2,
+    "carbs_g": 51.8,
+    "fiber_g": 13.2,
+    "fat_g": 5.6
+   }
+  },
+  {
+   "id": "jain_chana",
+   "name": "Chickpeas in tomato gravy",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 50,
+   "tools": [
+    "stove",
+    "pressure_cooker"
+   ],
+   "ingredients": [
+    {
+     "food_id": "chickpeas_dry",
+     "grams": 150
+    },
+    {
+     "food_id": "tomato",
+     "grams": 300
+    },
+    {
+     "food_id": "oil",
+     "grams": 6.5
+    }
+   ],
+   "spices": [
+    "cumin",
+    "coriander powder",
+    "turmeric",
+    "chili powder",
+    "amchur",
+    "dry ginger powder",
+    "hing",
+    "salt"
+   ],
+   "check_labels": [
+    "hing"
+   ],
+   "steps": [
+    "Soak the chickpeas 8 hours, then pressure cook until soft.",
+    "Cook cumin, hing and tomato in the oil until the oil shows. Add the spices.",
+    "Add the chickpeas and simmer 10 minutes."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "gluten_risk"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 339.0,
+    "protein_g": 16.7,
+    "carbs_g": 53.1,
+    "fiber_g": 11.0,
+    "fat_g": 8.1
+   }
+  },
+  {
+   "id": "soy_keema_peas",
+   "name": "Soy keema with peas",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 25,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "soy_chunks_dry",
+     "grams": 100
+    },
+    {
+     "food_id": "peas_frozen",
+     "grams": 120
+    },
+    {
+     "food_id": "tomato",
+     "grams": 240
+    },
+    {
+     "food_id": "oil",
+     "grams": 9
+    }
+   ],
+   "spices": [
+    "cumin",
+    "coriander powder",
+    "turmeric",
+    "chili powder",
+    "dry ginger powder",
+    "garam masala",
+    "salt"
+   ],
+   "check_labels": [
+    "garam masala"
+   ],
+   "steps": [
+    "Soak the chunks in hot water 10 minutes. Squeeze dry and chop small.",
+    "Cook cumin, tomato and spices in the oil until the oil shows.",
+    "Add chunks, peas and 100 ml water. Simmer 8 minutes."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "soy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 280.0,
+    "protein_g": 30.2,
+    "carbs_g": 29.3,
+    "fiber_g": 10.6,
+    "fat_g": 5.2
+   }
+  },
+  {
+   "id": "jain_tofu_tikka",
+   "name": "Tofu tikka with peppers",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 35,
+   "tools": [
+    "air_fryer"
+   ],
+   "ingredients": [
+    {
+     "food_id": "tofu_extra_firm",
+     "grams": 397
+    },
+    {
+     "food_id": "greek_yogurt_nonfat",
+     "grams": 60
+    },
+    {
+     "food_id": "besan",
+     "grams": 15
+    },
+    {
+     "food_id": "bell_pepper",
+     "grams": 160
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 10
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    }
+   ],
+   "spices": [
+    "chili powder",
+    "turmeric",
+    "cumin powder",
+    "coriander powder",
+    "kasuri methi",
+    "dry ginger powder",
+    "salt"
+   ],
+   "check_labels": [],
+   "steps": [
+    "Press the tofu 10 minutes and cube it.",
+    "Mix yogurt, besan, lemon, oil and spices. Coat the tofu and peppers.",
+    "Air fry at 390F for 14 to 16 minutes in 2 batches."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "dairy",
+    "soy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 297.0,
+    "protein_g": 28.4,
+    "carbs_g": 15.5,
+    "fiber_g": 4.1,
+    "fat_g": 14.6
+   }
+  },
+  {
+   "id": "jain_palak_paneer",
+   "name": "Palak paneer",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 25,
+   "tools": [
+    "stove",
+    "blender"
+   ],
+   "ingredients": [
+    {
+     "food_id": "paneer_low_fat",
+     "grams": 200
+    },
+    {
+     "food_id": "spinach",
+     "grams": 300
+    },
+    {
+     "food_id": "tomato",
+     "grams": 100
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    }
+   ],
+   "spices": [
+    "cumin",
+    "green chili",
+    "dry ginger powder",
+    "garam masala",
+    "salt"
+   ],
+   "check_labels": [
+    "garam masala"
+   ],
+   "steps": [
+    "Wilt the spinach and blend it with the chili.",
+    "Cook cumin and tomato in the oil until soft. Add the spices.",
+    "Add the spinach for 3 minutes, then the paneer for 3 more."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "dairy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 243.0,
+    "protein_g": 22.8,
+    "carbs_g": 11.3,
+    "fiber_g": 3.9,
+    "fat_g": 12.9
+   }
+  },
+  {
+   "id": "paneer_pepper_sabzi",
+   "name": "Paneer and pepper sabzi",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 20,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "paneer_low_fat",
+     "grams": 200
+    },
+    {
+     "food_id": "bell_pepper",
+     "grams": 240
+    },
+    {
+     "food_id": "tomato",
+     "grams": 200
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    }
+   ],
+   "spices": [
+    "cumin",
+    "coriander powder",
+    "turmeric",
+    "chili powder",
+    "kasuri methi",
+    "salt"
+   ],
+   "check_labels": [],
+   "steps": [
+    "Cook cumin and tomato in the oil until soft. Add the spices.",
+    "Add the peppers and cook 5 minutes.",
+    "Add the paneer and cook 3 minutes."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "dairy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 249.0,
+    "protein_g": 20.1,
+    "carbs_g": 15.1,
+    "fiber_g": 3.7,
+    "fat_g": 12.8
+   }
+  },
+  {
+   "id": "tofu_broccoli_stir_fry",
+   "name": "Tofu broccoli stir fry",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 25,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "tofu_extra_firm",
+     "grams": 397
+    },
+    {
+     "food_id": "broccoli",
+     "grams": 250
+    },
+    {
+     "food_id": "bell_pepper",
+     "grams": 120
+    },
+    {
+     "food_id": "soy_sauce",
+     "grams": 25
+    },
+    {
+     "food_id": "cornstarch",
+     "grams": 11
+    },
+    {
+     "food_id": "oil",
+     "grams": 9
+    }
+   ],
+   "spices": [
+    "dry ginger powder",
+    "chili flakes",
+    "black pepper",
+    "lemon"
+   ],
+   "check_labels": [],
+   "steps": [
+    "Cube the tofu and coat it with the cornstarch.",
+    "Sear in the oil until golden and set aside.",
+    "Cook the veg on high for 4 minutes.",
+    "Return the tofu with the soy sauce and spices. Toss 2 minutes."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "gluten",
+    "soy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 334.0,
+    "protein_g": 28.0,
+    "carbs_g": 22.4,
+    "fiber_g": 6.2,
+    "fat_g": 16.8
+   }
+  },
+  {
+   "id": "bean_tomato_pasta",
+   "name": "Black bean tomato pasta",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 25,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "pasta_protein_dry",
+     "grams": 112
+    },
+    {
+     "food_id": "black_beans_canned",
+     "grams": 250
+    },
+    {
+     "food_id": "tomato",
+     "grams": 300
+    },
+    {
+     "food_id": "spinach",
+     "grams": 100
+    },
+    {
+     "food_id": "oil",
+     "grams": 9
+    }
+   ],
+   "spices": [
+    "oregano",
+    "chili flakes",
+    "black pepper",
+    "salt"
+   ],
+   "check_labels": [],
+   "steps": [
+    "Boil the pasta and save some water.",
+    "Cook the tomato and spices in the oil for 8 minutes into a sauce.",
+    "Add beans and spinach for 2 minutes. Toss with the pasta."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "gluten"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 382.0,
+    "protein_g": 20.4,
+    "carbs_g": 66.5,
+    "fiber_g": 17.1,
+    "fat_g": 6.5
+   }
+  },
+  {
+   "id": "moong_khichdi",
+   "name": "Moong dal khichdi",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 30,
+   "tools": [
+    "pressure_cooker"
+   ],
+   "ingredients": [
+    {
+     "food_id": "moong_dal_dry",
+     "grams": 110
+    },
+    {
+     "food_id": "rice_dry",
+     "grams": 70
+    },
+    {
+     "food_id": "zucchini",
+     "grams": 100
+    },
+    {
+     "food_id": "peas_frozen",
+     "grams": 100
+    },
+    {
+     "food_id": "oil",
+     "grams": 9
+    }
+   ],
+   "spices": [
+    "cumin",
+    "turmeric",
+    "black pepper",
+    "hing",
+    "salt"
+   ],
+   "check_labels": [
+    "hing"
+   ],
+   "steps": [
+    "Rinse the dal and rice.",
+    "Fry cumin and hing in the oil in the cooker.",
+    "Add everything with 700 ml water. Cook 4 whistles on medium.",
+    "Let the pressure drop on its own."
+   ],
+   "swaps": [],
+   "safety": [
+    "Cool cooked rice fast and chill it within 1 hour. Reheat until steaming."
+   ],
+   "contains": [
+    "gluten_risk"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 404.0,
+    "protein_g": 18.9,
+    "carbs_g": 70.6,
+    "fiber_g": 7.7,
+    "fat_g": 5.8
+   }
+  },
+  {
+   "id": "jain_bean_chaat",
+   "name": "Black bean cucumber chaat",
+   "slots": [
+    "lunch",
+    "snack"
+   ],
+   "servings": 1,
+   "total_minutes": 5,
+   "tools": [
+    "none"
+   ],
+   "ingredients": [
+    {
+     "food_id": "black_beans_canned",
+     "grams": 250
+    },
+    {
+     "food_id": "tomato",
+     "grams": 80
+    },
+    {
+     "food_id": "cucumber",
+     "grams": 80
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 10
+    },
+    {
+     "food_id": "coriander_fresh",
+     "grams": 5
+    }
+   ],
+   "spices": [
+    "chaat masala",
+    "green chili"
+   ],
+   "check_labels": [
+    "chaat masala"
+   ],
+   "steps": [
+    "Rinse the beans well.",
+    "Mix everything and serve."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 257.0,
+    "protein_g": 16.4,
+    "carbs_g": 48.4,
+    "fiber_g": 18.8,
+    "fat_g": 1.0
+   }
+  },
+  {
+   "id": "tofu_broccoli_bowl",
+   "name": "Microwave tofu broccoli bowl",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 1,
+   "total_minutes": 8,
+   "tools": [
+    "microwave"
+   ],
+   "ingredients": [
+    {
+     "food_id": "tofu_extra_firm",
+     "grams": 200
+    },
+    {
+     "food_id": "broccoli",
+     "grams": 170
+    },
+    {
+     "food_id": "soy_sauce",
+     "grams": 10
+    },
+    {
+     "food_id": "oil",
+     "grams": 2.5
+    }
+   ],
+   "spices": [
+    "chili flakes",
+    "black pepper"
+   ],
+   "check_labels": [],
+   "steps": [
+    "Microwave the broccoli with a splash of water for 3 minutes.",
+    "Add cubed tofu and heat 2 minutes until hot.",
+    "Drain, then toss with soy sauce, oil and spices."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "gluten",
+    "soy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 295.0,
+    "protein_g": 28.6,
+    "carbs_g": 16.7,
+    "fiber_g": 6.1,
+    "fat_g": 14.8
+   }
+  },
+  {
+   "id": "tofu_peanut_salad",
+   "name": "Tofu peanut salad",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 1,
+   "total_minutes": 10,
+   "tools": [
+    "none"
+   ],
+   "ingredients": [
+    {
+     "food_id": "tofu_extra_firm",
+     "grams": 170
+    },
+    {
+     "food_id": "cucumber",
+     "grams": 120
+    },
+    {
+     "food_id": "bell_pepper",
+     "grams": 80
+    },
+    {
+     "food_id": "cabbage",
+     "grams": 80
+    },
+    {
+     "food_id": "peanut_butter",
+     "grams": 20
+    },
+    {
+     "food_id": "soy_sauce",
+     "grams": 8
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 15
+    }
+   ],
+   "spices": [
+    "chili flakes"
+   ],
+   "check_labels": [],
+   "steps": [
+    "Mix peanut butter, soy sauce and lemon with a little water.",
+    "Cube the tofu and chop the veg.",
+    "Toss everything together."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "gluten",
+    "peanut",
+    "soy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 364.0,
+    "protein_g": 27.3,
+    "carbs_g": 23.8,
+    "fiber_g": 6.7,
+    "fat_g": 20.6
    }
   }
  ]

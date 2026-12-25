@@ -80,6 +80,9 @@ public enum TargetResult: Equatable, Sendable {
     case needsClinician(HealthFlag)
 }
 
+// Nobody gets a target under this, unless their own maintenance is lower
+public func calorieFloor(_ sex: Sex) -> Double { sex == .male ? 1500 : 1200 }
+
 public func calculateTargets(_ input: BodyInput) -> TargetResult {
     gate(input) ?? .ok(targets(input))
 }
@@ -108,7 +111,7 @@ private func gate(_ i: BodyInput) -> TargetResult? {
 private func targets(_ i: BodyInput) -> Targets {
     let bmr = 10 * i.weightKg + 6.25 * i.heightCm - 5 * Double(i.age) + (i.sex == .male ? 5 : -161)
     let tdee = bmr * i.activity.factor
-    let floor: Double = i.sex == .male ? 1500 : 1200
+    let floor = calorieFloor(i.sex)
 
     var raw = tdee
     var floorApplied = false

@@ -40,9 +40,19 @@ public struct Food: Decodable, Identifiable, Sendable {
     public let tags: [String]
     public let price: Price?
     public let allowedDiets: [DietType]
+
+    // Hard filter for one food
+    public func fits(diet: DietType, allergies: Set<String> = [], dislikes: Set<String> = []) -> Bool {
+        allowedDiets.contains(diet) && blockedTags(allergies).isDisjoint(with: tags) && !dislikes.contains(id)
+    }
 }
 
-public struct Ingredient: Decodable, Sendable {
+// Oats and similar foods can carry gluten, so a gluten allergy blocks them too
+func blockedTags(_ allergies: Set<String>) -> Set<String> {
+    allergies.contains("gluten") ? allergies.union(["gluten_risk"]) : allergies
+}
+
+public struct Ingredient: Decodable, Equatable, Sendable {
     public let foodId: String
     public let grams: Double
 }
@@ -57,6 +67,8 @@ public struct Recipe: Decodable, Identifiable, Sendable {
     public let tools: [String]
     public let ingredients: [Ingredient]
     public let spices: [String]
+    // Spice blends that differ by brand
+    public let checkLabels: [String]
     public let steps: [String]
     public let swaps: [String]
     public let safety: [String]
@@ -66,6 +78,7 @@ public struct Recipe: Decodable, Identifiable, Sendable {
 
 public enum FoodDataError: Error, Equatable {
     case unknownFood(String)
+    case unknownRecipe(String)
 }
 
 public struct FoodData: Sendable {
@@ -93,18 +106,13 @@ public struct FoodData: Sendable {
         return total
     }
 
-    // Hard filters. A recipe is out if any ingredient is blocked. Spices have no tags yet, so they are not checked
+    // Hard filters. A recipe is out if any ingredient or spice is blocked
     public func recipes(diet: DietType, allergies: Set<String> = [], dislikes: Set<String> = []) -> [Recipe] {
-        var blocked = allergies
-        if allergies.contains("gluten") { blocked.insert("gluten_risk") }
-        return recipes.filter { recipe in
+        recipes.filter { recipe in
             recipe.allowedDiets.contains(diet)
-                && blocked.isDisjoint(with: recipe.contains)
+                && blockedTags(allergies).isDisjoint(with: recipe.contains)
                 && recipe.ingredients.allSatisfy { item in
-                    guard let food = foods[item.foodId] else { return false }
-                    return food.allowedDiets.contains(diet)
-                        && blocked.isDisjoint(with: food.tags)
-                        && !dislikes.contains(food.id)
+                    foods[item.foodId]?.fits(diet: diet, allergies: allergies, dislikes: dislikes) ?? false
                 }
         }
     }

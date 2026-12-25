@@ -123,6 +123,12 @@ Allowed protein range is 1.6 to 2.2 g per kg of goal weight when lifting, and 1.
 | Fat | At least 0.6 g per kg of goal weight |
 | Cost | At or under budget, by food used and not by whole packs |
 
+**Real meals.** Lunch and dinner get at least 100 g of vegetables on the side, and the snack gets fruit. Curries go with rice or roti before bread. Bread stays at 2 slices a meal. No recipe goes under three quarters of a serving.
+
+**Floor.** The calorie floor beats every other target, including budget. A week that goes under it is never shown.
+
+**Cooking time.** Breakfast, snack and one fresh main dish must fit in the daily cooking time. Sides are not counted yet.
+
 **Variety.** The same dinner appears at most 2 times a week by default. Breakfast may repeat daily.
 
 **Batch cooking.** Cook for 2 to 3 days at a time. Mark cook days and leftover days. Leftovers last 3 to 4 days in the fridge.
@@ -146,7 +152,8 @@ Allowed protein range is 1.6 to 2.2 g per kg of goal weight when lifting, and 1.
 - Jain practice varies. Let people turn single foods on or off.
 - Frozen mixed veg has carrots, so it is blocked for Jain.
 - Some paneer, cheese and whey use animal rennet. Show a note for strict vegetarians.
-- Spices are plain text in `recipes.json` and have no tags yet. Fresh ginger and fresh turmeric are roots. Tag spices before shipping Jain or allergy filters.
+- Spices have tags in `build_data.py`, and the filters use them. Fresh ginger is a root. Hing is a gluten risk, since it is often mixed with wheat flour.
+- Spice blends such as garam masala differ by brand. They are allowed, and `check_labels` tells the app to show a note.
 
 ### Weighing rule
 
@@ -321,7 +328,7 @@ Check the current App Store Review Guidelines before release, since they change.
 
 ## 15. Known gaps
 
-1. Only 4 recipes are Jain and 11 are vegan. Each has only 2 breakfasts. Add at least 10 for each, or build ingredient swaps that recompute macros.
+1. The 22 Jain and vegan recipes added in milestone 3 have not been cooked yet. Cook and adjust them before release. People with 20 minutes or few tools can still get too few recipes, mostly on vegan and Jain diets.
 2. Food values are typical numbers, not checked line by line. Compare them with USDA FoodData Central before release.
 3. Bone in chicken values are estimates, since bone weight varies.
 4. Recipe steps assume a small 2.2 quart air fryer, so batches may be smaller than needed for others.

@@ -26,7 +26,7 @@ black_beans_canned|Black beans, canned, drained and rinsed|legume|91|6|16.6|6.9|
 oats_dry|Oats, dry|grain|379|13.2|67.7|10.1|6.5|gluten_risk|1190|3.50|estimate
 rice_dry|White rice, dry|grain|360|7|79|1.3|0.7|none|2268|3.50|estimate
 bread_multigrain|Multigrain bread|grain|267|11|51|6.7|4.4|gluten,soy|680|2.88|user_seen
-roti_whole_wheat|Whole wheat roti, plain|grain|264|9|55|9|1.5|gluten|0|0|none
+roti_whole_wheat|Whole wheat roti, plain, ready made|grain|264|9|55|9|1.5|gluten|400|3.50|estimate
 pasta_protein_dry|Protein pasta, dry|grain|340|18|68|10|2|gluten|411|2.50|estimate
 pasta_dry|Pasta, dry|grain|371|13|74.7|3.2|1.5|gluten|454|1.25|estimate
 panko|Panko breadcrumbs|grain|380|12|74|4|4|gluten|227|2.00|estimate
@@ -59,6 +59,17 @@ oil|Cooking oil|fat|884|0|0|0|100|none|473|4.00|estimate
 soy_sauce|Soy sauce|sauce|53|8.1|4.9|0.8|0.6|soy,gluten|443|2.00|estimate
 honey|Honey|sweet|304|0.3|82.4|0.2|0|honey|340|4.00|estimate
 cornstarch|Cornstarch|pantry|381|0.3|91.3|0.9|0.1|none|454|1.50|estimate
+whole_wheat_flour|Whole wheat flour (atta)|grain|340|13.2|72|10.7|2.5|gluten|4536|12.00|estimate
+besan|Chickpea flour (besan)|legume|387|22.4|57.8|10.8|6.7|none|907|4.00|estimate
+moong_dal_dry|Split moong dal, dry|legume|347|24|63|8.2|1.2|none|907|4.00|estimate
+toor_dal_dry|Toor dal, dry|legume|343|21.7|62.8|15|1.5|none|907|4.00|estimate
+semolina|Semolina (rava), dry|grain|360|12.7|72.8|3.9|1.1|gluten|907|3.50|estimate
+poha_dry|Flattened rice (poha), dry|grain|350|6.6|77|2|1.2|none|907|3.50|estimate
+cabbage|Cabbage|veg|25|1.3|5.8|2.5|0.1|none|907|1.80|estimate
+zucchini|Zucchini|veg|17|1.2|3.1|1|0.3|none|454|1.60|estimate
+green_beans|Green beans|veg|31|1.8|7|2.7|0.2|none|340|1.50|estimate
+peas_frozen|Green peas, frozen|veg|77|5.2|13.6|4.5|0.4|none|340|1.20|estimate
+peanuts|Peanuts|fat|567|25.8|16.1|8.5|49.2|peanut|454|2.50|estimate
 cocoa_powder|Cocoa powder, unsweetened|pantry|228|19.6|57.9|33|13.7|none|227|3.50|estimate
 """
 foods, fi = [], {}
@@ -74,6 +85,16 @@ BLOCK = dict(non_vegetarian=[], eggetarian=["meat","fish"], vegetarian=["meat","
 def diets(tags): return [d for d,b in BLOCK.items() if not set(b)&set(tags)]
 for f in foods: f["allowed_diets"]=diets(f["tags"])
 
+# spice tags. a spice missing here stops the build
+SP={k.strip():[] for k in """amchur,baking powder,bay leaf,black pepper,cardamom,chaat masala,chicken masala,chili flakes,
+chili powder,cinnamon,cloves,coriander,coriander powder,cumin,cumin powder,curry leaves,dry ginger powder,dry red chili,fenugreek seeds,
+garam masala,green chili,kashmiri chili,kasuri methi,lemon,mint,mustard seeds,oregano,paprika,salt,tandoori masala,turmeric,vanilla""".split(",")}
+SP["ginger"]=["root"]; SP["garlic powder"]=["root","onion_garlic"]
+# hing is often mixed with wheat flour
+SP["hing"]=["gluten_risk"]
+# brands differ. some blends have onion, garlic or other extras so the app says to check the label
+LABEL=["garam masala","chaat masala","chicken masala","tandoori masala","hing"]
+
 GF="Cook poultry to 165F at the thickest part. Color alone is not a safe check."
 R=[]
 def rec(id,name,slot,servings,mins,tools,ing,spices,steps,swaps=None,safety=None):
@@ -81,8 +102,10 @@ def rec(id,name,slot,servings,mins,tools,ing,spices,steps,swaps=None,safety=None
     for k,g in ing.items():
         for m in t: t[m]+=fi[k]["per_100g"][m]*g/100
         tags|=set(fi[k]["tags"])
+    spices=[x.strip() for x in spices.split(",")] if spices else []
+    for x in spices: tags|=set(SP[x])
     R.append(dict(id=id,name=name,slots=slot.split(","),servings=servings,total_minutes=mins,tools=tools.split(","),
-      ingredients=[dict(food_id=k,grams=g) for k,g in ing.items()],spices=[s.strip() for s in spices.split(",")] if spices else [],
+      ingredients=[dict(food_id=k,grams=g) for k,g in ing.items()],spices=spices,check_labels=[x for x in spices if x in LABEL],
       steps=steps,swaps=swaps or [],safety=safety or [],contains=sorted(tags),allowed_diets=diets(tags),
       per_serving={k:round(v/servings,0 if k=="cal" else 1) for k,v in t.items()}))
 JN="For Jain, drop onion, garlic and ginger. Use hing, dry ginger powder and extra tomato."
@@ -166,6 +189,53 @@ rec("apple_yogurt_bowl","Apple yogurt bowl","snack,dessert",1,3,"none",dict(gree
 rec("black_bean_brownies","Black bean brownies","dessert",9,35,"oven,blender",dict(black_beans_canned=250,egg=100,cocoa_powder=30,honey=60,oil=13.5),"vanilla,baking powder,salt",
  ["Heat oven to 350F.","Blend everything until smooth.","Bake in a small greased pan 20 to 25 minutes. Cool fully before cutting."])
 rec("garlic_yogurt_dip","Garlic yogurt dip","side",2,10,"none",dict(greek_yogurt_nonfat=100,garlic=4,lemon_juice=10),"black pepper,mint,salt",["Mix garlic with lemon and wait 5 minutes.","Stir in yogurt and thin with water."])
+
+# jain recipes. no root, onion or garlic. most are vegan too
+RB="Red kidney beans must be boiled hard for at least 10 minutes. Never slow cook them from raw."
+RC="Cool cooked rice fast and chill it within 1 hour. Reheat until steaming."
+rec("besan_chilla","Besan chilla","breakfast",1,15,"stove",dict(besan=60,tomato=60,bell_pepper=40,coriander_fresh=10,oil=4.5),"cumin,turmeric,chili powder,green chili,salt",
+ ["Whisk besan with 120 ml water and the spices until smooth.","Stir in finely chopped veg.","Cook thin pancakes in the oil, 2 to 3 minutes a side."])
+rec("moong_chilla","Moong dal chilla","breakfast",1,25,"stove,blender",dict(moong_dal_dry=60,spinach=40,tomato=50,oil=4.5),"cumin,turmeric,green chili,hing,salt",
+ ["Soak the dal 4 hours or overnight, then drain.","Blend with a little water, the chili and spices.","Stir in chopped spinach and tomato.","Cook thin pancakes in the oil, 3 minutes a side."])
+rec("peas_poha","Poha with peas and peanuts","breakfast",1,15,"stove",dict(poha_dry=55,peas_frozen=70,peanuts=15,oil=4.5,lemon_juice=5,coriander_fresh=5),"mustard seeds,curry leaves,turmeric,green chili,salt",
+ ["Rinse the poha and drain it well.","Fry peanuts in the oil until golden. Add mustard seeds and curry leaves.","Add peas, chili and turmeric for 3 minutes.","Fold in the poha and salt for 2 minutes. Finish with lemon and coriander."])
+rec("veg_upma","Rava upma with peas and beans","breakfast",1,20,"stove",dict(semolina=50,peas_frozen=60,green_beans=50,peanuts=10,oil=4.5,lemon_juice=5),"mustard seeds,curry leaves,green chili,salt",
+ ["Dry roast the semolina 4 minutes and set aside.","Pop mustard seeds, curry leaves and peanuts in the oil.","Add veg and 200 ml water. Boil until the beans are soft.","Stir in the semolina slowly. Cover on low for 3 minutes."])
+rec("tomato_tofu_scramble","Tomato tofu scramble","breakfast,dinner",1,12,"stove",dict(tofu_extra_firm=200,tomato=100,bell_pepper=60,spinach=40,oil=4.5),"cumin,turmeric,chili powder,black pepper,salt",
+ ["Cook cumin, tomato and pepper in the oil for 3 minutes.","Crumble in the tofu with the spices and cook 5 minutes.","Stir in the spinach until it wilts."])
+rec("peanut_banana_oats","Peanut butter banana oats","breakfast",1,5,"microwave",dict(oats_dry=45,soy_milk=240,peanut_butter=16,banana=100),"cinnamon",
+ ["Cook the oats in the soy milk for 2 minutes. Stir halfway.","Stir in the peanut butter.","Top with sliced banana and cinnamon."])
+rec("soy_chia_pudding","Soy milk chia pudding","breakfast",1,5,"fridge",dict(chia=24,soy_milk=200,pea_protein=15,berries_frozen=80),"cinnamon",
+ ["Whisk the soy milk and protein powder until smooth.","Stir in the chia. Wait 10 minutes and stir again.","Chill overnight and top with berries."])
+rec("banana_protein_shake","Banana protein shake","breakfast,snack",1,5,"blender",dict(soy_milk=300,banana=100,pea_protein=30,peanut_butter=16),"cinnamon",["Blend everything until smooth."])
+rec("jain_moong_dal","Moong dal with spinach","lunch,dinner",2,25,"stove",dict(moong_dal_dry=120,tomato=120,spinach=100,oil=9),"cumin,turmeric,chili powder,dry ginger powder,hing,salt",
+ ["Rinse the dal and boil with turmeric and salt for 18 minutes until soft.","Fry cumin and hing in the oil. Add tomato and the other spices until soft.","Stir into the dal with the spinach. Simmer 3 minutes."])
+rec("jain_toor_dal","Toor dal with zucchini","lunch,dinner",2,35,"stove,pressure_cooker",dict(toor_dal_dry=120,zucchini=150,tomato=150,oil=9),"mustard seeds,cumin,curry leaves,turmeric,chili powder,hing,salt",
+ ["Rinse the dal. Pressure cook with zucchini, tomato, turmeric and 500 ml water for 4 whistles.","Pop mustard seeds, cumin, curry leaves and hing in the oil.","Pour over the dal, add salt and simmer 3 minutes."])
+rec("jain_rajma","Rajma in tomato gravy","lunch,dinner",2,50,"stove,pressure_cooker",dict(kidney_beans_dry=150,tomato=300,oil=9),"cumin,coriander powder,turmeric,chili powder,dry ginger powder,garam masala,hing,salt",
+ ["Soak the beans 8 hours, then drain and rinse.","Pressure cook until a bean squashes easily, about 5 whistles and 10 minutes on low.","Cook cumin, hing and tomato in the oil until the oil shows. Add the spices.","Add the beans and some cooking water. Simmer 10 minutes."],safety=[RB])
+rec("jain_chana","Chickpeas in tomato gravy","lunch,dinner",2,50,"stove,pressure_cooker",dict(chickpeas_dry=150,tomato=300,oil=6.5),"cumin,coriander powder,turmeric,chili powder,amchur,dry ginger powder,hing,salt",
+ ["Soak the chickpeas 8 hours, then pressure cook until soft.","Cook cumin, hing and tomato in the oil until the oil shows. Add the spices.","Add the chickpeas and simmer 10 minutes."])
+rec("soy_keema_peas","Soy keema with peas","lunch,dinner",2,25,"stove",dict(soy_chunks_dry=100,peas_frozen=120,tomato=240,oil=9),"cumin,coriander powder,turmeric,chili powder,dry ginger powder,garam masala,salt",
+ ["Soak the chunks in hot water 10 minutes. Squeeze dry and chop small.","Cook cumin, tomato and spices in the oil until the oil shows.","Add chunks, peas and 100 ml water. Simmer 8 minutes."])
+rec("jain_tofu_tikka","Tofu tikka with peppers","lunch,dinner",2,35,"air_fryer",dict(tofu_extra_firm=397,greek_yogurt_nonfat=60,besan=15,bell_pepper=160,lemon_juice=10,oil=4.5),"chili powder,turmeric,cumin powder,coriander powder,kasuri methi,dry ginger powder,salt",
+ ["Press the tofu 10 minutes and cube it.","Mix yogurt, besan, lemon, oil and spices. Coat the tofu and peppers.","Air fry at 390F for 14 to 16 minutes in 2 batches."])
+rec("jain_palak_paneer","Palak paneer","lunch,dinner",2,25,"stove,blender",dict(paneer_low_fat=200,spinach=300,tomato=100,oil=4.5),"cumin,green chili,dry ginger powder,garam masala,salt",
+ ["Wilt the spinach and blend it with the chili.","Cook cumin and tomato in the oil until soft. Add the spices.","Add the spinach for 3 minutes, then the paneer for 3 more."])
+rec("paneer_pepper_sabzi","Paneer and pepper sabzi","lunch,dinner",2,20,"stove",dict(paneer_low_fat=200,bell_pepper=240,tomato=200,oil=4.5),"cumin,coriander powder,turmeric,chili powder,kasuri methi,salt",
+ ["Cook cumin and tomato in the oil until soft. Add the spices.","Add the peppers and cook 5 minutes.","Add the paneer and cook 3 minutes."])
+rec("tofu_broccoli_stir_fry","Tofu broccoli stir fry","lunch,dinner",2,25,"stove",dict(tofu_extra_firm=397,broccoli=250,bell_pepper=120,soy_sauce=25,cornstarch=11,oil=9),"dry ginger powder,chili flakes,black pepper,lemon",
+ ["Cube the tofu and coat it with the cornstarch.","Sear in the oil until golden and set aside.","Cook the veg on high for 4 minutes.","Return the tofu with the soy sauce and spices. Toss 2 minutes."])
+rec("bean_tomato_pasta","Black bean tomato pasta","lunch,dinner",2,25,"stove",dict(pasta_protein_dry=112,black_beans_canned=250,tomato=300,spinach=100,oil=9),"oregano,chili flakes,black pepper,salt",
+ ["Boil the pasta and save some water.","Cook the tomato and spices in the oil for 8 minutes into a sauce.","Add beans and spinach for 2 minutes. Toss with the pasta."])
+rec("moong_khichdi","Moong dal khichdi","lunch,dinner",2,30,"pressure_cooker",dict(moong_dal_dry=110,rice_dry=70,zucchini=100,peas_frozen=100,oil=9),"cumin,turmeric,black pepper,hing,salt",
+ ["Rinse the dal and rice.","Fry cumin and hing in the oil in the cooker.","Add everything with 700 ml water. Cook 4 whistles on medium.","Let the pressure drop on its own."],safety=[RC])
+rec("jain_bean_chaat","Black bean cucumber chaat","lunch,snack",1,5,"none",dict(black_beans_canned=250,tomato=80,cucumber=80,lemon_juice=10,coriander_fresh=5),"chaat masala,green chili",
+ ["Rinse the beans well.","Mix everything and serve."])
+rec("tofu_broccoli_bowl","Microwave tofu broccoli bowl","lunch,dinner",1,8,"microwave",dict(tofu_extra_firm=200,broccoli=170,soy_sauce=10,oil=2.5),"chili flakes,black pepper",
+ ["Microwave the broccoli with a splash of water for 3 minutes.","Add cubed tofu and heat 2 minutes until hot.","Drain, then toss with soy sauce, oil and spices."])
+rec("tofu_peanut_salad","Tofu peanut salad","lunch,dinner",1,10,"none",dict(tofu_extra_firm=170,cucumber=120,bell_pepper=80,cabbage=80,peanut_butter=20,soy_sauce=8,lemon_juice=15),"chili flakes",
+ ["Mix peanut butter, soy sauce and lemon with a little water.","Cube the tofu and chop the veg.","Toss everything together."])
 
 # reference math. swift must match this
 ACT=dict(sedentary=1.2,light=1.375,moderate=1.55,hard=1.725)

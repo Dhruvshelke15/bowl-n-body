@@ -555,7 +555,7 @@
   },
   {
    "id": "roti_whole_wheat",
-   "name": "Whole wheat roti, plain",
+   "name": "Whole wheat roti, plain, ready made",
    "category": "grain",
    "per_100g": {
     "cal": 264.0,
@@ -567,7 +567,11 @@
    "tags": [
     "gluten"
    ],
-   "price": null,
+   "price": {
+    "pack_g": 400,
+    "usd": 3.5,
+    "source": "estimate"
+   },
    "allowed_diets": [
     "non_vegetarian",
     "eggetarian",
@@ -1393,6 +1397,287 @@
    "price": {
     "pack_g": 454,
     "usd": 1.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "whole_wheat_flour",
+   "name": "Whole wheat flour (atta)",
+   "category": "grain",
+   "per_100g": {
+    "cal": 340.0,
+    "protein_g": 13.2,
+    "carbs_g": 72.0,
+    "fiber_g": 10.7,
+    "fat_g": 2.5
+   },
+   "tags": [
+    "gluten"
+   ],
+   "price": {
+    "pack_g": 4536,
+    "usd": 12.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "besan",
+   "name": "Chickpea flour (besan)",
+   "category": "legume",
+   "per_100g": {
+    "cal": 387.0,
+    "protein_g": 22.4,
+    "carbs_g": 57.8,
+    "fiber_g": 10.8,
+    "fat_g": 6.7
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 907,
+    "usd": 4.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "moong_dal_dry",
+   "name": "Split moong dal, dry",
+   "category": "legume",
+   "per_100g": {
+    "cal": 347.0,
+    "protein_g": 24.0,
+    "carbs_g": 63.0,
+    "fiber_g": 8.2,
+    "fat_g": 1.2
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 907,
+    "usd": 4.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "toor_dal_dry",
+   "name": "Toor dal, dry",
+   "category": "legume",
+   "per_100g": {
+    "cal": 343.0,
+    "protein_g": 21.7,
+    "carbs_g": 62.8,
+    "fiber_g": 15.0,
+    "fat_g": 1.5
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 907,
+    "usd": 4.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "semolina",
+   "name": "Semolina (rava), dry",
+   "category": "grain",
+   "per_100g": {
+    "cal": 360.0,
+    "protein_g": 12.7,
+    "carbs_g": 72.8,
+    "fiber_g": 3.9,
+    "fat_g": 1.1
+   },
+   "tags": [
+    "gluten"
+   ],
+   "price": {
+    "pack_g": 907,
+    "usd": 3.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "poha_dry",
+   "name": "Flattened rice (poha), dry",
+   "category": "grain",
+   "per_100g": {
+    "cal": 350.0,
+    "protein_g": 6.6,
+    "carbs_g": 77.0,
+    "fiber_g": 2.0,
+    "fat_g": 1.2
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 907,
+    "usd": 3.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "cabbage",
+   "name": "Cabbage",
+   "category": "veg",
+   "per_100g": {
+    "cal": 25.0,
+    "protein_g": 1.3,
+    "carbs_g": 5.8,
+    "fiber_g": 2.5,
+    "fat_g": 0.1
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 907,
+    "usd": 1.8,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "zucchini",
+   "name": "Zucchini",
+   "category": "veg",
+   "per_100g": {
+    "cal": 17.0,
+    "protein_g": 1.2,
+    "carbs_g": 3.1,
+    "fiber_g": 1.0,
+    "fat_g": 0.3
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 454,
+    "usd": 1.6,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "green_beans",
+   "name": "Green beans",
+   "category": "veg",
+   "per_100g": {
+    "cal": 31.0,
+    "protein_g": 1.8,
+    "carbs_g": 7.0,
+    "fiber_g": 2.7,
+    "fat_g": 0.2
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 340,
+    "usd": 1.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "peas_frozen",
+   "name": "Green peas, frozen",
+   "category": "veg",
+   "per_100g": {
+    "cal": 77.0,
+    "protein_g": 5.2,
+    "carbs_g": 13.6,
+    "fiber_g": 4.5,
+    "fat_g": 0.4
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 340,
+    "usd": 1.2,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "peanuts",
+   "name": "Peanuts",
+   "category": "fat",
+   "per_100g": {
+    "cal": 567.0,
+    "protein_g": 25.8,
+    "carbs_g": 16.1,
+    "fiber_g": 8.5,
+    "fat_g": 49.2
+   },
+   "tags": [
+    "peanut"
+   ],
+   "price": {
+    "pack_g": 454,
+    "usd": 2.5,
     "source": "estimate"
    },
    "allowed_diets": [

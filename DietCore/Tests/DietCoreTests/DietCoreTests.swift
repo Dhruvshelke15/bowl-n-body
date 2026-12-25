@@ -90,8 +90,8 @@ private struct Vectors: Decodable {
     }
     let data = try loadData()
     let rows = try decode(File.self, json("recipes")).recipes
-    #expect(data.foods.count == 55)
-    #expect(data.recipes.count == 40)
+    #expect(data.foods.count == 66)
+    #expect(data.recipes.count == 62)
     for (recipe, row) in zip(data.recipes, rows) {
         let m = try data.macrosPerServing(recipe)
         #expect(abs(m.cal - row.perServing.cal) <= 1, "\(recipe.id)")

@@ -53,7 +53,7 @@ private struct RecipeList: View {
 
     var body: some View {
         Page {
-            Note("We cannot check spices yet. Read the spice list if you have an allergy or follow a Jain diet.")
+            Note("Spice blends differ by brand. Check the label if you have an allergy or follow a Jain diet.")
             if recipes.isEmpty { Text("No recipes fit your food choices yet.") }
             ForEach(recipes) { recipe in
                 NavigationLink { RecipeView(recipe: recipe) } label: {
@@ -87,6 +87,9 @@ private struct RecipeView: View {
                     Text("\(FoodData.bundled.foods[item.foodId]?.name ?? item.foodId): \(item.grams.formatted()) g")
                 }
                 if !recipe.spices.isEmpty { Text("Spices: \(recipe.spices.formatted(.list(type: .and)))") }
+                if !recipe.checkLabels.isEmpty {
+                    Note("Check the label on \(recipe.checkLabels.formatted(.list(type: .and))). Some brands add onion, garlic or wheat.")
+                }
             }
             Card {
                 Text("Steps").font(.headline)
