@@ -1,9 +1,9 @@
 // Safety gates and calorie math. Must match calc in tools/build_data.py
 
-public enum Sex: String, Codable, Sendable { case male, female }
-public enum Goal: String, Codable, Sendable { case lose, maintain, gain }
+public enum Sex: String, Codable, CaseIterable, Sendable { case male, female }
+public enum Goal: String, Codable, CaseIterable, Sendable { case lose, maintain, gain }
 
-public enum Activity: String, Codable, Sendable {
+public enum Activity: String, Codable, CaseIterable, Sendable {
     case sedentary, light, moderate, hard
 
     var factor: Double {
@@ -24,6 +24,9 @@ public enum HealthFlag: String, Codable, Sendable {
     case heartDisease = "heart_disease"
     case kidneyDisease = "kidney_disease"
     case clinicianOk = "clinician_ok"
+
+    // These need a clinician to agree first
+    public static let clinical: [HealthFlag] = [.bloodThinner, .diabetesMedication, .heartDisease, .kidneyDisease]
 }
 
 public struct BodyInput: Codable, Sendable {
@@ -81,16 +84,22 @@ public func calculateTargets(_ input: BodyInput) -> TargetResult {
     gate(input) ?? .ok(targets(input))
 }
 
+// The gates that need no weight or height, so the form can stop before asking for them.
+// Pass a nil age only when it has not been asked yet
+public func earlyGate(flags: Set<HealthFlag>, age: Int?) -> TargetResult? {
+    if flags.contains(.eatingDisorderHistory) { return .noNumbers }
+    if let age, age < 18 { return .blocked(.under18) }
+    if !flags.isDisjoint(with: [.pregnant, .breastfeeding]) { return .blocked(.pregnantOrBreastfeeding) }
+    return nil
+}
+
 // Order matters. See section 3 of the spec
 private func gate(_ i: BodyInput) -> TargetResult? {
-    if i.flags.contains(.eatingDisorderHistory) { return .noNumbers }
-    if i.age < 18 { return .blocked(.under18) }
-    if !i.flags.isDisjoint(with: [.pregnant, .breastfeeding]) { return .blocked(.pregnantOrBreastfeeding) }
+    if let early = earlyGate(flags: i.flags, age: i.age) { return early }
     if i.goal == .lose, min(bmi(i.weightKg, i.heightCm), bmi(i.goalWeightKg, i.heightCm)) < 18.5 {
         return .blocked(.bmiTooLowForLoss)
     }
-    let clinical: [HealthFlag] = [.bloodThinner, .diabetesMedication, .heartDisease, .kidneyDisease]
-    if !i.flags.contains(.clinicianOk), let flag = clinical.first(where: i.flags.contains) {
+    if !i.flags.contains(.clinicianOk), let flag = HealthFlag.clinical.first(where: i.flags.contains) {
         return .needsClinician(flag)
     }
     return nil

@@ -92,4 +92,20 @@ public struct FoodData: Sendable {
         }
         return total
     }
+
+    // Hard filters. A recipe is out if any ingredient is blocked. Spices have no tags yet, so they are not checked
+    public func recipes(diet: DietType, allergies: Set<String> = [], dislikes: Set<String> = []) -> [Recipe] {
+        var blocked = allergies
+        if allergies.contains("gluten") { blocked.insert("gluten_risk") }
+        return recipes.filter { recipe in
+            recipe.allowedDiets.contains(diet)
+                && blocked.isDisjoint(with: recipe.contains)
+                && recipe.ingredients.allSatisfy { item in
+                    guard let food = foods[item.foodId] else { return false }
+                    return food.allowedDiets.contains(diet)
+                        && blocked.isDisjoint(with: food.tags)
+                        && !dislikes.contains(food.id)
+                }
+        }
+    }
 }

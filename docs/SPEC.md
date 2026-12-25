@@ -27,6 +27,8 @@ A person fills in a short form. The app works out daily calories and macros, bui
 
 Support kg and lb, cm and feet. Store metric only.
 
+Ask the health questions first. If a gate already applies, stop before asking for weight or height. Lab values come after milestone 2.
+
 Diet types are non vegetarian, eggetarian, vegetarian, vegan and Jain.
 
 ## 3. Safety gates
@@ -271,8 +273,9 @@ Support Dynamic Type, VoiceOver and dark mode from the start.
 ## 11. Data model
 
 ```swift
-@Model Profile      { birthDate, sex, heightCm, goalKg, goal, activity, liftDays, dietType,
-                      allergies, dislikes, tools, cookMinutes, monthlyBudget, healthFlags }
+@Model Profile      { name, healthFlags, birthDate, sex, heightCm, goalKg, goal, waistCm, activity,
+                      liftDays, cardioDays, cardioType, watchCalories, dietType, allergies,
+                      dislikes, tools, cookMinutes, monthlyBudget, people }
 @Model LabValue     { kind, value, unit, date, rangeLow, rangeHigh }
 @Model WeightEntry  { date, kg }
 @Model WaistEntry   { date, cm }

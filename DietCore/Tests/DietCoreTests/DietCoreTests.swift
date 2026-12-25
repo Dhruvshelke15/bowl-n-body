@@ -14,7 +14,7 @@ private func decode<T: Decodable>(_ type: T.Type, _ data: Data) throws -> T {
     return try decoder.decode(type, from: data)
 }
 
-private func loadData() throws -> FoodData {
+func loadData() throws -> FoodData {
     try FoodData(foods: json("foods"), recipes: json("recipes"))
 }
 
