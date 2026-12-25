@@ -1,0 +1,343 @@
+{
+ "schema": 1,
+ "cases": [
+  {
+   "input": {
+    "sex": "male",
+    "age": 26,
+    "height_cm": 168,
+    "weight_kg": 75,
+    "goal_weight_kg": 68,
+    "goal": "lose",
+    "activity": "light",
+    "lift_days": 4,
+    "flags": []
+   },
+   "expected": {
+    "status": "ok",
+    "bmr": 1675,
+    "tdee": 2303,
+    "calories": 1800,
+    "protein_g": 122,
+    "fat_g": 48,
+    "carbs_g": 220,
+    "fiber_g": 25,
+    "weeks_to_goal": 16,
+    "note": null
+   }
+  },
+  {
+   "input": {
+    "sex": "male",
+    "age": 26,
+    "height_cm": 168,
+    "weight_kg": 75,
+    "goal_weight_kg": 68,
+    "goal": "lose",
+    "activity": "moderate",
+    "lift_days": 4,
+    "flags": []
+   },
+   "expected": {
+    "status": "ok",
+    "bmr": 1675,
+    "tdee": 2596,
+    "calories": 2100,
+    "protein_g": 122,
+    "fat_g": 48,
+    "carbs_g": 295,
+    "fiber_g": 29,
+    "weeks_to_goal": 16,
+    "note": null
+   }
+  },
+  {
+   "input": {
+    "sex": "female",
+    "age": 30,
+    "height_cm": 160,
+    "weight_kg": 70,
+    "goal_weight_kg": 60,
+    "goal": "lose",
+    "activity": "light",
+    "lift_days": 2,
+    "flags": []
+   },
+   "expected": {
+    "status": "ok",
+    "bmr": 1389,
+    "tdee": 1910,
+    "calories": 1430,
+    "protein_g": 108,
+    "fat_g": 42,
+    "carbs_g": 155,
+    "fiber_g": 25,
+    "weeks_to_goal": 23,
+    "note": null
+   }
+  },
+  {
+   "input": {
+    "sex": "female",
+    "age": 45,
+    "height_cm": 152,
+    "weight_kg": 58,
+    "goal_weight_kg": 52,
+    "goal": "lose",
+    "activity": "sedentary",
+    "lift_days": 0,
+    "flags": []
+   },
+   "expected": {
+    "status": "ok",
+    "bmr": 1144,
+    "tdee": 1373,
+    "calories": 1200,
+    "protein_g": 73,
+    "fat_g": 36,
+    "carbs_g": 146,
+    "fiber_g": 25,
+    "weeks_to_goal": 39,
+    "note": "floor_applied"
+   }
+  },
+  {
+   "input": {
+    "sex": "male",
+    "age": 35,
+    "height_cm": 178,
+    "weight_kg": 80,
+    "goal_weight_kg": 80,
+    "goal": "maintain",
+    "activity": "moderate",
+    "lift_days": 3,
+    "flags": []
+   },
+   "expected": {
+    "status": "ok",
+    "bmr": 1743,
+    "tdee": 2701,
+    "calories": 2700,
+    "protein_g": 144,
+    "fat_g": 56,
+    "carbs_g": 405,
+    "fiber_g": 38,
+    "weeks_to_goal": null,
+    "note": null
+   }
+  },
+  {
+   "input": {
+    "sex": "male",
+    "age": 22,
+    "height_cm": 180,
+    "weight_kg": 65,
+    "goal_weight_kg": 72,
+    "goal": "gain",
+    "activity": "hard",
+    "lift_days": 5,
+    "flags": []
+   },
+   "expected": {
+    "status": "ok",
+    "bmr": 1670,
+    "tdee": 2881,
+    "calories": 3130,
+    "protein_g": 130,
+    "fat_g": 50,
+    "carbs_g": 540,
+    "fiber_g": 44,
+    "weeks_to_goal": null,
+    "note": null
+   }
+  },
+  {
+   "input": {
+    "sex": "male",
+    "age": 60,
+    "height_cm": 165,
+    "weight_kg": 62,
+    "goal_weight_kg": 58,
+    "goal": "lose",
+    "activity": "sedentary",
+    "lift_days": 0,
+    "flags": []
+   },
+   "expected": {
+    "status": "ok",
+    "bmr": 1356,
+    "tdee": 1628,
+    "calories": 1500,
+    "protein_g": 81,
+    "fat_g": 41,
+    "carbs_g": 202,
+    "fiber_g": 25,
+    "weeks_to_goal": 35,
+    "note": "floor_applied"
+   }
+  },
+  {
+   "input": {
+    "sex": "male",
+    "age": 16,
+    "height_cm": 170,
+    "weight_kg": 70,
+    "goal_weight_kg": 65,
+    "goal": "lose",
+    "activity": "light",
+    "lift_days": 2,
+    "flags": []
+   },
+   "expected": {
+    "status": "blocked",
+    "reason": "under_18"
+   }
+  },
+  {
+   "input": {
+    "sex": "female",
+    "age": 28,
+    "height_cm": 162,
+    "weight_kg": 64,
+    "goal_weight_kg": 58,
+    "goal": "lose",
+    "activity": "light",
+    "lift_days": 2,
+    "flags": [
+     "pregnant"
+    ]
+   },
+   "expected": {
+    "status": "blocked",
+    "reason": "pregnant_or_breastfeeding"
+   }
+  },
+  {
+   "input": {
+    "sex": "female",
+    "age": 28,
+    "height_cm": 162,
+    "weight_kg": 64,
+    "goal_weight_kg": 58,
+    "goal": "lose",
+    "activity": "light",
+    "lift_days": 2,
+    "flags": [
+     "eating_disorder_history"
+    ]
+   },
+   "expected": {
+    "status": "no_numbers",
+    "reason": "eating_disorder_history"
+   }
+  },
+  {
+   "input": {
+    "sex": "female",
+    "age": 28,
+    "height_cm": 170,
+    "weight_kg": 52,
+    "goal_weight_kg": 48,
+    "goal": "lose",
+    "activity": "light",
+    "lift_days": 2,
+    "flags": []
+   },
+   "expected": {
+    "status": "blocked",
+    "reason": "bmi_too_low_for_loss"
+   }
+  },
+  {
+   "input": {
+    "sex": "female",
+    "age": 28,
+    "height_cm": 162,
+    "weight_kg": 64,
+    "goal_weight_kg": 58,
+    "goal": "lose",
+    "activity": "light",
+    "lift_days": 2,
+    "flags": [
+     "kidney_disease"
+    ]
+   },
+   "expected": {
+    "status": "needs_clinician",
+    "reason": "kidney_disease"
+   }
+  },
+  {
+   "input": {
+    "sex": "female",
+    "age": 28,
+    "height_cm": 162,
+    "weight_kg": 64,
+    "goal_weight_kg": 58,
+    "goal": "lose",
+    "activity": "light",
+    "lift_days": 2,
+    "flags": [
+     "diabetes_medication"
+    ]
+   },
+   "expected": {
+    "status": "needs_clinician",
+    "reason": "diabetes_medication"
+   }
+  },
+  {
+   "input": {
+    "sex": "female",
+    "age": 28,
+    "height_cm": 162,
+    "weight_kg": 64,
+    "goal_weight_kg": 58,
+    "goal": "lose",
+    "activity": "light",
+    "lift_days": 2,
+    "flags": [
+     "diabetes_medication",
+     "clinician_ok"
+    ]
+   },
+   "expected": {
+    "status": "ok",
+    "bmr": 1352,
+    "tdee": 1858,
+    "calories": 1390,
+    "protein_g": 104,
+    "fat_g": 41,
+    "carbs_g": 151,
+    "fiber_g": 25,
+    "weeks_to_goal": 15,
+    "note": null
+   }
+  },
+  {
+   "input": {
+    "sex": "female",
+    "age": 70,
+    "height_cm": 150,
+    "weight_kg": 45,
+    "goal_weight_kg": 42,
+    "goal": "lose",
+    "activity": "sedentary",
+    "lift_days": 0,
+    "flags": []
+   },
+   "expected": {
+    "status": "ok",
+    "bmr": 877,
+    "tdee": 1052,
+    "calories": 1050,
+    "protein_g": 59,
+    "fat_g": 29,
+    "carbs_g": 138,
+    "fiber_g": 25,
+    "weeks_to_goal": null,
+    "note": "floor_applied"
+   }
+  }
+ ]
+}

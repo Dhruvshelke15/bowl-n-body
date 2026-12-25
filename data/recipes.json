@@ -1,0 +1,2686 @@
+{
+ "schema": 1,
+ "recipes": [
+  {
+   "id": "oats_bowl",
+   "name": "Oats yogurt bowl",
+   "slots": [
+    "breakfast"
+   ],
+   "servings": 1,
+   "total_minutes": 5,
+   "tools": [
+    "microwave"
+   ],
+   "ingredients": [
+    {
+     "food_id": "oats_dry",
+     "grams": 35
+    },
+    {
+     "food_id": "milk_skim",
+     "grams": 60
+    },
+    {
+     "food_id": "greek_yogurt_nonfat",
+     "grams": 100
+    },
+    {
+     "food_id": "flax_ground",
+     "grams": 7
+    },
+    {
+     "food_id": "apple",
+     "grams": 90
+    }
+   ],
+   "spices": [
+    "cinnamon"
+   ],
+   "steps": [
+    "Cook the oats in the milk and a splash of water for 90 seconds.",
+    "Let it cool a little so the yogurt does not split.",
+    "Stir in yogurt and flax. Top with diced apple and cinnamon."
+   ],
+   "swaps": [
+    "Berries 60 g or half a pear can replace the apple."
+   ],
+   "safety": [],
+   "contains": [
+    "dairy",
+    "gluten_risk"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 296.0,
+    "protein_g": 18.4,
+    "carbs_g": 44.7,
+    "fiber_g": 7.6,
+    "fat_g": 5.9
+   }
+  },
+  {
+   "id": "masala_oats",
+   "name": "Masala oats",
+   "slots": [
+    "breakfast"
+   ],
+   "servings": 1,
+   "total_minutes": 12,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "oats_dry",
+     "grams": 40
+    },
+    {
+     "food_id": "onion",
+     "grams": 50
+    },
+    {
+     "food_id": "tomato",
+     "grams": 60
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    }
+   ],
+   "spices": [
+    "cumin",
+    "turmeric",
+    "chili powder",
+    "salt"
+   ],
+   "steps": [
+    "Cook onion and tomato in oil with the spices until soft.",
+    "Add 200 ml water and boil.",
+    "Stir in oats and cook 3 minutes until thick."
+   ],
+   "swaps": [
+    "Add 2 boiled eggs or 100 g tofu for protein.",
+    "For Jain, drop onion, garlic and ginger. Use hing, dry ginger powder and extra tomato."
+   ],
+   "safety": [],
+   "contains": [
+    "gluten_risk",
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan"
+   ],
+   "per_serving": {
+    "cal": 222.0,
+    "protein_g": 6.4,
+    "carbs_g": 34.1,
+    "fiber_g": 5.6,
+    "fat_g": 7.3
+   }
+  },
+  {
+   "id": "baked_oats",
+   "name": "Apple cinnamon baked oats",
+   "slots": [
+    "breakfast",
+    "dessert"
+   ],
+   "servings": 2,
+   "total_minutes": 35,
+   "tools": [
+    "oven"
+   ],
+   "ingredients": [
+    {
+     "food_id": "oats_dry",
+     "grams": 70
+    },
+    {
+     "food_id": "apple",
+     "grams": 180
+    },
+    {
+     "food_id": "egg",
+     "grams": 100
+    },
+    {
+     "food_id": "greek_yogurt_nonfat",
+     "grams": 150
+    },
+    {
+     "food_id": "milk_skim",
+     "grams": 60
+    },
+    {
+     "food_id": "flax_ground",
+     "grams": 7
+    }
+   ],
+   "spices": [
+    "cinnamon",
+    "baking powder",
+    "salt"
+   ],
+   "steps": [
+    "Heat oven to 350F.",
+    "Whisk eggs, yogurt and milk. Stir in the dry items and apple.",
+    "Bake in a small greased dish 25 minutes until set."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "dairy",
+    "egg",
+    "gluten_risk"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian"
+   ],
+   "per_serving": {
+    "cal": 324.0,
+    "protein_g": 20.5,
+    "carbs_g": 41.7,
+    "fiber_g": 6.7,
+    "fat_g": 9.0
+   }
+  },
+  {
+   "id": "masala_omelette",
+   "name": "Masala omelette",
+   "slots": [
+    "breakfast",
+    "lunch"
+   ],
+   "servings": 1,
+   "total_minutes": 12,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "egg",
+     "grams": 150
+    },
+    {
+     "food_id": "onion",
+     "grams": 40
+    },
+    {
+     "food_id": "tomato",
+     "grams": 40
+    },
+    {
+     "food_id": "bell_pepper",
+     "grams": 40
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    }
+   ],
+   "spices": [
+    "turmeric",
+    "chili powder",
+    "green chili",
+    "salt"
+   ],
+   "steps": [
+    "Beat the eggs with chopped veg and spices.",
+    "Cook covered on medium in the oil until fully set."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "egg",
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian"
+   ],
+   "per_serving": {
+    "cal": 288.0,
+    "protein_g": 20.1,
+    "carbs_g": 8.7,
+    "fiber_g": 2.0,
+    "fat_g": 19.0
+   }
+  },
+  {
+   "id": "egg_bhurji",
+   "name": "Egg bhurji",
+   "slots": [
+    "breakfast",
+    "dinner"
+   ],
+   "servings": 1,
+   "total_minutes": 10,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "egg",
+     "grams": 150
+    },
+    {
+     "food_id": "onion",
+     "grams": 55
+    },
+    {
+     "food_id": "tomato",
+     "grams": 80
+    },
+    {
+     "food_id": "oil",
+     "grams": 2.5
+    }
+   ],
+   "spices": [
+    "turmeric",
+    "chili powder",
+    "coriander",
+    "salt"
+   ],
+   "steps": [
+    "Cook onion in oil until soft.",
+    "Add tomato and spices for 2 minutes.",
+    "Pour in beaten eggs and scramble on low until set."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "egg",
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian"
+   ],
+   "per_serving": {
+    "cal": 273.0,
+    "protein_g": 20.2,
+    "carbs_g": 9.3,
+    "fiber_g": 1.9,
+    "fat_g": 17.0
+   }
+  },
+  {
+   "id": "egg_curry",
+   "name": "Egg curry",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 30,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "egg",
+     "grams": 250
+    },
+    {
+     "food_id": "onion",
+     "grams": 110
+    },
+    {
+     "food_id": "tomato",
+     "grams": 240
+    },
+    {
+     "food_id": "ginger_garlic_paste",
+     "grams": 8
+    },
+    {
+     "food_id": "oil",
+     "grams": 9
+    }
+   ],
+   "spices": [
+    "cumin",
+    "chili powder",
+    "coriander powder",
+    "turmeric",
+    "garam masala",
+    "salt"
+   ],
+   "steps": [
+    "Boil and peel the eggs.",
+    "Cook onion golden in oil. Add paste, then tomato and spices until oil shows.",
+    "Add 150 ml water, simmer 5 minutes, add eggs and simmer 3 more."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "egg",
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian"
+   ],
+   "per_serving": {
+    "cal": 266.0,
+    "protein_g": 17.6,
+    "carbs_g": 11.5,
+    "fiber_g": 2.5,
+    "fat_g": 16.7
+   }
+  },
+  {
+   "id": "egg_fried_rice",
+   "name": "Egg fried rice",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 1,
+   "total_minutes": 15,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "egg",
+     "grams": 150
+    },
+    {
+     "food_id": "rice_dry",
+     "grams": 35
+    },
+    {
+     "food_id": "mixed_veg_frozen",
+     "grams": 100
+    },
+    {
+     "food_id": "garlic",
+     "grams": 6
+    },
+    {
+     "food_id": "soy_sauce",
+     "grams": 10
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    }
+   ],
+   "spices": [
+    "black pepper"
+   ],
+   "steps": [
+    "Use cold cooked rice.",
+    "Scramble the eggs and set aside.",
+    "Cook garlic and veg on high 3 minutes. Add rice, soy and pepper for 3 minutes. Return the eggs."
+   ],
+   "swaps": [],
+   "safety": [
+    "Cool cooked rice fast and chill it within 1 hour. Reheat until steaming."
+   ],
+   "contains": [
+    "egg",
+    "gluten",
+    "onion_garlic",
+    "root",
+    "soy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian"
+   ],
+   "per_serving": {
+    "cal": 460.0,
+    "protein_g": 25.8,
+    "carbs_g": 44.6,
+    "fiber_g": 4.7,
+    "fat_g": 19.6
+   }
+  },
+  {
+   "id": "masala_french_toast",
+   "name": "Masala french toast",
+   "slots": [
+    "breakfast"
+   ],
+   "servings": 1,
+   "total_minutes": 15,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "egg",
+     "grams": 250
+    },
+    {
+     "food_id": "bread_multigrain",
+     "grams": 90
+    },
+    {
+     "food_id": "milk_skim",
+     "grams": 30
+    },
+    {
+     "food_id": "onion",
+     "grams": 30
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    }
+   ],
+   "spices": [
+    "turmeric",
+    "chili powder",
+    "coriander",
+    "salt"
+   ],
+   "steps": [
+    "Beat eggs, milk, onion and spices.",
+    "Soak the bread, then cook 2 to 3 minutes a side.",
+    "Cook the leftover egg as a small omelette."
+   ],
+   "swaps": [
+    "Sweet version uses cinnamon and vanilla in place of onion and spices."
+   ],
+   "safety": [],
+   "contains": [
+    "dairy",
+    "egg",
+    "gluten",
+    "onion_garlic",
+    "root",
+    "soy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian"
+   ],
+   "per_serving": {
+    "cal": 660.0,
+    "protein_g": 42.8,
+    "carbs_g": 51.9,
+    "fiber_g": 6.5,
+    "fat_g": 32.3
+   }
+  },
+  {
+   "id": "rajma",
+   "name": "Rajma or black bean curry",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 50,
+   "tools": [
+    "stove",
+    "pressure_cooker"
+   ],
+   "ingredients": [
+    {
+     "food_id": "black_beans_dry",
+     "grams": 150
+    },
+    {
+     "food_id": "onion",
+     "grams": 110
+    },
+    {
+     "food_id": "tomato",
+     "grams": 200
+    },
+    {
+     "food_id": "ginger_garlic_paste",
+     "grams": 8
+    },
+    {
+     "food_id": "oil",
+     "grams": 6.5
+    }
+   ],
+   "spices": [
+    "cumin",
+    "coriander powder",
+    "turmeric",
+    "chili powder",
+    "garam masala",
+    "salt"
+   ],
+   "steps": [
+    "Soak the beans 8 hours, then drain and rinse.",
+    "Pressure cook until a bean squashes easily, about 4 whistles and 5 minutes on low.",
+    "Cook onion golden in oil. Add paste, then tomato and spices until oil shows.",
+    "Add beans and some cooking water. Simmer 10 minutes. Finish with garam masala."
+   ],
+   "swaps": [
+    "For Jain, drop onion, garlic and ginger. Use hing, dry ginger powder and extra tomato."
+   ],
+   "safety": [
+    "Red kidney beans must be boiled hard for at least 10 minutes. Never slow cook them from raw."
+   ],
+   "contains": [
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan"
+   ],
+   "per_serving": {
+    "cal": 328.0,
+    "protein_g": 17.8,
+    "carbs_g": 56.6,
+    "fiber_g": 13.8,
+    "fat_g": 4.6
+   }
+  },
+  {
+   "id": "dal_tadka",
+   "name": "Dal tadka",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 25,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "masoor_dry",
+     "grams": 100
+    },
+    {
+     "food_id": "garlic",
+     "grams": 9
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    }
+   ],
+   "spices": [
+    "turmeric",
+    "cumin",
+    "fenugreek seeds",
+    "chili powder",
+    "salt"
+   ],
+   "steps": [
+    "Rinse the dal and boil with turmeric and salt 20 minutes until mushy.",
+    "Fry cumin, fenugreek and garlic in oil until golden.",
+    "Pour over the dal."
+   ],
+   "swaps": [
+    "For Jain, drop onion, garlic and ginger. Use hing, dry ginger powder and extra tomato."
+   ],
+   "safety": [],
+   "contains": [
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan"
+   ],
+   "per_serving": {
+    "cal": 203.0,
+    "protein_g": 12.6,
+    "carbs_g": 33.2,
+    "fiber_g": 5.4,
+    "fat_g": 2.8
+   }
+  },
+  {
+   "id": "chana_masala",
+   "name": "Chickpea curry",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 50,
+   "tools": [
+    "stove",
+    "pressure_cooker"
+   ],
+   "ingredients": [
+    {
+     "food_id": "chickpeas_dry",
+     "grams": 150
+    },
+    {
+     "food_id": "onion",
+     "grams": 110
+    },
+    {
+     "food_id": "tomato",
+     "grams": 200
+    },
+    {
+     "food_id": "ginger_garlic_paste",
+     "grams": 8
+    },
+    {
+     "food_id": "oil",
+     "grams": 6.5
+    }
+   ],
+   "spices": [
+    "cumin",
+    "coriander powder",
+    "turmeric",
+    "chili powder",
+    "amchur",
+    "salt"
+   ],
+   "steps": [
+    "Soak the chickpeas 8 hours, then pressure cook until soft.",
+    "Make the same onion tomato masala as rajma.",
+    "Add chickpeas and simmer 10 minutes."
+   ],
+   "swaps": [
+    "For Jain, drop onion, garlic and ginger. Use hing, dry ginger powder and extra tomato."
+   ],
+   "safety": [],
+   "contains": [
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan"
+   ],
+   "per_serving": {
+    "cal": 356.0,
+    "protein_g": 17.0,
+    "carbs_g": 57.1,
+    "fiber_g": 11.4,
+    "fat_g": 8.0
+   }
+  },
+  {
+   "id": "bean_chaat",
+   "name": "Black bean chaat",
+   "slots": [
+    "lunch",
+    "snack"
+   ],
+   "servings": 1,
+   "total_minutes": 5,
+   "tools": [
+    "none"
+   ],
+   "ingredients": [
+    {
+     "food_id": "black_beans_canned",
+     "grams": 250
+    },
+    {
+     "food_id": "onion",
+     "grams": 30
+    },
+    {
+     "food_id": "tomato",
+     "grams": 60
+    },
+    {
+     "food_id": "cucumber",
+     "grams": 60
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 10
+    }
+   ],
+   "spices": [
+    "chaat masala",
+    "green chili"
+   ],
+   "steps": [
+    "Rinse the beans well.",
+    "Mix everything and serve."
+   ],
+   "swaps": [
+    "For Jain, drop the onion."
+   ],
+   "safety": [],
+   "contains": [
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan"
+   ],
+   "per_serving": {
+    "cal": 262.0,
+    "protein_g": 16.3,
+    "carbs_g": 49.5,
+    "fiber_g": 18.8,
+    "fat_g": 1.0
+   }
+  },
+  {
+   "id": "bean_soup",
+   "name": "Black bean soup",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 1,
+   "total_minutes": 20,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "black_beans_dry",
+     "grams": 75
+    },
+    {
+     "food_id": "onion",
+     "grams": 55
+    },
+    {
+     "food_id": "garlic",
+     "grams": 9
+    },
+    {
+     "food_id": "oil",
+     "grams": 2.5
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 5
+    }
+   ],
+   "spices": [
+    "cumin",
+    "black pepper",
+    "salt"
+   ],
+   "steps": [
+    "Use cooked beans.",
+    "Cook onion and garlic in oil. Add beans and 300 ml water with spices. Simmer 10 minutes.",
+    "Blend half and stir it back in. Finish with lemon."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan"
+   ],
+   "per_serving": {
+    "cal": 314.0,
+    "protein_g": 17.4,
+    "carbs_g": 55.2,
+    "fiber_g": 12.8,
+    "fat_g": 3.7
+   }
+  },
+  {
+   "id": "bean_sundal",
+   "name": "Black bean sundal",
+   "slots": [
+    "lunch",
+    "snack"
+   ],
+   "servings": 1,
+   "total_minutes": 10,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "black_beans_dry",
+     "grams": 75
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    },
+    {
+     "food_id": "coconut_grated",
+     "grams": 7
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 5
+    }
+   ],
+   "spices": [
+    "mustard seeds",
+    "curry leaves",
+    "dry red chili",
+    "turmeric",
+    "salt"
+   ],
+   "steps": [
+    "Use cooked and drained beans.",
+    "Pop mustard seeds, curry leaves and chili in oil.",
+    "Toss in beans, turmeric and salt for 3 minutes. Finish with coconut and lemon."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "coconut"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 321.0,
+    "protein_g": 16.5,
+    "carbs_g": 48.2,
+    "fiber_g": 12.3,
+    "fat_g": 7.9
+   }
+  },
+  {
+   "id": "soy_chunk_curry",
+   "name": "Soy chunk curry",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 1,
+   "total_minutes": 25,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "soy_chunks_dry",
+     "grams": 50
+    },
+    {
+     "food_id": "onion",
+     "grams": 55
+    },
+    {
+     "food_id": "tomato",
+     "grams": 120
+    },
+    {
+     "food_id": "ginger_garlic_paste",
+     "grams": 5
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    }
+   ],
+   "spices": [
+    "cumin",
+    "coriander powder",
+    "turmeric",
+    "chili powder",
+    "garam masala",
+    "salt"
+   ],
+   "steps": [
+    "Soak chunks in hot water 10 minutes and squeeze dry.",
+    "Cook onion golden, add paste, tomato and spices until oil shows.",
+    "Add chunks and 100 ml water. Simmer 8 minutes."
+   ],
+   "swaps": [
+    "For Jain, drop onion, garlic and ginger. Use hing, dry ginger powder and extra tomato."
+   ],
+   "safety": [],
+   "contains": [
+    "onion_garlic",
+    "root",
+    "soy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan"
+   ],
+   "per_serving": {
+    "cal": 261.0,
+    "protein_g": 27.8,
+    "carbs_g": 27.3,
+    "fiber_g": 9.0,
+    "fat_g": 5.1
+   }
+  },
+  {
+   "id": "paneer_bhurji",
+   "name": "Paneer bhurji",
+   "slots": [
+    "breakfast",
+    "dinner"
+   ],
+   "servings": 1,
+   "total_minutes": 12,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "paneer_low_fat",
+     "grams": 100
+    },
+    {
+     "food_id": "onion",
+     "grams": 55
+    },
+    {
+     "food_id": "tomato",
+     "grams": 80
+    },
+    {
+     "food_id": "oil",
+     "grams": 2.5
+    }
+   ],
+   "spices": [
+    "cumin",
+    "turmeric",
+    "chili powder",
+    "garam masala",
+    "salt"
+   ],
+   "steps": [
+    "Cook onion in oil with cumin.",
+    "Add tomato and spices for 3 minutes.",
+    "Crumble in paneer and cook 3 minutes."
+   ],
+   "swaps": [
+    "For Jain, drop onion, garlic and ginger. Use hing, dry ginger powder and extra tomato."
+   ],
+   "safety": [],
+   "contains": [
+    "dairy",
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian"
+   ],
+   "per_serving": {
+    "cal": 238.0,
+    "protein_g": 19.3,
+    "carbs_g": 12.2,
+    "fiber_g": 1.9,
+    "fat_g": 12.7
+   }
+  },
+  {
+   "id": "tandoori_leg",
+   "name": "Tandoori chicken leg",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 30,
+   "tools": [
+    "air_fryer",
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "chicken_leg_bone_in",
+     "grams": 512
+    },
+    {
+     "food_id": "ginger_garlic_paste",
+     "grams": 8
+    },
+    {
+     "food_id": "greek_yogurt_nonfat",
+     "grams": 80
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 15
+    }
+   ],
+   "spices": [
+    "tandoori masala",
+    "kashmiri chili",
+    "kasuri methi",
+    "salt"
+   ],
+   "steps": [
+    "Trim fat, split at the joint and cut deep slits.",
+    "Rub in the marinade. Rest 1 hour or overnight.",
+    "Air fry at 380F for 20 to 22 minutes, flip halfway, then 2 minutes at 400F."
+   ],
+   "swaps": [
+    "No tandoori masala? Use chicken masala, extra kashmiri chili, lemon and amchur."
+   ],
+   "safety": [
+    "Cook poultry to 165F at the thickest part. Color alone is not a safe check.",
+    "Raw marinated chicken keeps 2 days in the fridge. Freeze it after that."
+   ],
+   "contains": [
+    "dairy",
+    "meat",
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian"
+   ],
+   "per_serving": {
+    "cal": 280.0,
+    "protein_g": 40.1,
+    "carbs_g": 2.8,
+    "fiber_g": 0.1,
+    "fat_g": 11.9
+   }
+  },
+  {
+   "id": "tikka_breast",
+   "name": "Chicken breast tikka",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 25,
+   "tools": [
+    "air_fryer",
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "chicken_breast_raw",
+     "grams": 372
+    },
+    {
+     "food_id": "greek_yogurt_nonfat",
+     "grams": 55
+    },
+    {
+     "food_id": "ginger_garlic_paste",
+     "grams": 5
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 10
+    }
+   ],
+   "spices": [
+    "chili powder",
+    "turmeric",
+    "garam masala",
+    "cumin powder",
+    "coriander powder",
+    "salt"
+   ],
+   "steps": [
+    "Cut into 1.5 inch cubes, coat and rest 30 minutes.",
+    "Air fry at 380F for 10 to 12 minutes in 2 batches. Shake halfway.",
+    "Rest 3 minutes."
+   ],
+   "swaps": [],
+   "safety": [
+    "Cook poultry to 165F at the thickest part. Color alone is not a safe check."
+   ],
+   "contains": [
+    "dairy",
+    "meat",
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian"
+   ],
+   "per_serving": {
+    "cal": 263.0,
+    "protein_g": 44.8,
+    "carbs_g": 1.8,
+    "fiber_g": 0.1,
+    "fat_g": 7.2
+   }
+  },
+  {
+   "id": "shawarma_leg",
+   "name": "Shawarma chicken",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 35,
+   "tools": [
+    "air_fryer"
+   ],
+   "ingredients": [
+    {
+     "food_id": "chicken_leg_bone_in",
+     "grams": 512
+    },
+    {
+     "food_id": "greek_yogurt_nonfat",
+     "grams": 40
+    },
+    {
+     "food_id": "garlic",
+     "grams": 9
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 30
+    }
+   ],
+   "spices": [
+    "cumin",
+    "coriander powder",
+    "paprika",
+    "turmeric",
+    "cinnamon",
+    "black pepper",
+    "salt"
+   ],
+   "steps": [
+    "Slit the pieces, rub in the paste and rest 30 minutes or overnight.",
+    "Air fry at 380F for 20 to 24 minutes, flip halfway.",
+    "Pull off the bone and slice."
+   ],
+   "swaps": [],
+   "safety": [
+    "Cook poultry to 165F at the thickest part. Color alone is not a safe check."
+   ],
+   "contains": [
+    "dairy",
+    "meat",
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian"
+   ],
+   "per_serving": {
+    "cal": 272.0,
+    "protein_g": 38.2,
+    "carbs_g": 3.2,
+    "fiber_g": 0.1,
+    "fat_g": 11.9
+   }
+  },
+  {
+   "id": "hariyali_leg",
+   "name": "Hariyali green chicken",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 35,
+   "tools": [
+    "air_fryer",
+    "blender"
+   ],
+   "ingredients": [
+    {
+     "food_id": "chicken_leg_bone_in",
+     "grams": 512
+    },
+    {
+     "food_id": "greek_yogurt_nonfat",
+     "grams": 60
+    },
+    {
+     "food_id": "coriander_fresh",
+     "grams": 40
+    },
+    {
+     "food_id": "garlic",
+     "grams": 12
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 15
+    }
+   ],
+   "spices": [
+    "mint",
+    "green chili",
+    "ginger",
+    "cumin",
+    "garam masala",
+    "salt"
+   ],
+   "steps": [
+    "Blend everything except the chicken.",
+    "Coat slit chicken and rest 30 minutes or more.",
+    "Air fry at 380F for 20 to 22 minutes, flip halfway."
+   ],
+   "swaps": [
+    "No mint? Use more coriander, a little spinach and kasuri methi."
+   ],
+   "safety": [
+    "Cook poultry to 165F at the thickest part. Color alone is not a safe check."
+   ],
+   "contains": [
+    "dairy",
+    "meat",
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian"
+   ],
+   "per_serving": {
+    "cal": 283.0,
+    "protein_g": 39.7,
+    "carbs_g": 4.3,
+    "fiber_g": 0.7,
+    "fat_g": 12.0
+   }
+  },
+  {
+   "id": "malai_leg",
+   "name": "Light malai chicken",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 35,
+   "tools": [
+    "air_fryer"
+   ],
+   "ingredients": [
+    {
+     "food_id": "chicken_leg_bone_in",
+     "grams": 512
+    },
+    {
+     "food_id": "greek_yogurt_nonfat",
+     "grams": 100
+    },
+    {
+     "food_id": "cream_heavy",
+     "grams": 15
+    },
+    {
+     "food_id": "ginger_garlic_paste",
+     "grams": 5
+    }
+   ],
+   "spices": [
+    "cardamom",
+    "black pepper",
+    "green chili",
+    "kasuri methi",
+    "salt"
+   ],
+   "steps": [
+    "Coat slit chicken and rest 2 hours or overnight.",
+    "Air fry at 380F for 20 to 22 minutes, flip halfway."
+   ],
+   "swaps": [],
+   "safety": [
+    "Cook poultry to 165F at the thickest part. Color alone is not a safe check."
+   ],
+   "contains": [
+    "dairy",
+    "meat",
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian"
+   ],
+   "per_serving": {
+    "cal": 288.0,
+    "protein_g": 41.2,
+    "carbs_g": 2.5,
+    "fiber_g": 0.1,
+    "fat_g": 12.4
+   }
+  },
+  {
+   "id": "kolhapuri_leg",
+   "name": "Kolhapuri garlic chili chicken",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 35,
+   "tools": [
+    "air_fryer",
+    "pressure_cooker"
+   ],
+   "ingredients": [
+    {
+     "food_id": "chicken_leg_bone_in",
+     "grams": 512
+    },
+    {
+     "food_id": "garlic",
+     "grams": 18
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 15
+    }
+   ],
+   "spices": [
+    "kashmiri chili",
+    "coriander powder",
+    "cumin powder",
+    "cloves",
+    "salt"
+   ],
+   "steps": [
+    "Rub the paste into slit chicken. Rest under 4 hours.",
+    "Air fry at 380F for 20 to 22 minutes, flip halfway."
+   ],
+   "swaps": [],
+   "safety": [
+    "Cook poultry to 165F at the thickest part. Color alone is not a safe check."
+   ],
+   "contains": [
+    "meat",
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian"
+   ],
+   "per_serving": {
+    "cal": 265.0,
+    "protein_g": 36.4,
+    "carbs_g": 3.5,
+    "fiber_g": 0.2,
+    "fat_g": 11.8
+   }
+  },
+  {
+   "id": "cooker_chicken_curry",
+   "name": "Pressure cooker chicken curry",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 3,
+   "total_minutes": 45,
+   "tools": [
+    "pressure_cooker"
+   ],
+   "ingredients": [
+    {
+     "food_id": "chicken_leg_bone_in",
+     "grams": 850
+    },
+    {
+     "food_id": "onion",
+     "grams": 220
+    },
+    {
+     "food_id": "tomato",
+     "grams": 240
+    },
+    {
+     "food_id": "ginger_garlic_paste",
+     "grams": 15
+    },
+    {
+     "food_id": "oil",
+     "grams": 9
+    }
+   ],
+   "spices": [
+    "cumin",
+    "bay leaf",
+    "cloves",
+    "cardamom",
+    "cinnamon",
+    "chicken masala",
+    "turmeric",
+    "chili powder",
+    "coriander powder",
+    "kasuri methi",
+    "salt"
+   ],
+   "steps": [
+    "Cook whole spices, then onion until golden.",
+    "Add paste, then tomato and powders until oil shows.",
+    "Add chicken and stir on high 5 minutes.",
+    "Add 150 ml water, cook 2 whistles on medium and let the pressure drop on its own."
+   ],
+   "swaps": [
+    "On an electric stove, move the cooker off the hot burner after the whistles."
+   ],
+   "safety": [
+    "Cook poultry to 165F at the thickest part. Color alone is not a safe check."
+   ],
+   "contains": [
+    "meat",
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian"
+   ],
+   "per_serving": {
+    "cal": 330.0,
+    "protein_g": 41.3,
+    "carbs_g": 10.9,
+    "fiber_g": 2.3,
+    "fat_g": 13.8
+   }
+  },
+  {
+   "id": "chilli_chicken",
+   "name": "Chilli chicken",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 3,
+   "total_minutes": 25,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "chicken_breast_raw",
+     "grams": 460
+    },
+    {
+     "food_id": "cornstarch",
+     "grams": 12
+    },
+    {
+     "food_id": "soy_sauce",
+     "grams": 25
+    },
+    {
+     "food_id": "onion",
+     "grams": 110
+    },
+    {
+     "food_id": "mixed_veg_frozen",
+     "grams": 150
+    },
+    {
+     "food_id": "garlic",
+     "grams": 12
+    },
+    {
+     "food_id": "oil",
+     "grams": 7
+    }
+   ],
+   "spices": [
+    "green chili",
+    "chili flakes",
+    "black pepper",
+    "lemon"
+   ],
+   "steps": [
+    "Toss cubes in cornstarch and some soy. Sear on high 6 minutes. Set aside.",
+    "Cook garlic, chili and veg on high 3 minutes.",
+    "Return the chicken with the rest of the soy. Toss 2 minutes."
+   ],
+   "swaps": [],
+   "safety": [
+    "Cook poultry to 165F at the thickest part. Color alone is not a safe check."
+   ],
+   "contains": [
+    "gluten",
+    "meat",
+    "onion_garlic",
+    "root",
+    "soy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian"
+   ],
+   "per_serving": {
+    "cal": 277.0,
+    "protein_g": 37.5,
+    "carbs_g": 15.5,
+    "fiber_g": 2.8,
+    "fat_g": 6.7
+   }
+  },
+  {
+   "id": "chicken_bhuna",
+   "name": "Chicken bhuna",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 3,
+   "total_minutes": 35,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "chicken_breast_raw",
+     "grams": 460
+    },
+    {
+     "food_id": "onion",
+     "grams": 165
+    },
+    {
+     "food_id": "tomato",
+     "grams": 240
+    },
+    {
+     "food_id": "ginger_garlic_paste",
+     "grams": 8
+    },
+    {
+     "food_id": "oil",
+     "grams": 9
+    }
+   ],
+   "spices": [
+    "cumin",
+    "chili powder",
+    "coriander powder",
+    "turmeric",
+    "garam masala",
+    "salt"
+   ],
+   "steps": [
+    "Cook onion golden with cumin.",
+    "Add paste, tomato and powders until oil shows.",
+    "Add chicken, cover and cook 12 minutes. Uncover 4 minutes until the masala clings."
+   ],
+   "swaps": [],
+   "safety": [
+    "Cook poultry to 165F at the thickest part. Color alone is not a safe check."
+   ],
+   "contains": [
+    "meat",
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian"
+   ],
+   "per_serving": {
+    "cal": 250.0,
+    "protein_g": 35.9,
+    "carbs_g": 8.8,
+    "fiber_g": 1.9,
+    "fat_g": 7.2
+   }
+  },
+  {
+   "id": "chicken_biryani",
+   "name": "Air fryer chicken biryani",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 60,
+   "tools": [
+    "air_fryer",
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "chicken_breast_raw",
+     "grams": 300
+    },
+    {
+     "food_id": "rice_dry",
+     "grams": 80
+    },
+    {
+     "food_id": "onion",
+     "grams": 80
+    },
+    {
+     "food_id": "greek_yogurt_nonfat",
+     "grams": 40
+    },
+    {
+     "food_id": "mixed_veg_frozen",
+     "grams": 100
+    },
+    {
+     "food_id": "ginger_garlic_paste",
+     "grams": 4
+    },
+    {
+     "food_id": "oil",
+     "grams": 9
+    }
+   ],
+   "spices": [
+    "bay leaf",
+    "cloves",
+    "cardamom",
+    "cinnamon",
+    "cumin",
+    "garam masala",
+    "chili powder",
+    "turmeric",
+    "salt"
+   ],
+   "steps": [
+    "Rub the chicken with the powders and air fry at 390F for 11 to 13 minutes.",
+    "Brown the onion, then add whole spices and paste.",
+    "On low, stir in yogurt, veg and chicken.",
+    "Top with rice soaked 20 minutes and 160 ml water. Cook covered on lowest heat 15 minutes. Rest 10."
+   ],
+   "swaps": [],
+   "safety": [
+    "Cook poultry to 165F at the thickest part. Color alone is not a safe check."
+   ],
+   "contains": [
+    "dairy",
+    "meat",
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian"
+   ],
+   "per_serving": {
+    "cal": 426.0,
+    "protein_g": 40.7,
+    "carbs_g": 43.1,
+    "fiber_g": 3.2,
+    "fat_g": 9.1
+   }
+  },
+  {
+   "id": "oat_crusted_chicken",
+   "name": "Oat crusted chicken",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 3,
+   "total_minutes": 30,
+   "tools": [
+    "air_fryer"
+   ],
+   "ingredients": [
+    {
+     "food_id": "chicken_breast_raw",
+     "grams": 460
+    },
+    {
+     "food_id": "oats_dry",
+     "grams": 50
+    },
+    {
+     "food_id": "egg",
+     "grams": 50
+    },
+    {
+     "food_id": "oil",
+     "grams": 7
+    }
+   ],
+   "spices": [
+    "chili powder",
+    "garlic powder",
+    "cumin powder",
+    "black pepper",
+    "salt"
+   ],
+   "steps": [
+    "Dip strips in egg, then press into spiced crushed oats.",
+    "Air fry at 390F for 10 to 12 minutes, flip at 6."
+   ],
+   "swaps": [
+    "Use 60 g seasoned panko in place of oats and skip the salt."
+   ],
+   "safety": [
+    "Cook poultry to 165F at the thickest part. Color alone is not a safe check."
+   ],
+   "contains": [
+    "egg",
+    "gluten_risk",
+    "meat"
+   ],
+   "allowed_diets": [
+    "non_vegetarian"
+   ],
+   "per_serving": {
+    "cal": 292.0,
+    "protein_g": 38.8,
+    "carbs_g": 11.4,
+    "fiber_g": 1.7,
+    "fat_g": 9.0
+   }
+  },
+  {
+   "id": "creamy_chicken_pasta",
+   "name": "Creamy garlic chicken pasta",
+   "slots": [
+    "dinner"
+   ],
+   "servings": 3,
+   "total_minutes": 30,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "chicken_breast_raw",
+     "grams": 370
+    },
+    {
+     "food_id": "pasta_dry",
+     "grams": 150
+    },
+    {
+     "food_id": "milk_skim",
+     "grams": 150
+    },
+    {
+     "food_id": "greek_yogurt_nonfat",
+     "grams": 100
+    },
+    {
+     "food_id": "mixed_veg_frozen",
+     "grams": 150
+    },
+    {
+     "food_id": "onion",
+     "grams": 55
+    },
+    {
+     "food_id": "garlic",
+     "grams": 18
+    },
+    {
+     "food_id": "cornstarch",
+     "grams": 4
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    }
+   ],
+   "spices": [
+    "oregano",
+    "chili flakes",
+    "black pepper",
+    "lemon",
+    "salt"
+   ],
+   "steps": [
+    "Boil the pasta 1 minute short and save some water.",
+    "Sear the chicken 6 minutes and set aside.",
+    "Cook onion, garlic and veg. Add milk whisked with cornstarch until thick.",
+    "Add pasta and chicken. Turn off the heat, then stir in the yogurt."
+   ],
+   "swaps": [],
+   "safety": [
+    "Cook poultry to 165F at the thickest part. Color alone is not a safe check."
+   ],
+   "contains": [
+    "dairy",
+    "gluten",
+    "meat",
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian"
+   ],
+   "per_serving": {
+    "cal": 437.0,
+    "protein_g": 41.6,
+    "carbs_g": 52.7,
+    "fiber_g": 4.0,
+    "fat_g": 5.9
+   }
+  },
+  {
+   "id": "tuna_rice_bowl",
+   "name": "Tuna rice bowl",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 1,
+   "total_minutes": 5,
+   "tools": [
+    "microwave"
+   ],
+   "ingredients": [
+    {
+     "food_id": "tuna_light_drained",
+     "grams": 113
+    },
+    {
+     "food_id": "rice_dry",
+     "grams": 35
+    },
+    {
+     "food_id": "mixed_veg_frozen",
+     "grams": 150
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 10
+    }
+   ],
+   "spices": [
+    "chili powder",
+    "salt"
+   ],
+   "steps": [
+    "Heat cooked rice and veg.",
+    "Mix in tuna, lemon and spices."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "fish",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian"
+   ],
+   "per_serving": {
+    "cal": 344.0,
+    "protein_g": 34.0,
+    "carbs_g": 48.4,
+    "fiber_g": 6.5,
+    "fat_g": 2.0
+   }
+  },
+  {
+   "id": "tuna_yogurt_salad",
+   "name": "Tuna yogurt salad",
+   "slots": [
+    "lunch",
+    "snack"
+   ],
+   "servings": 1,
+   "total_minutes": 5,
+   "tools": [
+    "none"
+   ],
+   "ingredients": [
+    {
+     "food_id": "tuna_light_drained",
+     "grams": 113
+    },
+    {
+     "food_id": "greek_yogurt_nonfat",
+     "grams": 50
+    },
+    {
+     "food_id": "onion",
+     "grams": 30
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 5
+    }
+   ],
+   "spices": [
+    "chili powder",
+    "black pepper",
+    "salt"
+   ],
+   "steps": [
+    "Mix everything. No cooking."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "dairy",
+    "fish",
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian"
+   ],
+   "per_serving": {
+    "cal": 161.0,
+    "protein_g": 32.0,
+    "carbs_g": 4.9,
+    "fiber_g": 0.5,
+    "fat_g": 1.3
+   }
+  },
+  {
+   "id": "tofu_tikka",
+   "name": "Air fryer tofu tikka",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 45,
+   "tools": [
+    "air_fryer"
+   ],
+   "ingredients": [
+    {
+     "food_id": "tofu_extra_firm",
+     "grams": 397
+    },
+    {
+     "food_id": "greek_yogurt_nonfat",
+     "grams": 60
+    },
+    {
+     "food_id": "ginger_garlic_paste",
+     "grams": 5
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 10
+    }
+   ],
+   "spices": [
+    "chili powder",
+    "turmeric",
+    "garam masala",
+    "cumin powder",
+    "coriander powder",
+    "kasuri methi",
+    "salt"
+   ],
+   "steps": [
+    "Press the tofu 20 minutes and cube.",
+    "Coat and rest 30 minutes.",
+    "Air fry at 390F for 14 to 16 minutes in 2 batches."
+   ],
+   "swaps": [
+    "For vegan, swap Greek yogurt for unsweetened soy yogurt and recompute macros.",
+    "For Jain, drop onion, garlic and ginger. Use hing, dry ginger powder and extra tomato."
+   ],
+   "safety": [],
+   "contains": [
+    "dairy",
+    "onion_garlic",
+    "root",
+    "soy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian"
+   ],
+   "per_serving": {
+    "cal": 250.0,
+    "protein_g": 26.0,
+    "carbs_g": 6.9,
+    "fiber_g": 1.7,
+    "fat_g": 13.9
+   }
+  },
+  {
+   "id": "chilli_tofu",
+   "name": "Chilli tofu",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 35,
+   "tools": [
+    "stove",
+    "air_fryer"
+   ],
+   "ingredients": [
+    {
+     "food_id": "tofu_extra_firm",
+     "grams": 397
+    },
+    {
+     "food_id": "cornstarch",
+     "grams": 11
+    },
+    {
+     "food_id": "soy_sauce",
+     "grams": 17
+    },
+    {
+     "food_id": "onion",
+     "grams": 110
+    },
+    {
+     "food_id": "bell_pepper",
+     "grams": 80
+    },
+    {
+     "food_id": "garlic",
+     "grams": 12
+    },
+    {
+     "food_id": "oil",
+     "grams": 9
+    }
+   ],
+   "spices": [
+    "ginger",
+    "green chili",
+    "chili powder",
+    "black pepper",
+    "lemon"
+   ],
+   "steps": [
+    "Press 15 minutes, cube, coat with some soy and cornstarch.",
+    "Sear until golden and set aside.",
+    "Cook garlic and veg on high 3 minutes. Add soy and spices.",
+    "Return the tofu, toss, then add lemon off the heat."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "gluten",
+    "onion_garlic",
+    "root",
+    "soy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan"
+   ],
+   "per_serving": {
+    "cal": 315.0,
+    "protein_g": 24.9,
+    "carbs_g": 19.9,
+    "fiber_g": 3.6,
+    "fat_g": 16.3
+   }
+  },
+  {
+   "id": "tofu_bhurji",
+   "name": "Tofu bhurji",
+   "slots": [
+    "breakfast",
+    "dinner"
+   ],
+   "servings": 1,
+   "total_minutes": 15,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "tofu_extra_firm",
+     "grams": 200
+    },
+    {
+     "food_id": "onion",
+     "grams": 55
+    },
+    {
+     "food_id": "tomato",
+     "grams": 120
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    }
+   ],
+   "spices": [
+    "cumin",
+    "turmeric",
+    "chili powder",
+    "garam masala",
+    "salt"
+   ],
+   "steps": [
+    "Cook onion soft with cumin.",
+    "Add tomato and spices for 3 minutes.",
+    "Crumble in tofu and cook 5 minutes."
+   ],
+   "swaps": [
+    "For Jain, drop onion, garlic and ginger. Use hing, dry ginger powder and extra tomato."
+   ],
+   "safety": [],
+   "contains": [
+    "onion_garlic",
+    "root",
+    "soy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan"
+   ],
+   "per_serving": {
+    "cal": 293.0,
+    "protein_g": 24.7,
+    "carbs_g": 14.8,
+    "fiber_g": 4.0,
+    "fat_g": 16.4
+   }
+  },
+  {
+   "id": "palak_tofu",
+   "name": "Palak tofu",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 1,
+   "total_minutes": 25,
+   "tools": [
+    "stove",
+    "blender"
+   ],
+   "ingredients": [
+    {
+     "food_id": "tofu_extra_firm",
+     "grams": 200
+    },
+    {
+     "food_id": "spinach",
+     "grams": 150
+    },
+    {
+     "food_id": "onion",
+     "grams": 55
+    },
+    {
+     "food_id": "garlic",
+     "grams": 6
+    },
+    {
+     "food_id": "oil",
+     "grams": 4.5
+    },
+    {
+     "food_id": "greek_yogurt_nonfat",
+     "grams": 30
+    }
+   ],
+   "spices": [
+    "ginger",
+    "chili powder",
+    "cumin powder",
+    "salt"
+   ],
+   "steps": [
+    "Wilt and blend the spinach.",
+    "Cook onion, ginger and garlic. Add spinach and spices for 3 minutes.",
+    "Add seared tofu for 2 minutes. Stir in yogurt off the heat."
+   ],
+   "swaps": [
+    "For vegan, swap Greek yogurt for unsweetened soy yogurt and recompute macros."
+   ],
+   "safety": [],
+   "contains": [
+    "dairy",
+    "onion_garlic",
+    "root",
+    "soy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian"
+   ],
+   "per_serving": {
+    "cal": 333.0,
+    "protein_g": 31.4,
+    "carbs_g": 18.6,
+    "fiber_g": 6.0,
+    "fat_g": 16.9
+   }
+  },
+  {
+   "id": "honey_garlic_tofu",
+   "name": "Honey garlic tofu",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "servings": 2,
+   "total_minutes": 45,
+   "tools": [
+    "air_fryer",
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "tofu_extra_firm",
+     "grams": 397
+    },
+    {
+     "food_id": "cornstarch",
+     "grams": 11
+    },
+    {
+     "food_id": "honey",
+     "grams": 21
+    },
+    {
+     "food_id": "soy_sauce",
+     "grams": 25
+    },
+    {
+     "food_id": "garlic",
+     "grams": 12
+    },
+    {
+     "food_id": "oil",
+     "grams": 9
+    }
+   ],
+   "spices": [
+    "ginger",
+    "chili flakes",
+    "black pepper"
+   ],
+   "steps": [
+    "Press, cube and coat tofu in oil and cornstarch.",
+    "Air fry at 390F for 15 to 18 minutes in 2 batches.",
+    "Simmer garlic, soy, honey and a cornstarch slurry until glossy. Toss off the heat."
+   ],
+   "swaps": [
+    "For vegan, use maple syrup in place of honey."
+   ],
+   "safety": [],
+   "contains": [
+    "gluten",
+    "honey",
+    "onion_garlic",
+    "root",
+    "soy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian"
+   ],
+   "per_serving": {
+    "cal": 317.0,
+    "protein_g": 24.3,
+    "carbs_g": 21.2,
+    "fiber_g": 1.9,
+    "fat_g": 16.1
+   }
+  },
+  {
+   "id": "tofu_tomato_pasta",
+   "name": "Crumbled tofu tomato pasta",
+   "slots": [
+    "dinner"
+   ],
+   "servings": 1,
+   "total_minutes": 50,
+   "tools": [
+    "stove"
+   ],
+   "ingredients": [
+    {
+     "food_id": "tofu_firm",
+     "grams": 454
+    },
+    {
+     "food_id": "pasta_protein_dry",
+     "grams": 56
+    },
+    {
+     "food_id": "tomato",
+     "grams": 130
+    },
+    {
+     "food_id": "onion",
+     "grams": 55
+    },
+    {
+     "food_id": "garlic",
+     "grams": 12
+    },
+    {
+     "food_id": "mixed_veg_frozen",
+     "grams": 100
+    },
+    {
+     "food_id": "bell_pepper",
+     "grams": 120
+    },
+    {
+     "food_id": "soy_sauce",
+     "grams": 6
+    },
+    {
+     "food_id": "oil",
+     "grams": 9
+    }
+   ],
+   "spices": [
+    "chili flakes",
+    "paprika",
+    "oregano",
+    "black pepper",
+    "salt"
+   ],
+   "steps": [
+    "Press firm tofu 30 minutes and crumble it.",
+    "Brown it 12 to 15 minutes and set aside.",
+    "Cook onion, garlic and tomato into a sauce. Add veg.",
+    "Toss with pasta, tofu and pasta water."
+   ],
+   "swaps": [
+    "Drop to 35 g pasta and 1 tsp oil to trim calories."
+   ],
+   "safety": [],
+   "contains": [
+    "gluten",
+    "onion_garlic",
+    "root",
+    "soy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan"
+   ],
+   "per_serving": {
+    "cal": 805.0,
+    "protein_g": 54.8,
+    "carbs_g": 84.0,
+    "fiber_g": 17.6,
+    "fat_g": 32.7
+   }
+  },
+  {
+   "id": "chia_pudding",
+   "name": "Chia pudding",
+   "slots": [
+    "dessert",
+    "breakfast"
+   ],
+   "servings": 1,
+   "total_minutes": 5,
+   "tools": [
+    "fridge"
+   ],
+   "ingredients": [
+    {
+     "food_id": "chia",
+     "grams": 24
+    },
+    {
+     "food_id": "milk_skim",
+     "grams": 150
+    },
+    {
+     "food_id": "greek_yogurt_nonfat",
+     "grams": 50
+    },
+    {
+     "food_id": "berries_frozen",
+     "grams": 60
+    }
+   ],
+   "spices": [
+    "cinnamon"
+   ],
+   "steps": [
+    "Mix chia, milk and yogurt. Chill overnight.",
+    "Top with berries."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "dairy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 227.0,
+    "protein_g": 14.6,
+    "carbs_g": 26.6,
+    "fiber_g": 10.1,
+    "fat_g": 7.9
+   }
+  },
+  {
+   "id": "apple_yogurt_bowl",
+   "name": "Apple yogurt bowl",
+   "slots": [
+    "snack",
+    "dessert"
+   ],
+   "servings": 1,
+   "total_minutes": 3,
+   "tools": [
+    "none"
+   ],
+   "ingredients": [
+    {
+     "food_id": "greek_yogurt_nonfat",
+     "grams": 150
+    },
+    {
+     "food_id": "apple",
+     "grams": 180
+    },
+    {
+     "food_id": "flax_ground",
+     "grams": 7
+    }
+   ],
+   "spices": [
+    "cinnamon"
+   ],
+   "steps": [
+    "Dice the apple and mix."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "dairy"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "jain"
+   ],
+   "per_serving": {
+    "cal": 219.0,
+    "protein_g": 17.1,
+    "carbs_g": 32.3,
+    "fiber_g": 6.2,
+    "fat_g": 3.9
+   }
+  },
+  {
+   "id": "black_bean_brownies",
+   "name": "Black bean brownies",
+   "slots": [
+    "dessert"
+   ],
+   "servings": 9,
+   "total_minutes": 35,
+   "tools": [
+    "oven",
+    "blender"
+   ],
+   "ingredients": [
+    {
+     "food_id": "black_beans_canned",
+     "grams": 250
+    },
+    {
+     "food_id": "egg",
+     "grams": 100
+    },
+    {
+     "food_id": "cocoa_powder",
+     "grams": 30
+    },
+    {
+     "food_id": "honey",
+     "grams": 60
+    },
+    {
+     "food_id": "oil",
+     "grams": 13.5
+    }
+   ],
+   "spices": [
+    "vanilla",
+    "baking powder",
+    "salt"
+   ],
+   "steps": [
+    "Heat oven to 350F.",
+    "Blend everything until smooth.",
+    "Bake in a small greased pan 20 to 25 minutes. Cool fully before cutting."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "egg",
+    "honey"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian"
+   ],
+   "per_serving": {
+    "cal": 82.0,
+    "protein_g": 3.7,
+    "carbs_g": 12.1,
+    "fiber_g": 3.0,
+    "fat_g": 3.1
+   }
+  },
+  {
+   "id": "garlic_yogurt_dip",
+   "name": "Garlic yogurt dip",
+   "slots": [
+    "side"
+   ],
+   "servings": 2,
+   "total_minutes": 10,
+   "tools": [
+    "none"
+   ],
+   "ingredients": [
+    {
+     "food_id": "greek_yogurt_nonfat",
+     "grams": 100
+    },
+    {
+     "food_id": "garlic",
+     "grams": 4
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 10
+    }
+   ],
+   "spices": [
+    "black pepper",
+    "mint",
+    "salt"
+   ],
+   "steps": [
+    "Mix garlic with lemon and wait 5 minutes.",
+    "Stir in yogurt and thin with water."
+   ],
+   "swaps": [],
+   "safety": [],
+   "contains": [
+    "dairy",
+    "onion_garlic",
+    "root"
+   ],
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian"
+   ],
+   "per_serving": {
+    "cal": 34.0,
+    "protein_g": 5.2,
+    "carbs_g": 2.8,
+    "fiber_g": 0.1,
+    "fat_g": 0.2
+   }
+  }
+ ]
+}

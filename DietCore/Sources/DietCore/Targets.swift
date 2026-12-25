@@ -1,0 +1,135 @@
+// Safety gates and calorie math. Must match calc in tools/build_data.py
+
+public enum Sex: String, Codable, Sendable { case male, female }
+public enum Goal: String, Codable, Sendable { case lose, maintain, gain }
+
+public enum Activity: String, Codable, Sendable {
+    case sedentary, light, moderate, hard
+
+    var factor: Double {
+        switch self {
+        case .sedentary: 1.2
+        case .light: 1.375
+        case .moderate: 1.55
+        case .hard: 1.725
+        }
+    }
+}
+
+public enum HealthFlag: String, Codable, Sendable {
+    case eatingDisorderHistory = "eating_disorder_history"
+    case pregnant, breastfeeding
+    case bloodThinner = "blood_thinner"
+    case diabetesMedication = "diabetes_medication"
+    case heartDisease = "heart_disease"
+    case kidneyDisease = "kidney_disease"
+    case clinicianOk = "clinician_ok"
+}
+
+public struct BodyInput: Codable, Sendable {
+    public var sex: Sex
+    public var age: Int
+    public var heightCm: Double
+    public var weightKg: Double
+    public var goalWeightKg: Double
+    public var goal: Goal
+    public var activity: Activity
+    public var liftDays: Int
+    public var flags: Set<HealthFlag>
+
+    public init(sex: Sex, age: Int, heightCm: Double, weightKg: Double, goalWeightKg: Double,
+                goal: Goal, activity: Activity, liftDays: Int, flags: Set<HealthFlag> = []) {
+        self.sex = sex
+        self.age = age
+        self.heightCm = heightCm
+        self.weightKg = weightKg
+        self.goalWeightKg = goalWeightKg
+        self.goal = goal
+        self.activity = activity
+        self.liftDays = liftDays
+        self.flags = flags
+    }
+}
+
+public struct Targets: Equatable, Sendable {
+    public let bmr: Int
+    public let tdee: Int
+    public let calories: Int
+    public let proteinG: Int
+    public let fatG: Int
+    public let carbsG: Int
+    public let fiberG: Int
+    public let weeksToGoal: Int?
+    public let floorApplied: Bool
+}
+
+public enum BlockReason: String, Sendable {
+    case under18 = "under_18"
+    case pregnantOrBreastfeeding = "pregnant_or_breastfeeding"
+    case bmiTooLowForLoss = "bmi_too_low_for_loss"
+}
+
+// Only ok carries numbers, so a gated person can never be shown a target
+public enum TargetResult: Equatable, Sendable {
+    case ok(Targets)
+    case blocked(BlockReason)
+    case noNumbers
+    case needsClinician(HealthFlag)
+}
+
+public func calculateTargets(_ input: BodyInput) -> TargetResult {
+    gate(input) ?? .ok(targets(input))
+}
+
+// Order matters. See section 3 of the spec
+private func gate(_ i: BodyInput) -> TargetResult? {
+    if i.flags.contains(.eatingDisorderHistory) { return .noNumbers }
+    if i.age < 18 { return .blocked(.under18) }
+    if !i.flags.isDisjoint(with: [.pregnant, .breastfeeding]) { return .blocked(.pregnantOrBreastfeeding) }
+    if i.goal == .lose, min(bmi(i.weightKg, i.heightCm), bmi(i.goalWeightKg, i.heightCm)) < 18.5 {
+        return .blocked(.bmiTooLowForLoss)
+    }
+    let clinical: [HealthFlag] = [.bloodThinner, .diabetesMedication, .heartDisease, .kidneyDisease]
+    if !i.flags.contains(.clinicianOk), let flag = clinical.first(where: i.flags.contains) {
+        return .needsClinician(flag)
+    }
+    return nil
+}
+
+private func targets(_ i: BodyInput) -> Targets {
+    let bmr = 10 * i.weightKg + 6.25 * i.heightCm - 5 * Double(i.age) + (i.sex == .male ? 5 : -161)
+    let tdee = bmr * i.activity.factor
+    let floor: Double = i.sex == .male ? 1500 : 1200
+
+    var raw = tdee
+    var floorApplied = false
+    switch i.goal {
+    case .lose:
+        raw = tdee - min(500, 0.25 * tdee)
+        if raw < floor {
+            raw = min(floor, tdee)
+            floorApplied = true
+        }
+    case .maintain: break
+    case .gain: raw = tdee + 250
+    }
+
+    let calories = roundHalfUp(raw / 10) * 10
+    let protein = roundHalfUp(i.goalWeightKg * (i.liftDays >= 2 ? 1.8 : 1.4))
+    let fat = roundHalfUp(i.goalWeightKg * 0.7)
+    let carbs = max(0, roundHalfUp(Double(calories - 4 * protein - 9 * fat) / 4))
+    let fiber = max(25, roundHalfUp(Double(calories * 14) / 1000))
+
+    // A tiny deficit gives a silly timeline, so show none under 100 a day
+    let deficit = tdee - Double(calories)
+    var weeks: Int?
+    if i.goal == .lose, i.goalWeightKg < i.weightKg, deficit >= 100 {
+        weeks = Int(((i.weightKg - i.goalWeightKg) * 7700 / (deficit * 7)).rounded(.up))
+    }
+    return Targets(bmr: roundHalfUp(bmr), tdee: roundHalfUp(tdee), calories: calories,
+                   proteinG: protein, fatG: fat, carbsG: carbs, fiberG: fiber,
+                   weeksToGoal: weeks, floorApplied: floorApplied)
+}
+
+private func bmi(_ kg: Double, _ cm: Double) -> Double { kg / ((cm / 100) * (cm / 100)) }
+private func roundHalfUp(_ x: Double) -> Int { Int((x + 0.5).rounded(.down)) }

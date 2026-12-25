@@ -1,0 +1,1432 @@
+{
+ "schema": 1,
+ "units": "per 100 g",
+ "diet_blocks": {
+  "non_vegetarian": [],
+  "eggetarian": [
+   "meat",
+   "fish"
+  ],
+  "vegetarian": [
+   "meat",
+   "fish",
+   "egg"
+  ],
+  "vegan": [
+   "meat",
+   "fish",
+   "egg",
+   "dairy",
+   "honey"
+  ],
+  "jain": [
+   "meat",
+   "fish",
+   "egg",
+   "honey",
+   "root",
+   "onion_garlic"
+  ]
+ },
+ "foods": [
+  {
+   "id": "chicken_breast_raw",
+   "name": "Chicken breast, raw",
+   "category": "protein",
+   "per_100g": {
+    "cal": 120.0,
+    "protein_g": 22.5,
+    "carbs_g": 0.0,
+    "fiber_g": 0.0,
+    "fat_g": 2.6
+   },
+   "tags": [
+    "meat"
+   ],
+   "price": {
+    "pack_g": 454,
+    "usd": 3.57,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian"
+   ]
+  },
+  {
+   "id": "chicken_breast_frozen",
+   "name": "Frozen chicken breast with added broth, raw",
+   "category": "protein",
+   "per_100g": {
+    "cal": 110.0,
+    "protein_g": 20.5,
+    "carbs_g": 0.0,
+    "fiber_g": 0.0,
+    "fat_g": 2.7
+   },
+   "tags": [
+    "meat"
+   ],
+   "price": {
+    "pack_g": 3629,
+    "usd": 19.94,
+    "source": "walmart_listing"
+   },
+   "allowed_diets": [
+    "non_vegetarian"
+   ]
+  },
+  {
+   "id": "chicken_leg_bone_in",
+   "name": "Chicken leg quarter, no skin, bone in, raw as weighed",
+   "category": "protein",
+   "per_100g": {
+    "cal": 90.0,
+    "protein_g": 14.0,
+    "carbs_g": 0.0,
+    "fiber_g": 0.0,
+    "fat_g": 3.7
+   },
+   "tags": [
+    "meat"
+   ],
+   "price": {
+    "pack_g": 2268,
+    "usd": 5.94,
+    "source": "user_seen"
+   },
+   "allowed_diets": [
+    "non_vegetarian"
+   ]
+  },
+  {
+   "id": "chicken_boiled_meat",
+   "name": "Boiled leg meat, no skin or bone",
+   "category": "protein",
+   "per_100g": {
+    "cal": 172.0,
+    "protein_g": 27.5,
+    "carbs_g": 0.0,
+    "fiber_g": 0.0,
+    "fat_g": 6.0
+   },
+   "tags": [
+    "meat"
+   ],
+   "price": null,
+   "allowed_diets": [
+    "non_vegetarian"
+   ]
+  },
+  {
+   "id": "tuna_light_drained",
+   "name": "Canned light tuna, drained",
+   "category": "protein",
+   "per_100g": {
+    "cal": 105.0,
+    "protein_g": 23.5,
+    "carbs_g": 0.0,
+    "fiber_g": 0.0,
+    "fat_g": 0.9
+   },
+   "tags": [
+    "fish"
+   ],
+   "price": {
+    "pack_g": 113,
+    "usd": 1.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian"
+   ]
+  },
+  {
+   "id": "egg",
+   "name": "Egg, whole",
+   "category": "protein",
+   "per_100g": {
+    "cal": 143.0,
+    "protein_g": 12.6,
+    "carbs_g": 0.7,
+    "fiber_g": 0.0,
+    "fat_g": 9.5
+   },
+   "tags": [
+    "egg"
+   ],
+   "price": {
+    "pack_g": 1800,
+    "usd": 8.12,
+    "source": "walmart_listing"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian"
+   ]
+  },
+  {
+   "id": "greek_yogurt_nonfat",
+   "name": "Greek yogurt, plain nonfat",
+   "category": "protein",
+   "per_100g": {
+    "cal": 59.0,
+    "protein_g": 10.2,
+    "carbs_g": 3.6,
+    "fiber_g": 0.0,
+    "fat_g": 0.4
+   },
+   "tags": [
+    "dairy"
+   ],
+   "price": {
+    "pack_g": 907,
+    "usd": 3.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "jain"
+   ]
+  },
+  {
+   "id": "paneer_low_fat",
+   "name": "Paneer, low fat",
+   "category": "protein",
+   "per_100g": {
+    "cal": 180.0,
+    "protein_g": 18.0,
+    "carbs_g": 4.0,
+    "fiber_g": 0.0,
+    "fat_g": 10.0
+   },
+   "tags": [
+    "dairy"
+   ],
+   "price": {
+    "pack_g": 400,
+    "usd": 5.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "jain"
+   ]
+  },
+  {
+   "id": "tofu_firm",
+   "name": "Tofu, firm",
+   "category": "protein",
+   "per_100g": {
+    "cal": 82.0,
+    "protein_g": 8.2,
+    "carbs_g": 2.4,
+    "fiber_g": 0.6,
+    "fat_g": 4.7
+   },
+   "tags": [
+    "soy"
+   ],
+   "price": {
+    "pack_g": 454,
+    "usd": 2.22,
+    "source": "walmart_listing"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "tofu_extra_firm",
+   "name": "Tofu, extra firm",
+   "category": "protein",
+   "per_100g": {
+    "cal": 105.0,
+    "protein_g": 11.5,
+    "carbs_g": 2.5,
+    "fiber_g": 0.8,
+    "fat_g": 5.8
+   },
+   "tags": [
+    "soy"
+   ],
+   "price": {
+    "pack_g": 397,
+    "usd": 2.92,
+    "source": "walmart_listing"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "soy_chunks_dry",
+   "name": "Soy chunks, dry",
+   "category": "protein",
+   "per_100g": {
+    "cal": 345.0,
+    "protein_g": 52.0,
+    "carbs_g": 33.0,
+    "fiber_g": 13.0,
+    "fat_g": 0.5
+   },
+   "tags": [
+    "soy"
+   ],
+   "price": {
+    "pack_g": 200,
+    "usd": 2.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "whey",
+   "name": "Whey protein powder",
+   "category": "protein",
+   "per_100g": {
+    "cal": 406.0,
+    "protein_g": 75.0,
+    "carbs_g": 9.4,
+    "fiber_g": 0.0,
+    "fat_g": 7.8
+   },
+   "tags": [
+    "dairy"
+   ],
+   "price": {
+    "pack_g": 2558,
+    "usd": 49.98,
+    "source": "sale_price"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "jain"
+   ]
+  },
+  {
+   "id": "pea_protein",
+   "name": "Pea protein powder",
+   "category": "protein",
+   "per_100g": {
+    "cal": 390.0,
+    "protein_g": 78.0,
+    "carbs_g": 8.0,
+    "fiber_g": 3.0,
+    "fat_g": 5.0
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 907,
+    "usd": 25.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "black_beans_dry",
+   "name": "Black beans, dry",
+   "category": "legume",
+   "per_100g": {
+    "cal": 341.0,
+    "protein_g": 21.6,
+    "carbs_g": 62.4,
+    "fiber_g": 15.5,
+    "fat_g": 1.4
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 1814,
+    "usd": 4.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "kidney_beans_dry",
+   "name": "Red kidney beans, dry",
+   "category": "legume",
+   "per_100g": {
+    "cal": 337.0,
+    "protein_g": 22.5,
+    "carbs_g": 61.3,
+    "fiber_g": 15.2,
+    "fat_g": 1.1
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 907,
+    "usd": 3.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "masoor_dry",
+   "name": "Masoor dal, dry",
+   "category": "legume",
+   "per_100g": {
+    "cal": 352.0,
+    "protein_g": 24.6,
+    "carbs_g": 63.4,
+    "fiber_g": 10.7,
+    "fat_g": 1.1
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 454,
+    "usd": 1.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "chickpeas_dry",
+   "name": "Chickpeas, dry",
+   "category": "legume",
+   "per_100g": {
+    "cal": 378.0,
+    "protein_g": 20.5,
+    "carbs_g": 63.0,
+    "fiber_g": 12.2,
+    "fat_g": 6.0
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 907,
+    "usd": 3.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "black_beans_canned",
+   "name": "Black beans, canned, drained and rinsed",
+   "category": "legume",
+   "per_100g": {
+    "cal": 91.0,
+    "protein_g": 6.0,
+    "carbs_g": 16.6,
+    "fiber_g": 6.9,
+    "fat_g": 0.3
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 250,
+    "usd": 1.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "oats_dry",
+   "name": "Oats, dry",
+   "category": "grain",
+   "per_100g": {
+    "cal": 379.0,
+    "protein_g": 13.2,
+    "carbs_g": 67.7,
+    "fiber_g": 10.1,
+    "fat_g": 6.5
+   },
+   "tags": [
+    "gluten_risk"
+   ],
+   "price": {
+    "pack_g": 1190,
+    "usd": 3.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "rice_dry",
+   "name": "White rice, dry",
+   "category": "grain",
+   "per_100g": {
+    "cal": 360.0,
+    "protein_g": 7.0,
+    "carbs_g": 79.0,
+    "fiber_g": 1.3,
+    "fat_g": 0.7
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 2268,
+    "usd": 3.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "bread_multigrain",
+   "name": "Multigrain bread",
+   "category": "grain",
+   "per_100g": {
+    "cal": 267.0,
+    "protein_g": 11.0,
+    "carbs_g": 51.0,
+    "fiber_g": 6.7,
+    "fat_g": 4.4
+   },
+   "tags": [
+    "gluten",
+    "soy"
+   ],
+   "price": {
+    "pack_g": 680,
+    "usd": 2.88,
+    "source": "user_seen"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "roti_whole_wheat",
+   "name": "Whole wheat roti, plain",
+   "category": "grain",
+   "per_100g": {
+    "cal": 264.0,
+    "protein_g": 9.0,
+    "carbs_g": 55.0,
+    "fiber_g": 9.0,
+    "fat_g": 1.5
+   },
+   "tags": [
+    "gluten"
+   ],
+   "price": null,
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "pasta_protein_dry",
+   "name": "Protein pasta, dry",
+   "category": "grain",
+   "per_100g": {
+    "cal": 340.0,
+    "protein_g": 18.0,
+    "carbs_g": 68.0,
+    "fiber_g": 10.0,
+    "fat_g": 2.0
+   },
+   "tags": [
+    "gluten"
+   ],
+   "price": {
+    "pack_g": 411,
+    "usd": 2.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "pasta_dry",
+   "name": "Pasta, dry",
+   "category": "grain",
+   "per_100g": {
+    "cal": 371.0,
+    "protein_g": 13.0,
+    "carbs_g": 74.7,
+    "fiber_g": 3.2,
+    "fat_g": 1.5
+   },
+   "tags": [
+    "gluten"
+   ],
+   "price": {
+    "pack_g": 454,
+    "usd": 1.25,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "panko",
+   "name": "Panko breadcrumbs",
+   "category": "grain",
+   "per_100g": {
+    "cal": 380.0,
+    "protein_g": 12.0,
+    "carbs_g": 74.0,
+    "fiber_g": 4.0,
+    "fat_g": 4.0
+   },
+   "tags": [
+    "gluten"
+   ],
+   "price": {
+    "pack_g": 227,
+    "usd": 2.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "milk_skim",
+   "name": "Milk, skim",
+   "category": "dairy",
+   "per_100g": {
+    "cal": 34.0,
+    "protein_g": 3.4,
+    "carbs_g": 5.0,
+    "fiber_g": 0.0,
+    "fat_g": 0.1
+   },
+   "tags": [
+    "dairy"
+   ],
+   "price": {
+    "pack_g": 3785,
+    "usd": 3.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "jain"
+   ]
+  },
+  {
+   "id": "soy_milk",
+   "name": "Soy milk, unsweetened",
+   "category": "dairy_alt",
+   "per_100g": {
+    "cal": 33.0,
+    "protein_g": 2.9,
+    "carbs_g": 1.7,
+    "fiber_g": 0.5,
+    "fat_g": 1.8
+   },
+   "tags": [
+    "soy"
+   ],
+   "price": {
+    "pack_g": 1890,
+    "usd": 3.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "cream_heavy",
+   "name": "Cream, heavy",
+   "category": "fat",
+   "per_100g": {
+    "cal": 340.0,
+    "protein_g": 2.8,
+    "carbs_g": 2.7,
+    "fiber_g": 0.0,
+    "fat_g": 36.0
+   },
+   "tags": [
+    "dairy"
+   ],
+   "price": {
+    "pack_g": 473,
+    "usd": 3.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "jain"
+   ]
+  },
+  {
+   "id": "apple",
+   "name": "Apple with skin",
+   "category": "fruit",
+   "per_100g": {
+    "cal": 52.0,
+    "protein_g": 0.3,
+    "carbs_g": 13.8,
+    "fiber_g": 2.4,
+    "fat_g": 0.2
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 454,
+    "usd": 3.32,
+    "source": "user_seen"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "banana",
+   "name": "Banana",
+   "category": "fruit",
+   "per_100g": {
+    "cal": 89.0,
+    "protein_g": 1.1,
+    "carbs_g": 22.8,
+    "fiber_g": 2.6,
+    "fat_g": 0.3
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 454,
+    "usd": 0.6,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "berries_frozen",
+   "name": "Mixed berries, frozen",
+   "category": "fruit",
+   "per_100g": {
+    "cal": 50.0,
+    "protein_g": 0.8,
+    "carbs_g": 12.0,
+    "fiber_g": 3.0,
+    "fat_g": 0.3
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 1361,
+    "usd": 10.74,
+    "source": "user_seen"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "pear",
+   "name": "Pear with skin",
+   "category": "fruit",
+   "per_100g": {
+    "cal": 57.0,
+    "protein_g": 0.4,
+    "carbs_g": 15.2,
+    "fiber_g": 3.1,
+    "fat_g": 0.1
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 454,
+    "usd": 5.74,
+    "source": "user_seen"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "raisins",
+   "name": "Raisins",
+   "category": "fruit",
+   "per_100g": {
+    "cal": 299.0,
+    "protein_g": 3.1,
+    "carbs_g": 79.2,
+    "fiber_g": 3.7,
+    "fat_g": 0.5
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 567,
+    "usd": 4.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "onion",
+   "name": "Onion",
+   "category": "veg",
+   "per_100g": {
+    "cal": 40.0,
+    "protein_g": 1.1,
+    "carbs_g": 9.3,
+    "fiber_g": 1.7,
+    "fat_g": 0.1
+   },
+   "tags": [
+    "root",
+    "onion_garlic"
+   ],
+   "price": {
+    "pack_g": 1361,
+    "usd": 3.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan"
+   ]
+  },
+  {
+   "id": "garlic",
+   "name": "Garlic",
+   "category": "veg",
+   "per_100g": {
+    "cal": 149.0,
+    "protein_g": 6.4,
+    "carbs_g": 33.1,
+    "fiber_g": 2.1,
+    "fat_g": 0.5
+   },
+   "tags": [
+    "root",
+    "onion_garlic"
+   ],
+   "price": {
+    "pack_g": 100,
+    "usd": 1.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan"
+   ]
+  },
+  {
+   "id": "ginger_garlic_paste",
+   "name": "Ginger garlic paste",
+   "category": "veg",
+   "per_100g": {
+    "cal": 100.0,
+    "protein_g": 3.0,
+    "carbs_g": 20.0,
+    "fiber_g": 2.0,
+    "fat_g": 1.0
+   },
+   "tags": [
+    "root",
+    "onion_garlic"
+   ],
+   "price": {
+    "pack_g": 300,
+    "usd": 3.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan"
+   ]
+  },
+  {
+   "id": "tomato",
+   "name": "Tomato",
+   "category": "veg",
+   "per_100g": {
+    "cal": 18.0,
+    "protein_g": 0.9,
+    "carbs_g": 3.9,
+    "fiber_g": 1.2,
+    "fat_g": 0.2
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 454,
+    "usd": 1.3,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "bell_pepper",
+   "name": "Bell pepper",
+   "category": "veg",
+   "per_100g": {
+    "cal": 26.0,
+    "protein_g": 1.0,
+    "carbs_g": 6.0,
+    "fiber_g": 2.1,
+    "fat_g": 0.3
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 160,
+    "usd": 1.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "spinach",
+   "name": "Spinach",
+   "category": "veg",
+   "per_100g": {
+    "cal": 23.0,
+    "protein_g": 2.9,
+    "carbs_g": 3.6,
+    "fiber_g": 2.2,
+    "fat_g": 0.4
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 283,
+    "usd": 2.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "broccoli",
+   "name": "Broccoli",
+   "category": "veg",
+   "per_100g": {
+    "cal": 34.0,
+    "protein_g": 2.8,
+    "carbs_g": 6.6,
+    "fiber_g": 2.6,
+    "fat_g": 0.4
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 340,
+    "usd": 1.2,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "mixed_veg_frozen",
+   "name": "Mixed vegetables, frozen",
+   "category": "veg",
+   "per_100g": {
+    "cal": 65.0,
+    "protein_g": 3.3,
+    "carbs_g": 13.4,
+    "fiber_g": 4.0,
+    "fat_g": 0.5
+   },
+   "tags": [
+    "root"
+   ],
+   "price": {
+    "pack_g": 340,
+    "usd": 1.2,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan"
+   ]
+  },
+  {
+   "id": "carrot",
+   "name": "Carrot",
+   "category": "veg",
+   "per_100g": {
+    "cal": 38.0,
+    "protein_g": 0.8,
+    "carbs_g": 9.0,
+    "fiber_g": 2.8,
+    "fat_g": 0.2
+   },
+   "tags": [
+    "root"
+   ],
+   "price": {
+    "pack_g": 907,
+    "usd": 1.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan"
+   ]
+  },
+  {
+   "id": "cucumber",
+   "name": "Cucumber",
+   "category": "veg",
+   "per_100g": {
+    "cal": 15.0,
+    "protein_g": 0.7,
+    "carbs_g": 3.6,
+    "fiber_g": 0.5,
+    "fat_g": 0.1
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 300,
+    "usd": 0.7,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "coriander_fresh",
+   "name": "Fresh coriander",
+   "category": "veg",
+   "per_100g": {
+    "cal": 23.0,
+    "protein_g": 2.1,
+    "carbs_g": 3.7,
+    "fiber_g": 2.8,
+    "fat_g": 0.5
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 60,
+    "usd": 0.8,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "lemon_juice",
+   "name": "Lemon juice",
+   "category": "veg",
+   "per_100g": {
+    "cal": 22.0,
+    "protein_g": 0.4,
+    "carbs_g": 6.9,
+    "fiber_g": 0.3,
+    "fat_g": 0.2
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 45,
+    "usd": 0.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "flax_ground",
+   "name": "Flaxseed, ground",
+   "category": "seed",
+   "per_100g": {
+    "cal": 534.0,
+    "protein_g": 18.3,
+    "carbs_g": 28.9,
+    "fiber_g": 27.3,
+    "fat_g": 42.2
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 454,
+    "usd": 3.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "chia",
+   "name": "Chia seeds",
+   "category": "seed",
+   "per_100g": {
+    "cal": 486.0,
+    "protein_g": 16.5,
+    "carbs_g": 42.1,
+    "fiber_g": 34.4,
+    "fat_g": 30.7
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 454,
+    "usd": 6.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "almonds",
+   "name": "Almonds",
+   "category": "fat",
+   "per_100g": {
+    "cal": 579.0,
+    "protein_g": 21.2,
+    "carbs_g": 21.6,
+    "fiber_g": 12.5,
+    "fat_g": 49.9
+   },
+   "tags": [
+    "tree_nut"
+   ],
+   "price": {
+    "pack_g": 454,
+    "usd": 6.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "peanut_butter",
+   "name": "Peanut butter",
+   "category": "fat",
+   "per_100g": {
+    "cal": 597.0,
+    "protein_g": 22.0,
+    "carbs_g": 22.0,
+    "fiber_g": 5.0,
+    "fat_g": 51.0
+   },
+   "tags": [
+    "peanut"
+   ],
+   "price": {
+    "pack_g": 1134,
+    "usd": 4.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "coconut_grated",
+   "name": "Coconut, fresh grated",
+   "category": "fat",
+   "per_100g": {
+    "cal": 354.0,
+    "protein_g": 3.3,
+    "carbs_g": 15.2,
+    "fiber_g": 9.0,
+    "fat_g": 33.5
+   },
+   "tags": [
+    "coconut"
+   ],
+   "price": {
+    "pack_g": 200,
+    "usd": 2.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "oil",
+   "name": "Cooking oil",
+   "category": "fat",
+   "per_100g": {
+    "cal": 884.0,
+    "protein_g": 0.0,
+    "carbs_g": 0.0,
+    "fiber_g": 0.0,
+    "fat_g": 100.0
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 473,
+    "usd": 4.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "soy_sauce",
+   "name": "Soy sauce",
+   "category": "sauce",
+   "per_100g": {
+    "cal": 53.0,
+    "protein_g": 8.1,
+    "carbs_g": 4.9,
+    "fiber_g": 0.8,
+    "fat_g": 0.6
+   },
+   "tags": [
+    "soy",
+    "gluten"
+   ],
+   "price": {
+    "pack_g": 443,
+    "usd": 2.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "honey",
+   "name": "Honey",
+   "category": "sweet",
+   "per_100g": {
+    "cal": 304.0,
+    "protein_g": 0.3,
+    "carbs_g": 82.4,
+    "fiber_g": 0.2,
+    "fat_g": 0.0
+   },
+   "tags": [
+    "honey"
+   ],
+   "price": {
+    "pack_g": 340,
+    "usd": 4.0,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian"
+   ]
+  },
+  {
+   "id": "cornstarch",
+   "name": "Cornstarch",
+   "category": "pantry",
+   "per_100g": {
+    "cal": 381.0,
+    "protein_g": 0.3,
+    "carbs_g": 91.3,
+    "fiber_g": 0.9,
+    "fat_g": 0.1
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 454,
+    "usd": 1.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  },
+  {
+   "id": "cocoa_powder",
+   "name": "Cocoa powder, unsweetened",
+   "category": "pantry",
+   "per_100g": {
+    "cal": 228.0,
+    "protein_g": 19.6,
+    "carbs_g": 57.9,
+    "fiber_g": 33.0,
+    "fat_g": 13.7
+   },
+   "tags": [],
+   "price": {
+    "pack_g": 227,
+    "usd": 3.5,
+    "source": "estimate"
+   },
+   "allowed_diets": [
+    "non_vegetarian",
+    "eggetarian",
+    "vegetarian",
+    "vegan",
+    "jain"
+   ]
+  }
+ ]
+}
