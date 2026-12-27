@@ -25,18 +25,75 @@ import SwiftData
     var monthlyBudget: Double?
     var people = 1
 
+    // The weight the targets were made for. Weigh ins do not change it, so the plan stays put
+    var targetKg: Double?
+    // Calories added or taken off after a suggestion
+    var adjustment = 0
+    // Days as numbers, such as 20261225
+    var dietStart: Int?
+    var lastChange: Int?
+    var breakUntil: Int?
+    var hideSuggestionsUntil: Int?
+
     init() {}
 
-    // Nil means the form is not finished
-    func result(weightKg: Double?) -> TargetResult? {
-        let age = birthDate.map { DietCore.age(bornOn: $0) }
-        if let early = earlyGate(flags: Set(healthFlags), age: age) { return early }
-        guard let age, let sex, let heightCm, let weightKg, let goalKg, let goal, let activity, dietType != nil
-        else { return nil }
-        return calculateTargets(BodyInput(
-            sex: sex, age: age, heightCm: heightCm, weightKg: weightKg, goalWeightKg: goalKg,
-            goal: goal, activity: activity, liftDays: liftDays, flags: Set(healthFlags)))
+    func isOnBreak(_ today: Int) -> Bool { breakUntil.map { today < $0 } ?? false }
+
+    func body(kg: Double, today: Int) -> BodyInput? {
+        guard let birthDate, let sex, let heightCm, let goalKg, let goal, let activity, dietType != nil else { return nil }
+        return BodyInput(
+            sex: sex, age: DietCore.age(bornOn: birthDate), heightCm: heightCm, weightKg: kg, goalWeightKg: goalKg,
+            goal: isOnBreak(today) ? .maintain : goal, activity: activity, liftDays: liftDays, flags: Set(healthFlags))
     }
+
+    // Nil means the form is not finished
+    func result(weights: [WeightEntry], today: Int) -> TargetResult? {
+        if let early = earlyGate(flags: Set(healthFlags), age: birthDate.map { DietCore.age(bornOn: $0) }) { return early }
+        guard let latest = weights.max(by: { $0.date < $1.date }),
+              let input = body(kg: targetKg ?? latest.kg, today: today) else { return nil }
+        // The gates also look at the real weight now, so someone who has lost too much is stopped
+        if let average = averageKg(weights), let now = body(kg: average, today: today),
+           case .blocked(let reason) = calculateTargets(now) { return .blocked(reason) }
+        return calculateTargets(input, adjustment: isOnBreak(today) ? 0 : adjustment)
+    }
+
+    func suggestion(weights: [WeightEntry], today: Int) -> Suggestion? {
+        guard !isOnBreak(today), today >= hideSuggestionsUntil ?? 0, let latest = weights.max(by: { $0.date < $1.date }),
+              let input = body(kg: targetKg ?? latest.kg, today: today) else { return nil }
+        return DietCore.suggestion(ProgressInput(
+            weighIns: weights.map(\.weighIn), today: Day.count(today), body: input, adjustment: adjustment,
+            lastChange: lastChange.map(Day.count) ?? 0, dietStart: dietStart.map(Day.count)))
+    }
+
+    // Only runs after the person taps yes
+    func apply(_ suggestion: Suggestion, averageKg: Double, today: Int) {
+        lastChange = today
+        switch suggestion {
+        case .eatMore(let calories): adjustment += calories
+        case .plateau(let cut): adjustment -= cut ?? 0
+        case .newTargets:
+            targetKg = averageKg
+            adjustment = 0
+        case .goalReached:
+            goal = .maintain
+            goalKg = averageKg
+            targetKg = averageKg
+            adjustment = 0
+            dietStart = nil
+        case .dietBreak:
+            let end = Day.adding(7, to: today)
+            breakUntil = end
+            dietStart = end
+            lastChange = end
+        }
+    }
+}
+
+// The average of the 7 days up to the last weigh in
+func averageKg(_ weights: [WeightEntry]) -> Double? {
+    let all = weights.map(\.weighIn)
+    guard let last = all.map(\.day).max() else { return nil }
+    return weekAverage(all, on: last)
 }
 
 extension Profile {
@@ -56,24 +113,62 @@ extension Profile {
         self.date = date
         self.kg = kg
     }
+
+    var weighIn: WeighIn { WeighIn(day: Day.count(Day.key(date)), kg: kg) }
+}
+
+@Model final class WaistEntry {
+    var date: Date
+    var cm: Double
+
+    init(date: Date = .now, cm: Double) {
+        self.date = date
+        self.cm = cm
+    }
+}
+
+// One ticked item. Weekly items use the Monday of that week
+@Model final class CheckEntry {
+    var date: Int
+    var itemKey: String
+
+    init(date: Int, itemKey: String) {
+        self.date = date
+        self.itemKey = itemKey
+    }
+}
+
+@Model final class PhotoEntry {
+    var date: Date
+    var fileName: String
+
+    init(date: Date = .now, fileName: String) {
+        self.date = date
+        self.fileName = fileName
+    }
 }
 
 enum Store {
     // Health data stays on this phone: no iCloud sync, and left out of iCloud backups
-    static func open() throws -> ModelContainer {
-        var folder = URL.applicationSupportDirectory.appending(path: "Private")
+    static let folder: URL = {
         #if DEBUG
         if let name = ProcessInfo.processInfo.environment["UITEST_STORE"] {
-            folder = URL.temporaryDirectory.appending(path: name)
+            return URL.temporaryDirectory.appending(path: name)
         }
         #endif
+        return URL.applicationSupportDirectory.appending(path: "Private")
+    }()
+
+    static func open() throws -> ModelContainer {
+        var folder = folder
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
         try folder.setResourceValues(values)
         let config = ModelConfiguration(url: folder.appending(path: "diet.store"), cloudKitDatabase: .none)
-        return try ModelContainer(for: Profile.self, WeightEntry.self, PlanDay.self,
-                                  PriceOverride.self, GroceryItem.self, configurations: config)
+        return try ModelContainer(for: Profile.self, WeightEntry.self, PlanDay.self, PriceOverride.self,
+                                  GroceryItem.self, WaistEntry.self, CheckEntry.self, PhotoEntry.self,
+                                  configurations: config)
     }
 }
 

@@ -58,6 +58,23 @@ struct Form {
 
     func openTab(_ name: String) { app.tabBars.buttons[name].tap() }
 
+    // Starts the app again three weeks later with these weights, the last one for that day
+    func reopen(weights: [Double]) {
+        app.terminate()
+        app.launchEnvironment["UITEST_DAYS_LATER"] = "21"
+        app.launchEnvironment["UITEST_WEIGHTS"] = weights.map { String(format: "%.2f", $0) }.joined(separator: ",")
+        app.launch()
+    }
+
+    @discardableResult
+    func scrollTo(_ label: String) -> XCUIElement {
+        let button = app.buttons[label].firstMatch
+        for _ in 0..<8 where !(button.exists && button.isHittable && button.frame.maxY < app.tabBars.firstMatch.frame.minY) {
+            app.swipeUp(velocity: .slow)
+        }
+        return button
+    }
+
     func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
 
     func label(_ id: String) -> String { any(id).label }

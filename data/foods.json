@@ -109,11 +109,11 @@
    "name": "Boiled leg meat, no skin or bone",
    "category": "protein",
    "per_100g": {
-    "cal": 172.0,
-    "protein_g": 27.5,
+    "cal": 185.0,
+    "protein_g": 26.3,
     "carbs_g": 0.0,
     "fiber_g": 0.0,
-    "fat_g": 6.0
+    "fat_g": 8.1
    },
    "tags": [
     "meat"
@@ -130,11 +130,11 @@
    "name": "Canned light tuna, drained",
    "category": "protein",
    "per_100g": {
-    "cal": 105.0,
-    "protein_g": 23.5,
+    "cal": 86.0,
+    "protein_g": 19.4,
     "carbs_g": 0.0,
     "fiber_g": 0.0,
-    "fat_g": 0.9
+    "fat_g": 1.0
    },
    "tags": [
     "fish"

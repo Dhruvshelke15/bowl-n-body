@@ -18,6 +18,11 @@ final class LightGroceryAccessibilityTests: XCTestCase {
 }
 
 @MainActor
+final class LightProgressAccessibilityTests: XCTestCase {
+    func testProgress() throws { try auditProgress("light") }
+}
+
+@MainActor
 final class DarkAccessibilityTests: XCTestCase {
     func testForm() throws { try auditForm("dark") }
 }
@@ -33,6 +38,11 @@ final class DarkGroceryAccessibilityTests: XCTestCase {
 }
 
 @MainActor
+final class DarkProgressAccessibilityTests: XCTestCase {
+    func testProgress() throws { try auditProgress("dark") }
+}
+
+@MainActor
 final class LargeTextAccessibilityTests: XCTestCase {
     func testForm() throws { try auditForm("large") }
 }
@@ -45,6 +55,11 @@ final class LargeTextPlanAccessibilityTests: XCTestCase {
 @MainActor
 final class LargeTextGroceryAccessibilityTests: XCTestCase {
     func testGrocery() throws { try auditGrocery("large") }
+}
+
+@MainActor
+final class LargeTextProgressAccessibilityTests: XCTestCase {
+    func testProgress() throws { try auditProgress("large") }
 }
 
 @MainActor
@@ -79,7 +94,7 @@ private struct Auditor {
         let bar = form.app.tabBars.firstMatch
         let barTop = bar.exists && bar.isHittable ? bar.frame.minY : nil
         // iOS caps the text size of toolbar buttons itself
-        let toolbar = ["Edit answers", "Help", "Done", "Cancel", "Today", "Plan", "Grocery", "Targets", "Back"]
+        let toolbar = ["Edit answers", "Help", "Done", "Cancel", "Today", "Plan", "Grocery", "Progress", "Targets", "Back", "Settings"]
         func audit(_ handler: @escaping (XCUIAccessibilityAuditIssue) throws -> Bool) throws {
             do {
                 try form.app.performAccessibilityAudit(for: types, handler)
@@ -95,7 +110,8 @@ private struct Auditor {
             if issue.auditType == .dynamicType, toolbar.contains(label) { return true }
             if let barTop {
                 guard let frame = issue.element?.frame else { return issue.auditType != .contrast }
-                if frame.minY < 120 || frame.maxY > barTop - 45 { return true }
+                // Scrolled text also fades just below the top bar
+                if frame.minY < (types == .contrast ? 145 : 120) || frame.maxY > barTop - 45 { return true }
             }
             print("AUDIT \(look) \(page): \(issue.compactDescription) | \(label) | \(issue.element?.frame ?? .zero)")
             return false
@@ -140,6 +156,14 @@ extension XCTestCase {
         form.expect("Stop and see a doctor if you notice")
         try audit.check("help")
         form.tap("Done")
+        form.tap("Settings")
+        form.expect("Your data")
+        try audit.check("settings")
+        form.tap("How this works and sources")
+        form.expect("Calories your body uses")
+        try audit.check("sources")
+        form.app.buttons["BackButton"].firstMatch.tap()
+        form.tap("Done")
         form.openTab("Plan")
         form.expect("Your week")
         try audit.check("plan")
@@ -168,5 +192,28 @@ extension XCTestCase {
         form.app.buttons["edit-oil"].tap()
         form.expect("Cooking oil")
         try audit.check("price")
+    }
+
+    @MainActor
+    fileprivate func auditProgress(_ look: String) throws {
+        continueAfterFailure = true
+        let audit = Auditor(look, self)
+        let form = audit.form
+        form.finishNormally()
+        form.expect("Your daily targets")
+        form.reopen(weights: ProgressTests.fastLoss)
+        form.openTab("Progress")
+        form.expect("You are losing weight fast")
+        try audit.check("progress")
+        form.tap("Not now")
+        form.app.swipeUp()
+        form.snap("\(look)-progress-chart", in: self)
+        form.scrollTo("Log weight").tap()
+        form.expect("Log your weight")
+        try audit.check("log")
+        form.tap("Cancel")
+        form.scrollTo("All weights").tap()
+        XCTAssertTrue(form.app.navigationBars.buttons.firstMatch.waitForExistence(timeout: 5))
+        try audit.check("weights")
     }
 }

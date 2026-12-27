@@ -83,8 +83,9 @@ public enum TargetResult: Equatable, Sendable {
 // Nobody gets a target under this, unless their own maintenance is lower
 public func calorieFloor(_ sex: Sex) -> Double { sex == .male ? 1500 : 1200 }
 
-public func calculateTargets(_ input: BodyInput) -> TargetResult {
-    gate(input) ?? .ok(targets(input))
+// The adjustment is a small change the person agreed to after looking at their progress
+public func calculateTargets(_ input: BodyInput, adjustment: Int = 0) -> TargetResult {
+    gate(input) ?? .ok(targets(input, adjustment))
 }
 
 // The gates that need no weight or height, so the form can stop before asking for them.
@@ -108,7 +109,7 @@ private func gate(_ i: BodyInput) -> TargetResult? {
     return nil
 }
 
-private func targets(_ i: BodyInput) -> Targets {
+private func targets(_ i: BodyInput, _ adjustment: Int) -> Targets {
     let bmr = 10 * i.weightKg + 6.25 * i.heightCm - 5 * Double(i.age) + (i.sex == .male ? 5 : -161)
     let tdee = bmr * i.activity.factor
     let floor = calorieFloor(i.sex)
@@ -124,6 +125,13 @@ private func targets(_ i: BodyInput) -> Targets {
         }
     case .maintain: break
     case .gain: raw = tdee + 250
+    }
+
+    if adjustment != 0 {
+        raw += Double(adjustment)
+        // A cut never goes under the floor or takes more than a quarter of what the body uses
+        let lowest = max(min(floor, tdee), 0.75 * tdee)
+        if adjustment < 0, raw < lowest { raw = min(lowest, raw - Double(adjustment)) }
     }
 
     let calories = roundHalfUp(raw / 10) * 10

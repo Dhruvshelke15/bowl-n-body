@@ -8,8 +8,8 @@ F = """
 chicken_breast_raw|Chicken breast, raw|protein|120|22.5|0|0|2.6|meat|454|3.57|estimate
 chicken_breast_frozen|Frozen chicken breast with added broth, raw|protein|110|20.5|0|0|2.7|meat|3629|19.94|walmart_listing
 chicken_leg_bone_in|Chicken leg quarter, no skin, bone in, raw as weighed|protein|90|14|0|0|3.7|meat|2268|5.94|user_seen
-chicken_boiled_meat|Boiled leg meat, no skin or bone|protein|172|27.5|0|0|6|meat|0|0|none
-tuna_light_drained|Canned light tuna, drained|protein|105|23.5|0|0|0.9|fish|113|1.00|estimate
+chicken_boiled_meat|Boiled leg meat, no skin or bone|protein|185|26.3|0|0|8.1|meat|0|0|none
+tuna_light_drained|Canned light tuna, drained|protein|86|19.4|0|0|1|fish|113|1.00|estimate
 egg|Egg, whole|protein|143|12.6|0.7|0|9.5|egg|1800|8.12|walmart_listing
 greek_yogurt_nonfat|Greek yogurt, plain nonfat|protein|59|10.2|3.6|0|0.4|dairy|907|3.50|estimate
 paneer_low_fat|Paneer, low fat|protein|180|18|4|0|10|dairy|400|5.50|estimate

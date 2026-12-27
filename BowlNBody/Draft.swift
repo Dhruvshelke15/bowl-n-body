@@ -196,10 +196,21 @@ struct Draft {
 
         if done.contains(.birthDate) { p.birthDate = born }
         if done.contains(.body), let weightKg {
+            // New numbers start fresh. The same numbers keep earlier changes.
+            // The form was filled with the last weigh in, so that is what a typed weight is compared to
+            func moved(_ a: Double?, _ b: Double?) -> Bool { a == nil || b == nil || abs(a! - b!) >= 0.1 }
+            if p.targetKg == nil || moved(latest?.kg, weightKg) || p.goal != goal || goal != .maintain && moved(p.goalKg, goalKg) {
+                p.targetKg = weightKg
+                p.goalKg = goalKg
+                p.adjustment = 0
+                p.lastChange = Day.today
+                p.breakUntil = nil
+            }
+            if goal != .lose { p.dietStart = nil } else if p.goal != .lose || p.dietStart == nil { p.dietStart = Day.today }
+            if let waistCm, moved(p.waistCm, waistCm) { context.insert(WaistEntry(cm: waistCm)) }
             p.sex = sex
             p.heightCm = heightCm
             p.goal = goal
-            p.goalKg = goalKg
             p.waistCm = waistCm
             if let latest, Calendar.current.isDateInToday(latest.date) {
                 latest.kg = weightKg

@@ -243,6 +243,12 @@ Typed in by hand and always optional. Labs differ, so use the range printed on t
 | Every 5 kg lost | Work out the targets again |
 | Every 8 to 12 weeks of dieting | Offer 1 week at maintenance |
 
+- Targets stay on the weight they were made for. Weigh ins never change them or the plan by themselves.
+- A suggestion only changes something after a tap on yes. One shows at a time, and Not now hides them for 7 days.
+- An average needs 3 or more weigh ins in 7 days before it can lead to a suggestion. The clock restarts after each change.
+- A cut never goes under the floor or past 25% of maintenance. With no room left, suggest cardio only.
+- The safety gates also check the current 7 day average, so someone who gets too light is stopped.
+
 Creatine, salt and carbs move water weight. Home scale body fat readings are rough, so show only the trend.
 
 **Daily list**
@@ -274,12 +280,12 @@ Do not shame missed days. No red warnings for eating over target.
 |---|---|
 | Onboarding | One question group per page, with progress and a back button |
 | Result | Calories, protein, carbs, fiber, rough timeline, and why |
-| Today | Meals, what is left for the day, checklist (milestone 6) |
+| Today | Meals, what is left for the day, checklist |
 | Plan | The week, cook days, tap to swap |
 | Recipe | Serving stepper, grams, steps, timers, safety notes |
 | Grocery | List by aisle, checkboxes, prices, total |
 | Progress | Weight average, waist, photos |
-| Settings | Edit the form, units, export, delete all data, sources |
+| Settings | Units, export, delete all data, privacy, sources. Opened with the gear on every main screen |
 
 Support Dynamic Type, VoiceOver and dark mode from the start.
 
@@ -288,7 +294,8 @@ Support Dynamic Type, VoiceOver and dark mode from the start.
 ```swift
 @Model Profile      { name, healthFlags, birthDate, sex, heightCm, goalKg, goal, waistCm, activity,
                       liftDays, cardioDays, cardioType, watchCalories, dietType, allergies,
-                      dislikes, tools, cookMinutes, monthlyBudget, people }
+                      dislikes, tools, cookMinutes, monthlyBudget, people, targetKg, adjustment,
+                      dietStart, lastChange, breakUntil, hideSuggestionsUntil }
 @Model LabValue     { kind, value, unit, date, rangeLow, rangeHigh }
 @Model WeightEntry  { date, kg }
 @Model WaistEntry   { date, cm }
@@ -297,7 +304,8 @@ struct SavedMeal    { meal, eaten }
 struct PlannedMeal  { slot, recipeId, servings, sides, batch }
 @Model GroceryItem  { foodId, weekStart, atHome, bought }
 @Model PriceOverride { foodId, packG, usd }
-@Model CheckEntry   { date, itemKey, done }
+@Model CheckEntry   { date, itemKey }
+@Model PhotoEntry   { date, fileName }
 struct Macros       { cal, protein, carbs, fiber, fat }
 ```
 
@@ -336,7 +344,7 @@ Check the current App Store Review Guidelines before release, since they change.
 ## 15. Known gaps
 
 1. The 22 Jain and vegan recipes added in milestone 3 have not been cooked yet. Cook and adjust them before release. People with 20 minutes or few tools can still get too few recipes, mostly on vegan and Jain diets.
-2. Food values are typical numbers, not checked line by line. Compare them with USDA FoodData Central before release.
+2. Food values were compared with USDA SR Legacy in December 2026 using `tools/check_foods.py`. 52 of 66 match, after canned tuna and boiled chicken were corrected. Split moong dal has less fiber than the whole beans USDA lists. The other 13 are brand or prepared foods, listed in `docs/RELEASE.md`.
 3. Bone in chicken values are estimates, since bone weight varies.
 4. Recipe steps assume a small 2.2 quart air fryer, so batches may be smaller than needed for others.
 5. There are no micronutrients in the data yet. Vitamin C, calcium and vitamin K were often low in the original plan, so they are a good version 2 feature.

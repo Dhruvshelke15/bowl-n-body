@@ -38,6 +38,9 @@ struct ResultScreen: View {
                     change {
                         profile.goal = .maintain
                         profile.goalKg = weightKg
+                        profile.targetKg = weightKg
+                        profile.adjustment = 0
+                        profile.dietStart = nil
                     }
                 }
                 .buttonStyle(FilledButton())
@@ -81,6 +84,7 @@ struct ProfileToolbar: ViewModifier {
 
     @Environment(\.modelContext) private var context
     @State private var showHelp = false
+    @State private var showSettings = false
     @State private var saveFailed = false
 
     func body(content: Content) -> some View {
@@ -88,8 +92,12 @@ struct ProfileToolbar: ViewModifier {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) { Button("Edit answers", action: onEdit) }
-                ToolbarItem(placement: .topBarTrailing) { Button("Help") { showHelp = true } }
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button("Settings", systemImage: "gearshape") { showSettings = true }
+                    Button("Help") { showHelp = true }
+                }
             }
+            .sheet(isPresented: $showSettings) { SettingsView(showsNumbers: canReport) }
             .sheet(isPresented: $showHelp) {
                 HelpSheet(canReport: canReport) {
                     profile.healthFlags.append(.eatingDisorderHistory)
@@ -147,6 +155,9 @@ private struct TargetsView: View {
     private var calorieReason: String {
         let use = "Your body uses about \(targets.tdee.formatted()) calories a day at your activity level."
         let cut = targets.tdee - targets.calories
+        if profile.isOnBreak(Day.today) {
+            return use + " This is your week at that level, so nothing is taken off."
+        }
         switch profile.goal {
         case .gain: return use + " We added about \((-cut).formatted()) so you gain slowly."
         case .lose where cut < 10: return use + " That is already low, so we did not take any off."

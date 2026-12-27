@@ -2,27 +2,27 @@ import DietCore
 import SwiftData
 import SwiftUI
 
-// Today, Plan, Grocery and Targets. Only opened when every safety gate has passed
+// Today, Plan, Grocery, Progress and Targets. Only opened when every safety gate has passed
 struct MainTabs: View {
     let profile: Profile
     let request: PlanRequest
+    let today: Int
     let onEdit: () -> Void
 
-    private enum Tab { case today, plan, grocery, targets }
+    private enum Tab { case today, plan, grocery, progress, targets }
 
     @Environment(\.modelContext) private var context
-    @Environment(\.scenePhase) private var scenePhase
     @Query private var all: [PlanDay]
     @Query private var prices: [PriceOverride]
     @Query private var groceries: [GroceryItem]
     @State private var tab: Tab
-    @State private var today = Day.today
     @State private var problem: PlanResult?
     @State private var failed = false
 
-    init(profile: Profile, request: PlanRequest, startOnTargets: Bool, onEdit: @escaping () -> Void) {
+    init(profile: Profile, request: PlanRequest, today: Int, startOnTargets: Bool, onEdit: @escaping () -> Void) {
         self.profile = profile
         self.request = request
+        self.today = today
         self.onEdit = onEdit
         _tab = State(initialValue: startOnTargets ? .targets : .today)
     }
@@ -46,7 +46,7 @@ struct MainTabs: View {
     var body: some View {
         TabView(selection: $tab) {
             screen {
-                if let week { TodayView(week: week, request: request) } else { noPlan }
+                if let week { TodayView(week: week, request: request, profile: profile) } else { noPlan }
             }
             .tabItem { Label("Today", systemImage: "sun.max") }.tag(Tab.today)
             screen {
@@ -62,6 +62,8 @@ struct MainTabs: View {
                 } else { noPlan }
             }
             .tabItem { Label("Grocery", systemImage: "cart") }.tag(Tab.grocery)
+            screen { TrendView(profile: profile, today: today) }
+                .tabItem { Label("Progress", systemImage: "chart.xyaxis.line") }.tag(Tab.progress)
             NavigationStack {
                 ResultScreen(profile: profile, weightKg: nil, result: .ok(request.targets), onEdit: onEdit)
             }
@@ -69,10 +71,6 @@ struct MainTabs: View {
         }
         .task(id: PlanKey(request: request, today: today)) {
             if week == nil { await makePlan(seed: UInt64(today)) }
-        }
-        .onChange(of: scenePhase) { if scenePhase == .active { today = Day.today } }
-        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in
-            today = Day.today
         }
         .alert("Your plan could not be saved. Try again.", isPresented: $failed) {}
     }
@@ -137,6 +135,7 @@ struct ChoiceList: View {
 struct TodayView: View {
     let week: Week
     let request: PlanRequest
+    let profile: Profile
 
     private var eaten: Macros {
         week.meals[week.todayIndex].filter(\.eaten).reduce(into: Macros()) { sum, item in
@@ -164,6 +163,8 @@ struct TodayView: View {
             ForEach(Slot.allCases, id: \.self) { slot in
                 MealCard(week: week, ref: MealRef(day: week.todayIndex, slot: slot), request: request)
             }
+            CheckList(title: "Daily checklist", items: Checks.daily, date: week.today)
+            Note("Dizzy, always tired or worried about food? Tap Help to see when to stop and call a doctor.")
         }
     }
 

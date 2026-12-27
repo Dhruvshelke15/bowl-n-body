@@ -22,7 +22,11 @@ Read `docs/SPEC.md` before writing code. It has the rules, screens, data model a
 | `data/recipes.json` | 62 recipes with grams, steps, safety notes and computed macros |
 | `data/test_vectors.json` | 15 cases the Swift math must match exactly |
 | `tools/build_data.py` | Source of truth. It writes all three JSON files |
+| `tools/check_foods.py` | Compares food values with a USDA download |
 | `docs/SPEC.md` | Full product and logic spec |
+| `docs/CLINICIAN_REVIEW.md` | Every health rule on one sheet, for a clinician to check |
+| `docs/PRIVACY.md` | Privacy policy. Keep it the same as the Privacy page in the app |
+| `docs/RELEASE.md` | What is left before TestFlight and the App Store |
 
 Never edit the JSON by hand. Change `tools/build_data.py` and run `python3 tools/build_data.py`.
 

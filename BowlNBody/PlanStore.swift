@@ -82,6 +82,17 @@ enum Day {
         self.key(calendar.date(byAdding: .day, value: days, to: date(key))!)
     }
 
+    // Goes up by one each day
+    static func count(_ key: Int) -> Int {
+        calendar.dateComponents([.day], from: date(20_200_101), to: date(key)).day!
+    }
+
+    static func monday(of key: Int) -> Int {
+        // Sunday is 1
+        let weekday = calendar.component(.weekday, from: date(key))
+        return adding(-((weekday + 5) % 7), to: key)
+    }
+
     static func name(_ key: Int, today: Int) -> String {
         if key == today { return "Today" }
         if key == adding(1, to: today) { return "Tomorrow" }
