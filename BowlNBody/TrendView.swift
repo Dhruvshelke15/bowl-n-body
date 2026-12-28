@@ -8,6 +8,11 @@ struct Units {
     let pounds: Bool
     let inches: Bool
 
+    static var current: Units {
+        Units(pounds: UserDefaults.standard.object(forKey: "usesPounds") as? Bool ?? isUS,
+              inches: UserDefaults.standard.object(forKey: "usesFeet") as? Bool ?? isUS)
+    }
+
     // Used until the person picks units
     static var isUS: Bool { Locale.current.measurementSystem == .us }
 

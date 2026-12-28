@@ -93,6 +93,17 @@ public struct Recipe: Decodable, Identifiable, Sendable {
     public let allowedDiets: [DietType]
 }
 
+extension Recipe {
+    // True when the dish is what people mean by this kind of food: meat or fish, eggs, or one that is allowed
+    public func has(_ diet: DietType) -> Bool {
+        switch diet {
+        case .nonVegetarian: contains.contains("meat") || contains.contains("fish")
+        case .eggetarian: contains.contains("egg") && !has(.nonVegetarian)
+        case .vegetarian, .vegan, .jain: allowedDiets.contains(diet)
+        }
+    }
+}
+
 public enum FoodDataError: Error, Equatable {
     case unknownFood(String)
     case unknownRecipe(String)

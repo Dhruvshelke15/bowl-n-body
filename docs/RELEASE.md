@@ -13,6 +13,7 @@
 ## Before the online assistant ships
 
 - [ ] Server is live, with a daily limit per person and a monthly spending cap
+- [ ] App Attest on the server, so only the real app can use it. Today it has 10 requests a minute for each network address
 - [ ] `docs/PRIVACY.md`, the Privacy page and `PrivacyInfo.xcprivacy` say what is sent, and to whom
 - [ ] The privacy label below is changed. It will no longer be Data Not Collected
 - [ ] The clinician also checks section 9b of the spec

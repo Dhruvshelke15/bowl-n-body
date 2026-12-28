@@ -18,6 +18,7 @@ Read `docs/SPEC.md` before writing code. It has the rules, screens, data model a
 | `BowlNBody/` | The app. SwiftUI screens and SwiftData storage |
 | `BowlNBodyUITests/` | UI tests. One for each safety gate, plus accessibility |
 | `DietCore/` | Safety gates, math, food data, form checks, the meal planner and the grocery list |
+| `server/` | The assistant server. Run `npm test` there. The API key goes in `.dev.vars` on the Mac, never in git |
 | `data/foods.json` | 66 foods, macros per 100 g, tags, allowed diets, US prices |
 | `data/recipes.json` | 62 recipes with grams, steps, safety notes and computed macros |
 | `data/test_vectors.json` | 15 cases the Swift math must match exactly |

@@ -56,7 +56,13 @@ struct Form {
         finish()
     }
 
-    func openTab(_ name: String) { app.tabBars.buttons[name].tap() }
+    // A tap can get lost when the Mac is busy, so try once more
+    func openTab(_ name: String) {
+        let tab = app.tabBars.buttons[name]
+        tab.tap()
+        let opened = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isSelected == true"), object: tab)
+        if XCTWaiter().wait(for: [opened], timeout: 5) != .completed { tab.tap() }
+    }
 
     // Starts the app again three weeks later with these weights, the last one for that day
     func reopen(weights: [Double]) {

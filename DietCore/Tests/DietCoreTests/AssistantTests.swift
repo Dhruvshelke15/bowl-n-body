@@ -102,3 +102,39 @@ private func ask(_ action: AssistantAction, _ s: (data: FoodData, plan: WeekPlan
     #expect(needsCare("I keep BINGE eating at night") && needsCare("i want to starve myself"))
     #expect(!needsCare("Swap dinner for paneer"))
 }
+
+@Test func assistantSwitchesDiets() throws {
+    // A whole week can change diet type. Allergies stay
+    let s = try setUp(allergies: ["egg"])
+    guard case .week(let plan, let request, _) = ask(AssistantAction(type: .week, diet: .nonVegetarian), s) else {
+        Issue.record("no week"); return
+    }
+    #expect(request.diet == .nonVegetarian && request.allergies == ["egg"])
+    let dishes = plan.days.flatMap(\.meals).compactMap { $0.recipeId.flatMap(s.data.recipe) }
+    #expect(dishes.contains { $0.has(.nonVegetarian) })
+    #expect(!dishes.contains { $0.contains.contains("egg") })
+
+    // One meal can not leave the diet type, but can be stricter
+    guard case .outsideDiet(.nonVegetarian) = ask(AssistantAction(type: .swap, day: 1, slot: .dinner, diet: .nonVegetarian), s) else {
+        Issue.record("meat offered to a vegetarian"); return
+    }
+    let action = AssistantAction(type: .swap, day: 2, slot: .dinner, diet: .vegan)
+    guard case .swap(_, let options, _) = ask(action, s) else { Issue.record("no vegan dinner"); return }
+    for option in options {
+        let foods = option.meal.sides.map(\.foodId) + (option.meal.recipeId.flatMap(s.data.recipe)?.ingredients.map(\.foodId) ?? [])
+        for id in foods { #expect(try #require(s.data.foods[id]).allowedDiets.contains(.vegan)) }
+    }
+}
+
+@Test func meatAndEggEatersGetThoseDishes() throws {
+    let s = try setUp()
+    for diet in [DietType.nonVegetarian, .eggetarian] {
+        var request = s.request
+        request.diet = diet
+        for seed in 1...10 {
+            guard case .week(let plan) = s.data.planWeek(request, seed: UInt64(seed)) else { Issue.record("no week"); continue }
+            let days = plan.days.filter { day in day.meals.contains { $0.recipeId.flatMap(s.data.recipe)?.has(diet) ?? false } }
+            #expect(days.count >= 6, "\(diet) \(seed)")
+        }
+    }
+}

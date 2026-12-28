@@ -281,6 +281,10 @@ let dietNames: [(DietType, String, String)] = [
     (.jain, "Jain", "No meat, fish, eggs, honey, roots, onion or garlic"),
 ]
 
+extension DietType {
+    var title: String { dietNames.first { $0.0 == self }!.1 }
+}
+
 private struct FoodPage: View {
     @Binding var draft: Draft
     @State private var showDislikes = false

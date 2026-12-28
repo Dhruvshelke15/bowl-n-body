@@ -87,13 +87,15 @@ fiber_g   = max(25, calories * 14 / 1000)
 weeks     = ceil((kg - goal_kg) * 7700 / (daily_deficit * 7))
 ```
 
+**Pace.** A slider on Targets sets the weeks to the goal. The fast end is the table above, 500 calories or 25 in 100, whichever is less, and 250 for a gain. It can only go slower, down to 100 calories a day or 2 years. The app stores the calories a day, not the weeks. A new pace uses the average weight now and clears earlier small changes. Weeks and dated checkpoints count from the average weight now.
+
 Round calories to the nearest 10 and grams to the nearest 1, halves up. Use the rounded calories, protein and fat when working out carbs. `build_data.py` has the reference code.
 
 Allowed protein range is 1.6 to 2.2 g per kg of goal weight when lifting, and 1.2 to 1.6 when not. Show weeks as a rough guess, since loss slows over time. Show no timeline when the daily deficit is under 100 calories.
 
 **Watch data.** Do not add active calories on top of `tdee`. The activity factor already counts exercise. Watch readings can be well off, so use them only for the eat back rule in section 6.
 
-**Buffer setting.** Some people eat more than they log. Offer an optional buffer of 100 to 150 calories, never going under the floor.
+**Buffer setting.** Some people eat more than they log. Targets has an optional buffer of 150 calories for losing weight, never going under the floor. It is off at first. It can go past 25 in 100, and the timeline ignores it, since that food is still eaten.
 
 ## 5. Meal planner
 
@@ -124,6 +126,8 @@ Allowed protein range is 1.6 to 2.2 g per kg of goal weight when lifting, and 1.
 | Cost | At or under budget, by food used and not by whole packs |
 
 **Real meals.** Lunch and dinner get at least 100 g of vegetables on the side, and the snack gets fruit. Curries go with rice or roti before bread. Bread stays at 2 slices a meal. No recipe goes under three quarters of a serving.
+
+**Kind of food.** Non vegetarian weeks favor meat and fish at lunch and dinner, and eggetarian weeks favor an egg dish each day. It is a nudge, not a rule, so targets, time and tools still come first.
 
 **Store bill.** Weeks are also scored by what they cost in whole packs, so days share ingredients and less food is wasted.
 
@@ -282,16 +286,19 @@ The person asks for a change in their own words. The AI only picks a change. The
 |---|---|
 | Swap a meal | Only meals the Swap button would offer. If the wish does not fit, show the 3 closest |
 | New week | Tries 12 weeks. Keeps the one that misses the fewest targets, then fits the wish best |
+| Diet type | Only for a whole week, and the offer says the answers change too. One meal can be stricter than the diet type, never looser |
 | Skipped foods, cooking time, budget | Same limits as the form. Needs a new week |
 
-- The AI can not change calories, macros, diet type, allergies or health answers. There is no such change to ask for.
+- The AI can not change calories, macros, allergies or health answers. There is no such change to ask for.
 - A reply with a calorie, gram or medicine number is not shown.
 - Worries about eating or self harm are caught on the phone first. They are not sent, and a support note is shown.
 - Behind a safety gate there is no assistant.
 - Sent to the server, after the person agrees: words typed, planned meals, recipes that fit, and the full food list. Never sent by the app: name, age, weight, health answers, allergies, skipped foods, photos.
 - The chat is not saved.
 
-Status: debug builds have a practice version that knows a few words and sends nothing. App Store builds hide the assistant until the server exists.
+The server is in `server/`, a Cloudflare Worker that asks Claude Haiku 5.5. It holds the API key, refuses any field not listed above, drops ids the app did not send, allows 10 requests a minute for each network address, and never logs words.
+
+Status: online for testing. Debug builds use the server. UI tests use a practice version that knows a few words and sends nothing. App Store builds hide the assistant until the list in `docs/RELEASE.md` is done.
 
 ## 10. Screens
 
@@ -314,7 +321,7 @@ Support Dynamic Type, VoiceOver and dark mode from the start.
 ```swift
 @Model Profile      { name, healthFlags, birthDate, sex, heightCm, goalKg, goal, waistCm, activity,
                       liftDays, cardioDays, cardioType, watchCalories, dietType, allergies,
-                      dislikes, tools, cookMinutes, monthlyBudget, people, targetKg, adjustment,
+                      dislikes, tools, cookMinutes, monthlyBudget, people, targetKg, adjustment, pace, usesBuffer,
                       dietStart, lastChange, breakUntil, hideSuggestionsUntil }
 @Model LabValue     { kind, value, unit, date, rangeLow, rangeHigh }
 @Model WeightEntry  { date, kg }

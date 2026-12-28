@@ -29,6 +29,10 @@ import SwiftData
     var targetKg: Double?
     // Calories added or taken off after a suggestion
     var adjustment = 0
+    // Calories a day to take off or add, picked with the weeks slider. Nil is the fastest safe pace
+    var pace: Int?
+    // Take off a bit for food that is easy to miss when logging
+    var usesBuffer = false
     // Days as numbers, such as 20261225
     var dietStart: Int?
     var lastChange: Int?
@@ -45,7 +49,8 @@ import SwiftData
         guard let birthDate, let sex, let heightCm, let goalKg, let goal, let activity, dietType != nil else { return nil }
         return BodyInput(
             sex: sex, age: DietCore.age(bornOn: birthDate), heightCm: heightCm, weightKg: kg, goalWeightKg: goalKg,
-            goal: isOnBreak(today) ? .maintain : goal, activity: activity, liftDays: liftDays, flags: Set(healthFlags))
+            goal: isOnBreak(today) ? .maintain : goal, activity: activity, liftDays: liftDays, flags: Set(healthFlags), pace: pace,
+            buffer: usesBuffer ? 150 : nil)
     }
 
     // Nil means the form is not finished
@@ -67,6 +72,14 @@ import SwiftData
             lastChange: lastChange.map(Day.count) ?? 0, dietStart: dietStart.map(Day.count)))
     }
 
+    // A new pace starts fresh, without earlier small changes
+    func setPace(_ calories: Int, averageKg: Double, today: Int) {
+        pace = calories
+        targetKg = averageKg
+        adjustment = 0
+        lastChange = today
+    }
+
     // Only runs after the person taps yes
     func apply(_ suggestion: Suggestion, averageKg: Double, today: Int) {
         lastChange = today
@@ -78,6 +91,7 @@ import SwiftData
             adjustment = 0
         case .goalReached:
             goal = .maintain
+            pace = nil
             goalKg = averageKg
             targetKg = averageKg
             adjustment = 0

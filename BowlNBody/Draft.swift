@@ -200,6 +200,7 @@ struct Draft {
             // The form was filled with the last weigh in, so that is what a typed weight is compared to
             func moved(_ a: Double?, _ b: Double?) -> Bool { a == nil || b == nil || abs(a! - b!) >= 0.1 }
             if p.targetKg == nil || moved(latest?.kg, weightKg) || p.goal != goal || goal != .maintain && moved(p.goalKg, goalKg) {
+                if p.goal != goal { p.pace = nil }
                 p.targetKg = weightKg
                 p.goalKg = goalKg
                 p.adjustment = 0

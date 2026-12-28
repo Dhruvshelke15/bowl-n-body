@@ -74,3 +74,46 @@ final class ResultTests: XCTestCase {
         XCTAssertTrue(form.app.staticTexts["To lose weight, the goal must be under your weight now."].exists)
     }
 }
+
+@MainActor
+final class PaceTests: XCTestCase {
+    func testSliderChangesWeeksAndCalories() {
+        let form = Form()
+        form.finishNormally()
+        form.expect("Your daily targets")
+        let calories = form.label("calories"), weeks = form.label("weeks")
+        XCTAssertFalse(form.app.buttons["Use this pace"].exists)
+        form.app.sliders["pace"].adjust(toNormalizedSliderPosition: 0.6)
+        XCTAssertTrue(form.app.buttons["Use this pace"].waitForExistence(timeout: 5))
+        let picked = form.label("weeks")
+        XCTAssertNotEqual(picked, weeks)
+        XCTAssertTrue(form.any("checkpoint").exists)
+        // Nothing changes before the tap
+        XCTAssertEqual(form.label("calories"), calories)
+        form.snap("result-pace", in: self)
+        form.scrollTo("Use this pace").tap()
+        XCTAssertTrue(form.app.buttons["Use this pace"].waitForNonExistence(timeout: 10))
+        XCTAssertNotEqual(form.label("calories"), calories)
+        XCTAssertEqual(form.label("weeks"), picked)
+        form.app.terminate()
+        form.app.launch()
+        form.openTab("Targets")
+        form.expect("Your daily targets")
+        XCTAssertEqual(form.label("weeks"), picked)
+    }
+
+    func testUnloggedFoodSetting() {
+        let form = Form()
+        form.finishNormally()
+        form.expect("Your daily targets")
+        let calories = form.label("calories"), weeks = form.label("weeks")
+        form.app.swipeUp(velocity: .slow)
+        form.app.buttons["buffer"].tap()
+        form.app.buttons["Make new targets"].firstMatch.tap()
+        form.snap("result-buffer", in: self)
+        form.app.swipeDown()
+        XCTAssertTrue(form.app.buttons["buffer"].isSelected)
+        XCTAssertNotEqual(form.label("calories"), calories)
+        XCTAssertEqual(form.label("weeks"), weeks)
+    }
+}

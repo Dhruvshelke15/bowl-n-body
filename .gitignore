@@ -2,3 +2,8 @@
 .build/
 xcuserdata/
 __pycache__/
+
+# Server
+node_modules/
+.wrangler/
+.dev.vars

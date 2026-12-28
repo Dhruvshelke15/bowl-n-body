@@ -16,19 +16,23 @@ public struct AssistantAction: Codable, Equatable, Sendable {
     public var day: Int?
     public var slot: Slot?
     public var recipeIds: [String]?
-    // Changes that need a new week. Diet type and allergies are missing on purpose
+    // The kind of food asked for. A swap stays inside the diet type. A week changes the diet type, so the
+    // app says that in the offer
+    public var diet: DietType?
+    // Changes that need a new week. Allergies are missing on purpose
     public var skipFoods: [String]?
     public var allowFoods: [String]?
     public var cookMinutes: Int?
     public var monthlyBudget: Double?
     public var aim: Aim?
 
-    public init(type: Kind, day: Int? = nil, slot: Slot? = nil, recipeIds: [String]? = nil, skipFoods: [String]? = nil,
+    public init(type: Kind, day: Int? = nil, slot: Slot? = nil, recipeIds: [String]? = nil, diet: DietType? = nil, skipFoods: [String]? = nil,
                 allowFoods: [String]? = nil, cookMinutes: Int? = nil, monthlyBudget: Double? = nil, aim: Aim? = nil) {
         self.type = type
         self.day = day
         self.slot = slot
         self.recipeIds = recipeIds
+        self.diet = diet
         self.skipFoods = skipFoods
         self.allowFoods = allowFoods
         self.cookMinutes = cookMinutes
@@ -43,6 +47,8 @@ public enum Proposal: Sendable {
     // The request holds the new answers. Missing lists wanted recipes that did not fit
     case week(WeekPlan, PlanRequest, missing: [String])
     case locked
+    // A single meal of this kind is not part of the diet type
+    case outsideDiet(DietType)
     case nothingFits
     case notUnderstood
 }
@@ -62,7 +68,17 @@ extension FoodData {
         guard let day = action.day, days.indices.contains(day), let slot = action.slot else { return .notUnderstood }
         let ref = MealRef(day: day, slot: slot)
         if locked.contains(ref) { return .locked }
-        let options = swaps(for: ref, in: days, request: request, locked: locked)
+        var options = swaps(for: ref, in: days, request: request, locked: locked)
+        if let diet = action.diet {
+            let allowed: [DietType] = switch request.diet {
+            case .nonVegetarian: DietType.allCases
+            case .eggetarian: [.eggetarian, .vegetarian, .vegan, .jain]
+            case .vegetarian: [.vegetarian, .vegan, .jain]
+            case .vegan, .jain: [request.diet]
+            }
+            guard allowed.contains(diet) else { return .outsideDiet(diet) }
+            options = options.filter { isKind($0.meal, diet) }
+        }
         let wanted = action.recipeIds ?? []
         if let match = wanted.lazy.compactMap({ id in options.first { $0.id == id } }).first {
             return .swap(ref, [match], exact: true)
@@ -70,9 +86,19 @@ extension FoodData {
         return options.isEmpty ? .nothingFits : .swap(ref, Array(options.prefix(3)), exact: wanted.isEmpty)
     }
 
+    private func isKind(_ meal: PlannedMeal, _ diet: DietType) -> Bool {
+        let dish = meal.recipeId.flatMap(recipe)
+        switch diet {
+        case .nonVegetarian, .eggetarian: return dish?.has(diet) ?? false
+        case .vegetarian, .vegan, .jain:
+            return dish?.has(diet) ?? true && meal.sides.allSatisfy { foods[$0.foodId]?.allowedDiets.contains(diet) ?? false }
+        }
+    }
+
     private func weekProposal(_ action: AssistantAction, eatenToday: [PlannedMeal], request old: PlanRequest,
                               seed: UInt64) -> Proposal {
         var request = old
+        request.diet = action.diet ?? old.diet
         let skip = action.skipFoods ?? [], allow = action.allowFoods ?? []
         guard (skip + allow).allSatisfy({ foods[$0] != nil }) else { return .notUnderstood }
         request.dislikes = old.dislikes.union(skip).subtracting(allow)

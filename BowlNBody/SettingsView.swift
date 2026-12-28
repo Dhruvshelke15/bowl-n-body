@@ -117,14 +117,14 @@ struct DataCopy: Transferable {
         let name: String, healthFlags: [HealthFlag], birthDate: Date?, sex: Sex?, heightCm, goalKg: Double?, goal: Goal?
         let waistCm: Double?, activity: Activity?, liftDays, cardioDays: Int, cardioType: String, watchCalories: Double?
         let dietType: DietType?, allergies, dislikes, tools: [String], cookMinutes: Int, monthlyBudget: Double?, people: Int
-        let targetKg: Double?, adjustment: Int, dietStart, lastChange, breakUntil: Int?
+        let targetKg: Double?, adjustment: Int, usesBuffer: Bool, pace, dietStart, lastChange, breakUntil: Int?
 
         init(_ p: Profile) {
             name = p.name; healthFlags = p.healthFlags; birthDate = p.birthDate; sex = p.sex; heightCm = p.heightCm
             goalKg = p.goalKg; goal = p.goal; waistCm = p.waistCm; activity = p.activity; liftDays = p.liftDays
             cardioDays = p.cardioDays; cardioType = p.cardioType; watchCalories = p.watchCalories; dietType = p.dietType
             allergies = p.allergies; dislikes = p.dislikes; tools = p.tools; cookMinutes = p.cookMinutes
-            monthlyBudget = p.monthlyBudget; people = p.people; targetKg = p.targetKg; adjustment = p.adjustment
+            monthlyBudget = p.monthlyBudget; people = p.people; targetKg = p.targetKg; adjustment = p.adjustment; pace = p.pace; usesBuffer = p.usesBuffer
             dietStart = p.dietStart; lastChange = p.lastChange; breakUntil = p.breakUntil
         }
     }

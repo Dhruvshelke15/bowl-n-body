@@ -400,7 +400,19 @@ private struct Planner {
             guard let price = foods[item.key]?.price else { return sum }
             return sum + (item.value * people / Double(price.packG)).rounded(.up) * price.usd / people
         }
-        return days.reduce(0) { $0 + $1.error } + 0.5 * repeats + 0.1 * store
+        return days.reduce(0) { $0 + $1.error } + 0.5 * repeats + 0.1 * store + offStyle(menu)
+    }
+
+    // Cheap bean dishes would win every time, so people who eat meat or eggs get a nudge towards them
+    private func offStyle(_ menu: Menu) -> Double {
+        func has(_ dish: Int) -> Bool { dishes[dish].recipe.has(request.diet) }
+        switch request.diet {
+        case .nonVegetarian:
+            return 2 * Double((menu.lunches + menu.dinners).filter { !has($0) }.count)
+        case .eggetarian:
+            return 2 * Double((0..<7).filter { !has(menu.breakfasts[$0 % 2]) && !has(menu.lunch($0)) && !has(menu.dinner($0)) }.count)
+        case .vegetarian, .vegan, .jain: return 0
+        }
     }
 
     // MARK: One day

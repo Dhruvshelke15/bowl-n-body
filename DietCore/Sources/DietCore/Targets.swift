@@ -39,9 +39,13 @@ public struct BodyInput: Codable, Sendable {
     public var activity: Activity
     public var liftDays: Int
     public var flags: Set<HealthFlag>
+    // Calories a day to take off or add. Nil is the fastest pace, and nothing goes past that
+    public var pace: Int?
+    // Calories to take off because some food is never logged. Only for losing weight. At most 150
+    public var buffer: Int?
 
     public init(sex: Sex, age: Int, heightCm: Double, weightKg: Double, goalWeightKg: Double,
-                goal: Goal, activity: Activity, liftDays: Int, flags: Set<HealthFlag> = []) {
+                goal: Goal, activity: Activity, liftDays: Int, flags: Set<HealthFlag> = [], pace: Int? = nil, buffer: Int? = nil) {
         self.sex = sex
         self.age = age
         self.heightCm = heightCm
@@ -51,6 +55,8 @@ public struct BodyInput: Codable, Sendable {
         self.activity = activity
         self.liftDays = liftDays
         self.flags = flags
+        self.pace = pace
+        self.buffer = buffer
     }
 }
 
@@ -88,6 +94,48 @@ public func calculateTargets(_ input: BodyInput, adjustment: Int = 0) -> TargetR
     gate(input) ?? .ok(targets(input, adjustment))
 }
 
+public struct PaceOption: Equatable, Sendable {
+    public let pace: Int
+    public let weeks: Int
+    public let targets: Targets
+}
+
+// Every number of weeks the person can pick, fastest first. Slower than 2 years is left out
+public func paceOptions(_ input: BodyInput) -> [PaceOption] {
+    var found: [PaceOption] = []
+    for pace in stride(from: input.goal == .gain ? 250 : 500, through: 100, by: -10) {
+        var input = input
+        input.pace = pace
+        guard case .ok(let targets) = calculateTargets(input), let weeks = targets.weeksToGoal,
+              found.last?.weeks != weeks, found.isEmpty || weeks <= 104 else { continue }
+        found.append(PaceOption(pace: pace, weeks: weeks, targets: targets))
+    }
+    return found
+}
+
+// Weeks from the weight now, for targets that may have been made at another weight
+public func weeksLeft(_ input: BodyInput, adjustment: Int = 0, fromKg: Double) -> Int? {
+    var input = input
+    input.buffer = nil
+    guard case .ok(let t) = calculateTargets(input, adjustment: adjustment) else { return nil }
+    return timeline(input, fromKg: fromKg, deficit: maintenance(input) - Double(t.calories))
+}
+
+// A tiny deficit gives a silly timeline, so show none under 100 a day
+private func timeline(_ i: BodyInput, fromKg: Double, deficit: Double) -> Int? {
+    let (left, daily): (Double, Double) = switch i.goal {
+    case .lose: (fromKg - i.goalWeightKg, deficit)
+    case .gain: (i.goalWeightKg - fromKg, -deficit)
+    case .maintain: (0, 0)
+    }
+    return left > 0 && daily >= 100 ? Int((left * 7700 / (daily * 7)).rounded(.up)) : nil
+}
+
+private func resting(_ i: BodyInput) -> Double {
+    10 * i.weightKg + 6.25 * i.heightCm - 5 * Double(i.age) + (i.sex == .male ? 5 : -161)
+}
+private func maintenance(_ i: BodyInput) -> Double { resting(i) * i.activity.factor }
+
 // The gates that need no weight or height, so the form can stop before asking for them.
 // Pass a nil age only when it has not been asked yet
 public func earlyGate(flags: Set<HealthFlag>, age: Int?) -> TargetResult? {
@@ -110,21 +158,21 @@ private func gate(_ i: BodyInput) -> TargetResult? {
 }
 
 private func targets(_ i: BodyInput, _ adjustment: Int) -> Targets {
-    let bmr = 10 * i.weightKg + 6.25 * i.heightCm - 5 * Double(i.age) + (i.sex == .male ? 5 : -161)
-    let tdee = bmr * i.activity.factor
+    let bmr = resting(i)
+    let tdee = maintenance(i)
     let floor = calorieFloor(i.sex)
 
     var raw = tdee
     var floorApplied = false
     switch i.goal {
     case .lose:
-        raw = tdee - min(500, 0.25 * tdee)
+        raw = tdee - min(500, 0.25 * tdee, Double(max(0, i.pace ?? .max)))
         if raw < floor {
             raw = min(floor, tdee)
             floorApplied = true
         }
     case .maintain: break
-    case .gain: raw = tdee + 250
+    case .gain: raw = tdee + min(250, Double(max(0, i.pace ?? .max)))
     }
 
     if adjustment != 0 {
@@ -134,18 +182,17 @@ private func targets(_ i: BodyInput, _ adjustment: Int) -> Targets {
         if adjustment < 0, raw < lowest { raw = min(lowest, raw - Double(adjustment)) }
     }
 
+    // The timeline leaves the buffer out, since that food is still eaten
+    let planned = Double(roundHalfUp(raw / 10) * 10)
+    if i.goal == .lose, let buffer = i.buffer { raw = max(raw - Double(min(max(0, buffer), 150)), min(floor, tdee)) }
     let calories = roundHalfUp(raw / 10) * 10
     let protein = roundHalfUp(i.goalWeightKg * (i.liftDays >= 2 ? 1.8 : 1.4))
     let fat = roundHalfUp(i.goalWeightKg * 0.7)
     let carbs = max(0, roundHalfUp(Double(calories - 4 * protein - 9 * fat) / 4))
     let fiber = max(25, roundHalfUp(Double(calories * 14) / 1000))
 
-    // A tiny deficit gives a silly timeline, so show none under 100 a day
-    let deficit = tdee - Double(calories)
-    var weeks: Int?
-    if i.goal == .lose, i.goalWeightKg < i.weightKg, deficit >= 100 {
-        weeks = Int(((i.weightKg - i.goalWeightKg) * 7700 / (deficit * 7)).rounded(.up))
-    }
+    // Without a chosen pace a gain shows no timeline
+    let weeks = i.goal == .gain && i.pace == nil ? nil : timeline(i, fromKg: i.weightKg, deficit: tdee - planned)
     return Targets(bmr: roundHalfUp(bmr), tdee: roundHalfUp(tdee), calories: calories,
                    proteinG: protein, fatG: fat, carbsG: carbs, fiberG: fiber,
                    weeksToGoal: weeks, floorApplied: floorApplied)

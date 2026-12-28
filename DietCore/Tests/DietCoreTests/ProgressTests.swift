@@ -68,3 +68,62 @@ private func ask(_ weighIns: [WeighIn], _ b: BodyInput = body(), adjustment: Int
         }
     }
 }
+
+@Test func paceOnlySlowsThingsDown() throws {
+    for goal in [Goal.lose, .gain] {
+        for sex in Sex.allCases {
+            for activity in Activity.allCases {
+                for kg in stride(from: 60.0, through: 120, by: 10) {
+                    var b = body(kg: kg, goalKg: goal == .lose ? kg - 5 : kg + 5, goal: goal, sex: sex, activity: activity)
+                    guard case .ok(let fast) = calculateTargets(b) else { continue }
+                    let options = paceOptions(b)
+                    // The fastest choice is the same as not choosing
+                    if let first = options.first { #expect(first.targets.calories == fast.calories) }
+                    for (a, c) in zip(options, options.dropFirst()) { #expect(a.weeks < c.weeks) }
+                    for option in options {
+                        #expect(goal == .lose ? option.targets.calories >= fast.calories : option.targets.calories <= fast.calories)
+                        #expect(option.targets.weeksToGoal == option.weeks)
+                    }
+                    // Values outside the range are pulled back in
+                    for wild in [-900, 0, 5000] {
+                        b.pace = wild
+                        guard case .ok(let t) = calculateTargets(b) else { continue }
+                        #expect(Double(t.calories) >= min(calorieFloor(sex), Double(t.tdee)) - 5)
+                        #expect(goal == .lose ? t.calories >= fast.calories : t.calories <= fast.calories)
+                    }
+                }
+            }
+        }
+    }
+    #expect(paceOptions(body(goalKg: 84, goal: .maintain)).isEmpty)
+    #expect(paceOptions(body()).count > 5)
+}
+
+@Test func bufferKeepsTheFloorAndTheTimeline() {
+    for sex in Sex.allCases {
+        for activity in Activity.allCases {
+            for kg in stride(from: 58.0, through: 130, by: 6) {
+                var b = body(kg: kg, goalKg: 57, sex: sex, activity: activity)
+                guard case .ok(let plain) = calculateTargets(b) else { continue }
+                b.buffer = 9000
+                guard case .ok(let less) = calculateTargets(b) else { continue }
+                #expect((0...150).contains(plain.calories - less.calories))
+                #expect(Double(less.calories) >= min(calorieFloor(sex), Double(less.tdee)) - 5)
+                // That food is still eaten, so the goal does not come sooner
+                #expect(less.weeksToGoal == plain.weeksToGoal)
+            }
+        }
+    }
+    var gain = body(goalKg: 90, goal: .gain)
+    let before = calculateTargets(gain)
+    gain.buffer = 150
+    #expect(calculateTargets(gain) == before)
+}
+
+@Test func weeksLeftCountsFromTheWeightNow() throws {
+    let b = body()
+    guard case .ok(let t) = calculateTargets(b) else { return }
+    #expect(weeksLeft(b, fromKg: 84) == t.weeksToGoal)
+    #expect(try #require(weeksLeft(b, fromKg: 77)) < #require(t.weeksToGoal))
+    #expect(weeksLeft(b, fromKg: 69) == nil)
+}

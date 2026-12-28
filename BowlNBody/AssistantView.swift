@@ -45,6 +45,18 @@ struct AssistantView: View {
 
     private let ideas = ["Swap today's dinner", "Make a cheaper week", "A week with more protein", "A week with less cooking"]
 
+    // Kinds of food that are part of the diet type now
+    private var dinners: [(String, DietType)] {
+        let all: [(String, DietType)] = [("meat or fish", .nonVegetarian), ("egg", .eggetarian),
+                                         ("vegetarian", .vegetarian), ("vegan", .vegan)]
+        switch request.diet {
+        case .nonVegetarian: return all
+        case .eggetarian: return Array(all.dropFirst())
+        case .vegetarian: return Array(all.suffix(1))
+        case .vegan, .jain: return []
+        }
+    }
+
     var body: some View {
         NavigationStack {
             Group { if profile.assistantAllowed { chat } else { consent } }
@@ -72,7 +84,7 @@ struct AssistantView: View {
             }
             .fixedSize(horizontal: false, vertical: true)
             if assistant.isPractice { Note("This is a practice version. It only knows a few words, and nothing is sent yet.") }
-            Note("AI can be wrong. It is not a doctor, and it can not change your calorie target, diet type or allergies.")
+            Note("AI can be wrong. It is not a doctor, and it can not change your calorie target or allergies.")
             Button("Agree and start") {
                 profile.assistantAllowed = true
                 do { try context.save() } catch {
@@ -90,13 +102,12 @@ struct AssistantView: View {
         ScrollViewReader { reader in
             Page {
                 if assistant.isPractice { Note("Practice version. It only knows a few words, and nothing is sent.") }
-                if lines.isEmpty {
-                    Title("What would you like to change?")
-                    ForEach(ideas, id: \.self) { idea in Button(idea) { send(idea) }.buttonStyle(TonalButton()) }
-                }
+                if lines.isEmpty { Title("What would you like to change?") }
                 ForEach(lines) { bubble($0).id($0.id) }
                 if showCare { care }
                 if let offer { offerView(offer) }
+                // Always there when nothing is waiting for an answer
+                if offer == nil, work == nil, !showCare { prompts }
                 if work != nil { ProgressView("Thinking").frame(maxWidth: .infinity) }
             }
             // Keep the last question at the top, so a long answer is read from its start
@@ -105,6 +116,19 @@ struct AssistantView: View {
             }
         }
         .safeAreaInset(edge: .bottom) { inputBar }
+    }
+
+    @ViewBuilder private var prompts: some View {
+        ForEach(ideas, id: \.self) { idea in Button(idea) { send(idea) }.buttonStyle(TonalButton()) }
+        ForEach(dinners, id: \.0) { name, _ in
+            let idea = "Make today's dinner \(name)"
+            Button(idea) { send(idea) }.buttonStyle(TonalButton())
+        }
+        Text("Switch the whole week").font(.headline).accessibilityAddTraits(.isHeader)
+        ForEach(DietType.allCases.filter { $0 != request.diet }, id: \.self) { diet in
+            let idea = "Switch my week to \(diet.title.lowercased())"
+            Button(idea) { send(idea) }.buttonStyle(TonalButton())
+        }
     }
 
     private func bubble(_ line: Line) -> some View {
@@ -166,6 +190,7 @@ struct AssistantView: View {
         case .week(let plan, let next, let missing):
             Card {
                 ForEach(changes(offer.request, next), id: \.self) { Text($0).font(.headline) }
+                if next.diet != offer.request.diet { Note("This also changes your diet type in your answers. Allergies stay the same.") }
                 before("average day", summary(offer.days))
                 after("average day", summary(plan.days))
                 if !missing.isEmpty {
@@ -183,6 +208,7 @@ struct AssistantView: View {
                 Note("Your swaps will be replaced. Meals you already ate stay.")
                 Button("Apply") {
                     apply(offer) {
+                        profile.dietType = next.diet
                         profile.dislikes = next.dislikes.sorted()
                         profile.cookMinutes = next.cookMinutes
                         profile.monthlyBudget = next.monthlyBudget
@@ -193,7 +219,7 @@ struct AssistantView: View {
             }
             .fixedSize(horizontal: false, vertical: true)
             cancel
-        case .locked, .nothingFits, .notUnderstood: EmptyView()
+        case .locked, .outsideDiet, .nothingFits, .notUnderstood: EmptyView()
         }
     }
 
@@ -224,6 +250,7 @@ struct AssistantView: View {
     private func changes(_ old: PlanRequest, _ new: PlanRequest) -> [String] {
         func list(_ ids: Set<String>) -> String { ids.map(foodName).sorted().formatted(.list(type: .and)) }
         var words: [String] = []
+        if new.diet != old.diet { words.append("Change your diet from \(old.diet.title) to \(new.diet.title)") }
         let skipped = new.dislikes.subtracting(old.dislikes), allowed = old.dislikes.subtracting(new.dislikes)
         if !skipped.isEmpty { words.append("Skip \(list(skipped))") }
         if !allowed.isEmpty { words.append("Allow \(list(allowed))") }
@@ -256,7 +283,7 @@ struct AssistantView: View {
         }
         guard let week else { return say("Your plan is not ready yet. Try again in a moment.") }
         // Words that needed care are never sent later either
-        let turns = lines.filter { !needsCare($0.text) }.suffix(6).map { AssistantRequest.Turn(fromUser: $0.fromUser, text: $0.text) }
+        let turns = lines.filter { !needsCare($0.text) }.suffix(6).map { AssistantRequest.Turn(fromUser: $0.fromUser, text: String($0.text.prefix(1000))) }
         let question = AssistantRequest(turns: turns, week: week, request: request)
         work = Task {
             defer { work = nil }
@@ -290,6 +317,10 @@ struct AssistantView: View {
             say(isSafeReply(reply.message) ? reply.message : "Here is what I found.")
             offer = Offer(proposal: proposal, days: days, locked: locked, request: request)
         case .locked: say("That meal is already eaten or in the past, so it can not change.")
+        case .outsideDiet:
+            say("Your diet type is \(request.diet.title), so one meal can not be that. You can switch the whole week instead.")
+        case .nothingFits where action.type == .week:
+            say("There are not enough recipes for that with your cooking time, tools and allergies.")
         case .nothingFits: say("Nothing fits your calories, protein, diet and cooking time for that. Try asking another way.")
         case .notUnderstood: say("I did not understand that. Try naming a meal, a food or a budget.")
         }

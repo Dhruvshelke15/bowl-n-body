@@ -99,4 +99,28 @@ final class AssistantTests: XCTestCase {
         form.expect("We are glad you are here")
         XCTAssertFalse(form.app.buttons["Ask the assistant"].exists)
     }
+
+    func testSwitchingDietChangesTheWeekAndTheAnswers() {
+        let form = Form()
+        open(form)
+        form.tap("Ask the assistant")
+        form.scrollTo("Agree and start").tap()
+        form.expect("What would you like to change?")
+        form.snap("today-assistant-prompts", in: self)
+        // One meal can not leave the diet type
+        ask("make dinner with meat", form)
+        XCTAssertTrue(form.app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Assistant: Your diet type is Vegetarian'"))
+            .firstMatch.waitForExistence(timeout: 10))
+        form.scrollTo("Switch my week to non vegetarian").tap()
+        form.expect("Change your diet from Vegetarian to Non vegetarian")
+        form.snap("today-assistant-diet", in: self)
+        form.scrollTo("Apply").tap()
+        form.expect("Assistant: Done. Your plan and grocery list are updated.")
+        XCTAssertTrue(form.scrollTo("Switch my week to vegetarian").exists)
+        form.tap("Done")
+        form.openTab("Plan")
+        form.expect("Your week")
+        let meals = form.app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'open-'")).allElementsBoundByIndex.map(\.label)
+        XCTAssertTrue(meals.contains { $0.localizedCaseInsensitiveContains("chicken") || $0.localizedCaseInsensitiveContains("tuna") }, "\(meals)")
+    }
 }

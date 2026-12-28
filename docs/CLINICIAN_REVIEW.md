@@ -21,6 +21,8 @@ Questions: Is anyone missing from this list? Is the person's own word that a cli
 | Resting energy | Mifflin St Jeor | |
 | Activity factor | 1.2, 1.375, 1.55 or 1.725 | |
 | Losing weight | 500 calories under maintenance, or 25 percent if that is smaller | |
+| Slower pace | The person can pick more weeks, down to 100 calories a day off. Never faster than the row above | |
+| Food that is not logged | Optional. Takes off 150 more calories, down to the lowest target. This can pass 25 percent on paper | |
 | Lowest target | 1200 women, 1500 men, unless their maintenance is lower. Then maintenance is used | |
 | Gaining weight | 250 over maintenance | |
 | Protein | 1.4 g per kg of goal weight, or 1.8 with 2 or more lifting days | |

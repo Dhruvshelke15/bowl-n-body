@@ -135,12 +135,7 @@ private struct TargetsView: View {
                 Divider()
                 MacroRow(name: "Fiber", grams: targets.fiberG)
             }
-            if let weeks = targets.weeksToGoal {
-                Card {
-                    Text("About \(weeks) \(weeks == 1 ? "week" : "weeks") to your goal").font(.headline)
-                    Note("This is a rough guess. Weight loss slows down over time.")
-                }
-            }
+            PaceCard(profile: profile)
             Card {
                 Text("Why these numbers").font(.headline)
                 Text(calorieReason).fixedSize(horizontal: false, vertical: true)
@@ -159,18 +154,144 @@ private struct TargetsView: View {
             return use + " This is your week at that level, so nothing is taken off."
         }
         switch profile.goal {
-        case .gain: return use + " We added about \((-cut).formatted()) so you gain slowly."
+        case .gain: return use + " We added about \((-cut).formatted()) so you gain slowly." + paceNote
         case .lose where cut < 10: return use + " That is already low, so we did not take any off."
         case .lose where targets.floorApplied:
             return use + " We took off about \(cut.formatted()) and stopped there, so you do not eat too little."
-        case .lose: return use + " We took off about \(cut.formatted()) so you lose weight slowly."
+        case .lose: return use + " We took off about \(cut.formatted()) so you lose weight slowly." + paceNote
         default: return use + " Eating about that much keeps your weight steady."
         }
+    }
+
+    private var paceNote: String {
+        (profile.pace == nil ? "" : " That matches the weeks you picked.")
+            + (profile.usesBuffer && profile.goal == .lose ? " It includes a bit for food that is not logged." : "")
     }
 
     private var proteinReason: String {
         profile.liftDays >= 2 ? "Protein is set for your goal weight, with extra because you lift."
             : "Protein is set for your goal weight. It helps you keep muscle."
+    }
+}
+
+// How many weeks to the goal, counted from the average weight now.
+// The fast end is the pace the app calls safe, so the slider can only slow it down
+private struct PaceCard: View {
+    let profile: Profile
+
+    @Environment(\.modelContext) private var context
+    @Query(sort: \WeightEntry.date, order: .reverse) private var weights: [WeightEntry]
+    @State private var picked: Double?
+    @State private var asking = false
+    @State private var failed = false
+    private let today = Day.today
+
+    var body: some View {
+        if !profile.isOnBreak(today), let kg = averageKg(weights), let input = profile.body(kg: kg, today: today) {
+            let options = paceOptions(input)
+            // The option closest to the pace in use now
+            let now = profile.pace.flatMap { pace in options.indices.min { abs(options[$0].pace - pace) < abs(options[$1].pace - pace) } } ?? 0
+            let index = min(picked.map { Int($0) } ?? now, max(0, options.count - 1))
+            let current = profile.body(kg: profile.targetKg ?? kg, today: today)
+                .flatMap { weeksLeft($0, adjustment: profile.adjustment, fromKg: kg) }
+            if let weeks = index == now ? current : options[index].weeks {
+                Card {
+                    Text("About \(weeks) \(weeks == 1 ? "week" : "weeks") to your goal").font(.headline)
+                        .accessibilityIdentifier("weeks")
+                    if options.count > 1 { slider(options, index: index, now: now, weeks: weeks, kg: kg) }
+                    checkpoints(weeks: weeks, from: kg, to: input.goalWeightKg)
+                    Note(profile.goal == .gain ? "This is a rough guess." : "This is a rough guess. Weight loss slows down over time.")
+                }
+                .alert("That could not be saved. Try again.", isPresented: $failed) {}
+            }
+            if profile.goal == .lose { bufferCard(input) }
+        }
+    }
+
+    @ViewBuilder private func slider(_ options: [PaceOption], index: Int, now: Int, weeks: Int, kg: Double) -> some View {
+        Slider(value: Binding { Double(index) } set: { picked = $0.rounded() }, in: 0...Double(options.count - 1), step: 1) {
+            Text("Weeks to your goal")
+        }
+        .tint(Color.brand)
+        .frame(minHeight: 44)
+        .accessibilityValue("About \(weeks) weeks")
+        .accessibilityIdentifier("pace")
+        HStack {
+            Text("Faster")
+            Spacer()
+            Text("Slower")
+        }
+        .font(.subheadline).foregroundStyle(Color.inkSoft).accessibilityHidden(true)
+        if index != now {
+            let new = options[index].targets
+            Text("\(new.calories.formatted()) calories. Protein \(new.proteinG) g, carbs \(new.carbsG) g, fiber \(new.fiberG) g")
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("pace-macros")
+            Button("Use this pace") {
+                save { profile.setPace(options[index].pace, averageKg: kg, today: today) }
+            }
+            .buttonStyle(FilledButton())
+            Note("This makes new targets and a new week from today. Meals you already ate stay.")
+        }
+        Note("The fast end is the quickest pace we call safe. Slower leaves more food each day.")
+    }
+
+    // Every 4 weeks, at most 3, then the goal
+    private func checkpoints(weeks: Int, from: Double, to: Double) -> some View {
+        let stops = Array(stride(from: 4, to: weeks, by: 4).prefix(3)) + [weeks]
+        return ForEach(stops, id: \.self) { week in
+            HStack {
+                Text(Day.date(Day.adding(week * 7, to: today)).formatted(date: .abbreviated, time: .omitted))
+                Spacer()
+                Text(Units.current.weightText(from + (to - from) * Double(week) / Double(weeks))).bold()
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("checkpoint")
+        }
+    }
+
+    // Hidden when the calories are already as low as they may go
+    @ViewBuilder private func bufferCard(_ input: BodyInput) -> some View {
+        if profile.usesBuffer || changesCalories(input) {
+            Card {
+                Text("Food that is not logged").font(.headline)
+                Text("Many people eat a bit more than they log. Turn this on if your weight drops slower than planned.")
+                    .fixedSize(horizontal: false, vertical: true)
+                ChoiceRow(title: "Take off up to 150 calories a day", detail: "Never goes under the lowest safe number.",
+                          selected: profile.usesBuffer, multiple: true) { asking = true }
+                    .accessibilityIdentifier("buffer")
+            }
+            .confirmationDialog(profile.usesBuffer ? "Stop taking off calories?" : "Take off up to 150 calories a day?",
+                                isPresented: $asking, titleVisibility: .visible) {
+                Button("Make new targets") {
+                    save {
+                        profile.usesBuffer.toggle()
+                        profile.lastChange = today
+                    }
+                }
+            } message: {
+                Text("This also makes a new week from today. Meals you already ate stay.")
+            }
+        }
+    }
+
+    private func changesCalories(_ input: BodyInput) -> Bool {
+        var less = input
+        less.buffer = 150
+        guard case .ok(let a) = calculateTargets(input, adjustment: profile.adjustment),
+              case .ok(let b) = calculateTargets(less, adjustment: profile.adjustment) else { return false }
+        return a.calories > b.calories
+    }
+
+    private func save(_ change: () -> Void) {
+        change()
+        do {
+            try context.save()
+            picked = nil
+        } catch {
+            context.rollback()
+            failed = true
+        }
     }
 }
 

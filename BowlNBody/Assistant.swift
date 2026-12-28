@@ -40,13 +40,34 @@ struct Assistant: Sendable {
     let isPractice: Bool
     let send: @Sendable (AssistantRequest) async throws -> AssistantReply
 
-    // The online assistant goes here once its server exists. Until then the App Store version has none
+    // The server in the server folder
+    private static let server = URL(string: "https://bowl-n-body.vitorr.workers.dev/ask")!
+
     static var current: Assistant? {
         #if DEBUG
-        Assistant(isPractice: true, send: practice)
+        let env = ProcessInfo.processInfo.environment
+        // Lets a test build talk to a server on the Mac
+        if let url = env["ASSISTANT_URL"].flatMap(URL.init) { return online(url) }
+        // UI tests use the practice version, so they send nothing and cost nothing
+        return env["UITEST_STORE"] == nil ? online(server) : Assistant(isPractice: true, send: practice)
         #else
-        nil
+        // Off in the App Store until the assistant list in docs/RELEASE.md is done
+        return nil
         #endif
+    }
+
+    // The key for the AI stays on the server
+    private static func online(_ url: URL) -> Assistant {
+        Assistant(isPractice: false) { question in
+            var request = URLRequest(url: url, timeoutInterval: 45)
+            request.httpMethod = "POST"
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            request.httpBody = try JSONEncoder().encode(question)
+            // No cookies or cache, so nothing about the chat stays on the phone
+            let (data, response) = try await URLSession(configuration: .ephemeral).data(for: request)
+            guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
+            return try JSONDecoder().decode(AssistantReply.self, from: data)
+        }
     }
 
     #if DEBUG
@@ -58,11 +79,19 @@ struct Assistant: Sendable {
         let words = text.split { !$0.isLetter }.map(String.init).filter { $0.count > 3 }
         func matches(_ id: String) -> Bool { words.contains { id.contains($0) } }
 
+        // Non vegetarian goes first, since it holds the word vegetarian
+        let kinds: [(String, DietType)] = [("non veg", .nonVegetarian), ("meat", .nonVegetarian), ("vegetarian", .vegetarian),
+                                           ("egg", .eggetarian), ("vegan", .vegan), ("jain", .jain)]
+        let diet = kinds.first { text.contains($0.0) }?.1
+
         if let slot = Slot.allCases.first(where: { text.contains($0.rawValue) }) {
             let day = (request.meals.first?.day ?? 0) + (text.contains("tomorrow") ? 1 : 0)
-            let ids = request.recipes.filter { dish in matches(dish.id) || dish.foods.contains(where: matches) }.map(\.id)
+            let ids = diet != nil ? [] : request.recipes.filter { dish in matches(dish.id) || dish.foods.contains(where: matches) }.map(\.id)
             return AssistantReply(message: "Here is what I found.",
-                                  action: AssistantAction(type: .swap, day: day, slot: slot, recipeIds: ids))
+                                  action: AssistantAction(type: .swap, day: day, slot: slot, recipeIds: ids, diet: diet))
+        }
+        if let diet, text.contains("week") || text.contains("switch") {
+            return AssistantReply(message: "Here is a week like that.", action: AssistantAction(type: .week, diet: diet))
         }
         let foods = request.foods.map(\.id).filter(matches)
         if !foods.isEmpty, ["without", "don't like", "no ", "skip"].contains(where: text.contains) {
