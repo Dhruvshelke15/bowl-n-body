@@ -74,7 +74,7 @@ export const onBreak = (p, today) => p.breakUntil != null && today < p.breakUnti
 export function bodyOf(p, kg, today) {
   if ([p.birthDate, p.sex, p.heightCm, p.goalKg, p.goal, p.activity, p.diet].some((x) => x == null)) return null
   return { sex: p.sex, age: Day.age(p.birthDate, today), heightCm: p.heightCm, weightKg: kg, goalWeightKg: p.goalKg, goal: onBreak(p, today) ? "maintain" : p.goal,
-    activity: p.activity, liftDays: p.liftDays, flags: p.flags, pace: p.pace, buffer: p.usesBuffer ? 150 : null }
+    activity: p.activity, liftDays: p.liftDays, flags: p.flags, pace: p.pace, buffer: p.usesBuffer ? 150 : null, watchCalories: p.watchCalories }
 }
 
 // Null means the form is not finished
@@ -183,7 +183,7 @@ export function problemOn(step, d, today) {
   if (step === "body") return bodyProblem(d)
   if (step === "activity") {
     if (!d.activity) return "Pick your activity level."
-    return optional(d.watchCalories, [0, 10000]) ? null : "Check your watch calories, or leave it empty."
+    return optional(d.watchCalories, [0, 3000]) ? null : "Check your watch calories. Use the active number, not the total."
   }
   if (step === "food") {
     if (!d.diet) return "Pick your diet type."

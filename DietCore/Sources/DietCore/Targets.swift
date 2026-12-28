@@ -43,9 +43,12 @@ public struct BodyInput: Codable, Sendable {
     public var pace: Int?
     // Calories to take off because some food is never logged. Only for losing weight. At most 150
     public var buffer: Int?
+    // Active calories a day from a watch. They stand in for the activity level
+    public var watchCalories: Double?
 
     public init(sex: Sex, age: Int, heightCm: Double, weightKg: Double, goalWeightKg: Double,
-                goal: Goal, activity: Activity, liftDays: Int, flags: Set<HealthFlag> = [], pace: Int? = nil, buffer: Int? = nil) {
+                goal: Goal, activity: Activity, liftDays: Int, flags: Set<HealthFlag> = [], pace: Int? = nil, buffer: Int? = nil,
+                watchCalories: Double? = nil) {
         self.sex = sex
         self.age = age
         self.heightCm = heightCm
@@ -57,6 +60,7 @@ public struct BodyInput: Codable, Sendable {
         self.flags = flags
         self.pace = pace
         self.buffer = buffer
+        self.watchCalories = watchCalories
     }
 }
 
@@ -134,7 +138,14 @@ private func timeline(_ i: BodyInput, fromKg: Double, deficit: Double) -> Int? {
 private func resting(_ i: BodyInput) -> Double {
     10 * i.weightKg + 6.25 * i.heightCm - 5 * Double(i.age) + (i.sex == .male ? 5 : -161)
 }
-private func maintenance(_ i: BodyInput) -> Double { resting(i) * i.activity.factor }
+
+// Watches read high, so 80 in 100 counts, then 10 in 100 more for digesting food.
+// It stays between the lowest and highest activity level, so a typing mistake can not give a wild number
+private func maintenance(_ i: BodyInput) -> Double {
+    let rest = resting(i)
+    guard let watch = i.watchCalories, watch > 0 else { return rest * i.activity.factor }
+    return min(max((rest + 0.8 * watch) * 1.1, 1.2 * rest), 1.725 * rest)
+}
 
 // The gates that need no weight or height, so the form can stop before asking for them.
 // Pass a nil age only when it has not been asked yet

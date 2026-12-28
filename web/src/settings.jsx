@@ -86,7 +86,7 @@ export const Privacy = () => (
 )
 
 const NUMBERS = [
-  ["Calories your body uses", "We use the Mifflin St Jeor formula with your age, sex, height and weight, then multiply by how active you are. It is an estimate. Your real number can be higher or lower.", "Mifflin and others, 1990", "https://pubmed.ncbi.nlm.nih.gov/2305711/"],
+  ["Calories your body uses", "We use the Mifflin St Jeor formula with your age, sex, height and weight, then multiply by how active you are. If you enter active calories from a watch, we add 80 in 100 of them instead, plus 10 in 100 for digesting food. It is an estimate. Your real number can be higher or lower.", "Mifflin and others, 1990", "https://pubmed.ncbi.nlm.nih.gov/2305711/"],
   ["Lowest calories we show", "We stay at or above 1200 calories for women and 1500 for men, unless your body uses less than that.", "Adult weight guideline, 2013", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5819889"],
   ["Slow weight loss", "Losing about 1 to 2 pounds a week is easier to keep off.", "CDC, steps for losing weight", "https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html"],
   ["Healthy weight range", "We do not plan weight loss under a body mass index of 18.5.", "CDC, adult BMI categories", "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html"],

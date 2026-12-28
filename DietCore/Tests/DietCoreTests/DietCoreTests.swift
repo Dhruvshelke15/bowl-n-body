@@ -36,7 +36,7 @@ private struct Vectors: Decodable {
 
 @Test func vectorsMatch() throws {
     let cases = try decode(Vectors.self, json("test_vectors")).cases
-    #expect(cases.count == 15)
+    #expect(cases.count == 19)
     for (n, c) in cases.enumerated() {
         let e = c.expected
         switch calculateTargets(c.input) {

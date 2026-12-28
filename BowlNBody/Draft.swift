@@ -149,7 +149,7 @@ struct Draft {
         case .body: return bodyProblem
         case .activity:
             if activity == nil { return "Pick your activity level." }
-            return optionalProblem(watchCalories, in: 0...10000, "Check your watch calories, or leave it empty.")
+            return optionalProblem(watchCalories, in: 0...3000, "Check your watch calories. Use the active number, not the total.")
         case .food:
             if diet == nil { return "Pick your diet type." }
             return optionalProblem(budget, in: FormLimits.monthlyBudget, "Check your budget, or leave it empty.")

@@ -118,3 +118,12 @@ test("a copy opens the same, and a damaged one is refused", () => {
   }
   for (const text of ["", "null", "[]", "{}"]) assert.throws(() => readCopy(text, data, today))
 })
+
+test("watch calories are used in place of the activity level", () => {
+  const target = (more) => resultOf(person(more), today).targets
+  // The same for every activity level, and more for a busier watch
+  assert.equal(target({ activity: "moderate", watchCalories: "500" }).tdee, target({ activity: "light", watchCalories: "500" }).tdee)
+  assert.ok(target({ watchCalories: "800" }).tdee > target({ watchCalories: "500" }).tdee)
+  assert.equal(target({ watchCalories: "0" }).tdee, target().tdee)
+  assert.ok(problemOn("activity", typed({ watchCalories: "4000" }), today))
+})

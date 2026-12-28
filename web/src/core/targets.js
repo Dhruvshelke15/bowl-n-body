@@ -6,7 +6,14 @@ export const CLINICAL = ["blood_thinner", "diabetes_medication", "heart_disease"
 const round = (x) => Math.floor(x + 0.5)
 const bmi = (kg, cm) => kg / ((cm / 100) * (cm / 100))
 const resting = (i) => 10 * i.weightKg + 6.25 * i.heightCm - 5 * i.age + (i.sex === "male" ? 5 : -161)
-const maintenance = (i) => resting(i) * FACTORS[i.activity]
+// Active calories from a watch stand in for the activity level. Watches read high, so 80 in 100 counts,
+// then 10 in 100 more for digesting food. It stays between the lowest and highest activity level,
+// so a typing mistake can not give a wild number
+function maintenance(i) {
+  const rest = resting(i)
+  if (!(i.watchCalories > 0)) return rest * FACTORS[i.activity]
+  return Math.min(Math.max((rest + 0.8 * i.watchCalories) * 1.1, 1.2 * rest), 1.725 * rest)
+}
 
 // Nobody gets a target under this, unless their own maintenance is lower
 export const calorieFloor = (sex) => (sex === "male" ? 1500 : 1200)

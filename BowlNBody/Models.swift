@@ -50,7 +50,7 @@ import SwiftData
         return BodyInput(
             sex: sex, age: DietCore.age(bornOn: birthDate), heightCm: heightCm, weightKg: kg, goalWeightKg: goalKg,
             goal: isOnBreak(today) ? .maintain : goal, activity: activity, liftDays: liftDays, flags: Set(healthFlags), pace: pace,
-            buffer: usesBuffer ? 150 : nil)
+            buffer: usesBuffer ? 150 : nil, watchCalories: watchCalories)
     }
 
     // Nil means the form is not finished

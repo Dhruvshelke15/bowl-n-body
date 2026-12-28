@@ -28,7 +28,7 @@ export function Targets({ targets: t }) {
 }
 
 function calorieReason(p, t, today) {
-  const use = `Your body uses about ${plain(t.tdee)} calories a day at your activity level.`, cut = t.tdee - t.calories
+  const use = `Your body uses about ${plain(t.tdee)} calories a day, ${p.watchCalories > 0 ? "counted from your watch" : "going by the activity level you picked"}.`, cut = t.tdee - t.calories
   if (onBreak(p, today)) return `${use} This is your week at that level, so nothing is taken off.`
   const pace = (p.pace == null ? "" : " That matches the weeks you picked.") + (p.usesBuffer && p.goal === "lose" ? " It includes a bit for food that is not logged." : "")
   if (p.goal === "gain") return `${use} We added about ${plain(-cut)} so you gain slowly.${pace}`

@@ -24,7 +24,8 @@ func body() -> BodyInput {
   let fs = Set(flags.filter { _ in Int.random(in: 0..<14, using: &g) == 0 })
   return BodyInput(sex: Sex.allCases.randomElement(using: &g)!, age: Int.random(in: 16...80, using: &g), heightCm: Double(Int.random(in: 145...200, using: &g)), weightKg: kg,
     goalWeightKg: goal == .lose ? max(40, kg - d) : goal == .gain ? kg + d : kg, goal: goal, activity: Activity.allCases.randomElement(using: &g)!, liftDays: Int.random(in: 0...6, using: &g), flags: fs,
-    pace: Bool.random(using: &g) ? nil : Int.random(in: -50...600, using: &g), buffer: Int.random(in: 0..<3, using: &g) == 0 ? 150 : nil)
+    pace: Bool.random(using: &g) ? nil : Int.random(in: -50...600, using: &g), buffer: Int.random(in: 0..<3, using: &g) == 0 ? 150 : nil,
+    watchCalories: Bool.random(using: &g) ? nil : Double(Int.random(in: 0...1800, using: &g)))
 }
 var out: [String: Any] = [:]
 out["targets"] = (0..<bodies).map { _ -> [String: Any] in let b = body(); let a = [0, 0, -100, -200, 150].randomElement(using: &g)!

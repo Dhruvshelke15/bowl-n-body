@@ -24,7 +24,7 @@ Read `docs/SPEC.md` before writing code. It has the rules, screens, data model a
 | `server/` | The assistant server, which also hosts the web app. `npm run deploy` builds and publishes both. Run `npm test` there. The API key goes in `.dev.vars` on the Mac, never in git |
 | `data/foods.json` | 66 foods, macros per 100 g, tags, allowed diets, US prices |
 | `data/recipes.json` | 62 recipes with grams, steps, safety notes and computed macros |
-| `data/test_vectors.json` | 15 cases the Swift math must match exactly |
+| `data/test_vectors.json` | 19 cases the Swift math must match exactly |
 | `tools/build_data.py` | Source of truth. It writes all three JSON files |
 | `tools/check_foods.py` | Compares food values with a USDA download |
 | `docs/SPEC.md` | Full product and logic spec |

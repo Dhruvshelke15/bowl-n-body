@@ -251,7 +251,12 @@ ACT=dict(sedentary=1.2,light=1.375,moderate=1.55,hard=1.725)
 def r10(x): return int((x+5)//10*10)
 def r1(x): return int(x+0.5)
 def bmi(w,h): return w/(h/100)**2
-def calc(sex,age,h,w,goal_w,goal,act,lift_days,flags=()):
+# watch calories stand in for the activity level. watches read high so 80 in 100 counts, then 10 in 100 more for digesting food
+# kept between the lowest and highest activity level, so a typing mistake can not give a wild number
+def burn(b,act,watch):
+    if not watch: return b*ACT[act]
+    return min(max((b+0.8*watch)*1.1,1.2*b),1.725*b)
+def calc(sex,age,h,w,goal_w,goal,act,lift_days,flags=(),watch=None):
     f=set(flags)
     if "eating_disorder_history" in f: return dict(status="no_numbers",reason="eating_disorder_history")
     if age<18: return dict(status="blocked",reason="under_18")
@@ -259,7 +264,7 @@ def calc(sex,age,h,w,goal_w,goal,act,lift_days,flags=()):
     if goal=="lose" and (bmi(w,h)<18.5 or bmi(goal_w,h)<18.5): return dict(status="blocked",reason="bmi_too_low_for_loss")
     if f&{"diabetes_medication","kidney_disease","heart_disease","blood_thinner"} and "clinician_ok" not in f:
         return dict(status="needs_clinician",reason=sorted(f-{"clinician_ok"})[0])
-    b=10*w+6.25*h-5*age+(5 if sex=="male" else -161); t=b*ACT[act]; floor=1500 if sex=="male" else 1200
+    b=10*w+6.25*h-5*age+(5 if sex=="male" else -161); t=burn(b,act,watch); floor=1500 if sex=="male" else 1200
     note=None
     if goal=="lose":
         cal=t-min(500,0.25*t)
@@ -279,6 +284,9 @@ V=[dict(input=dict(zip(["sex","age","height_cm","weight_kg","goal_weight_kg","go
 base=("female",28,162,64,58,"lose","light",2)
 for c,fl in [(("male",16,170,70,65,"lose","light",2),[]),(base,["pregnant"]),(base,["eating_disorder_history"]),(("female",28,170,52,48,"lose","light",2),[]),(base,["kidney_disease"]),(base,["diabetes_medication"]),(base,["diabetes_medication","clinician_ok"]),(("female",70,150,45,42,"lose","sedentary",0),[])]:
     V.append(dict(input=dict(zip(["sex","age","height_cm","weight_kg","goal_weight_kg","goal","activity","lift_days"],c),flags=fl),expected=calc(*c,fl)))
+
+for c,x in [(("male",26,168,75,68,"lose","moderate",4),500),(("female",30,160,70,60,"lose","light",2),50),(("male",35,178,80,80,"maintain","light",3),2600),(("female",28,162,64,58,"lose","hard",2),0)]:
+    V.append(dict(input=dict(zip(["sex","age","height_cm","weight_kg","goal_weight_kg","goal","activity","lift_days"],c),flags=[],watch_calories=x),expected=calc(*c,watch=x)))
 
 os.makedirs(OUT,exist_ok=True)
 for n,d in [("foods.json",dict(schema=1,units="per 100 g",diet_blocks=BLOCK,foods=foods)),("recipes.json",dict(schema=1,recipes=R)),("test_vectors.json",dict(schema=1,cases=V))]:

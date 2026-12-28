@@ -20,6 +20,7 @@ Questions: Is anyone missing from this list? Is the person's own word that a cli
 |---|---|---|
 | Resting energy | Mifflin St Jeor | |
 | Activity factor | 1.2, 1.375, 1.55 or 1.725 | |
+| Active calories from a watch | Used in place of the activity factor: resting energy plus 80 percent of the watch number, plus 10 percent for digesting food. Kept between 1.2 and 1.725 times resting energy | |
 | Losing weight | 500 calories under maintenance, or 25 percent if that is smaller | |
 | Slower pace | The person can pick more weeks, down to 100 calories a day off. Never faster than the row above | |
 | Food that is not logged | Optional. Takes off 150 more calories, down to the lowest target. This can pass 25 percent on paper | |

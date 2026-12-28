@@ -251,6 +251,7 @@ private struct ActivityPage: View {
     var body: some View {
         Page {
             Title("How active are you?")
+            Note("Not sure? Pick the lower one. A level that is too high gives you too many calories.")
             Card {
                 ForEach(levels, id: \.0) { level in
                     ChoiceRow(title: level.1, detail: level.2, selected: draft.activity == level.0) {
@@ -267,7 +268,7 @@ private struct ActivityPage: View {
             }
             Card {
                 Field(label: "Active calories from a watch (optional)", unit: "a day", text: $draft.watchCalories)
-                Note("Your activity level already counts exercise. We do not add this on top.")
+                Note("If you fill this in, we use it in place of your activity level. Use your usual day, and the active number, not the total. Watches often read high, so we count 80 in 100 of it.")
             }
         }
     }

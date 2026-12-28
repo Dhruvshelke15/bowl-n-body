@@ -129,6 +129,7 @@ const Body = ({ d, set }) => {
 const list = (names) => Object.entries(names).map(([v, [title, detail]]) => [v, title, detail])
 const Activity = ({ d, set }) => (
   <Page title="How active are you?">
+    <Note>Not sure? Pick the lower one. A level that is too high gives you too many calories.</Note>
     <Card><Radios legend="Activity level" hideLegend options={list(ACTIVITY)} value={d.activity} onPick={(activity) => set({ activity })} /></Card>
     <Card>
       <Stepper name="lifting days" label={`Lifting days a week: ${d.liftDays}`} value={d.liftDays} min={0} max={7} onChange={(liftDays) => set({ liftDays })} />
@@ -137,7 +138,7 @@ const Activity = ({ d, set }) => (
     </Card>
     <Card>
       <Field label="Active calories from a watch (optional)" unit="a day" value={d.watchCalories} onInput={(watchCalories) => set({ watchCalories })} />
-      <Note>Your activity level already counts exercise. We do not add this on top.</Note>
+      <Note>If you fill this in, we use it in place of your activity level. Use your usual day, and the active number, not the total. Watches often read high, so we count 80 in 100 of it.</Note>
     </Card>
   </Page>
 )

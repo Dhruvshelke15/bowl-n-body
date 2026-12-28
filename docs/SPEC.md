@@ -93,7 +93,13 @@ Round calories to the nearest 10 and grams to the nearest 1, halves up. Use the 
 
 Allowed protein range is 1.6 to 2.2 g per kg of goal weight when lifting, and 1.2 to 1.6 when not. Show weeks as a rough guess, since loss slows over time. Show no timeline when the daily deficit is under 100 calories.
 
-**Watch data.** Do not add active calories on top of `tdee`. The activity factor already counts exercise. Watch readings can be well off, so use them only for the eat back rule in section 6.
+**Watch data.** When the person enters active calories from a watch, they stand in for the activity level:
+
+```
+tdee = (bmr + 0.8 * watch) * 1.1, kept between 1.2 * bmr and 1.725 * bmr
+```
+
+Watches often read high, so 80 in 100 counts. The 1.1 is for digesting food. Never add watch calories on top of an activity level. Without a watch, or with 0, the table above is used.
 
 **Buffer setting.** Some people eat more than they log. Targets has an optional buffer of 150 calories for losing weight, never going under the floor. It is off at first. It can go past 25 in 100, and the timeline ignores it, since that food is still eaten.
 

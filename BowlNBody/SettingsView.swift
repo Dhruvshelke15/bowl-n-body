@@ -185,7 +185,7 @@ private struct SourcesPage: View {
 
     private let numbers = [
         Source(title: "Calories your body uses",
-               text: "We use the Mifflin St Jeor formula with your age, sex, height and weight, then multiply by how active you are. "
+               text: "We use the Mifflin St Jeor formula with your age, sex, height and weight, then multiply by how active you are. If you enter active calories from a watch, we add 80 in 100 of them instead, plus 10 in 100 for digesting food. "
                 + "It is an estimate. Your real number can be higher or lower.",
                link: "Mifflin and others, 1990", url: "https://pubmed.ncbi.nlm.nih.gov/2305711/"),
         Source(title: "Lowest calories we show",

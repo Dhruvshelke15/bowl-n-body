@@ -148,7 +148,7 @@ private struct TargetsView: View {
     }
 
     private var calorieReason: String {
-        let use = "Your body uses about \(targets.tdee.formatted()) calories a day at your activity level."
+        let use = "Your body uses about \(targets.tdee.formatted()) calories a day, \((profile.watchCalories ?? 0) > 0 ? "counted from your watch" : "going by the activity level you picked")."
         let cut = targets.tdee - targets.calories
         if profile.isOnBreak(Day.today) {
             return use + " This is your week at that level, so nothing is taken off."
