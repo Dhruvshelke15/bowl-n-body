@@ -18,6 +18,8 @@ public enum FormLimits {
     public static let heightCm = 100.0...250.0
     public static let waistCm = 40.0...250.0
     public static let maxAge = 110
+    public static let cookMinutes = 10...180
+    public static let monthlyBudget = 1.0...100_000.0
 }
 
 public func goalWeightFits(_ goal: Goal, weightKg: Double, goalKg: Double) -> Bool {

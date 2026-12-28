@@ -34,6 +34,8 @@ import SwiftData
     var lastChange: Int?
     var breakUntil: Int?
     var hideSuggestionsUntil: Int?
+    // Said yes to sending chat words and meals to the assistant
+    var assistantAllowed = false
 
     init() {}
 

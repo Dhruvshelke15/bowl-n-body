@@ -89,12 +89,18 @@ private struct Auditor {
         }
     }
 
+    // For a chat sheet. Colors are measured alone, because the other checks move the page
+    func checkStill(_ page: String) throws {
+        try run(page, .all.subtracting(.contrast))
+        try run("\(page)-colors", .contrast)
+    }
+
     private func run(_ page: String, _ types: XCUIAccessibilityAuditType) throws {
         form.snap("\(look)-\(page)", in: test)
         let bar = form.app.tabBars.firstMatch
         let barTop = bar.exists && bar.isHittable ? bar.frame.minY : nil
         // iOS caps the text size of toolbar buttons itself
-        let toolbar = ["Edit answers", "Help", "Done", "Cancel", "Today", "Plan", "Grocery", "Progress", "Targets", "Back", "Settings"]
+        let toolbar = ["Edit answers", "Help", "Done", "Cancel", "Today", "Plan", "Grocery", "Progress", "Targets", "Back", "Settings", "Assistant"]
         func audit(_ handler: @escaping (XCUIAccessibilityAuditIssue) throws -> Bool) throws {
             do {
                 try form.app.performAccessibilityAudit(for: types, handler)
@@ -113,6 +119,11 @@ private struct Auditor {
                 // Scrolled text also fades just below the top bar
                 if frame.minY < (types == .contrast ? 145 : 120) || frame.maxY > barTop - 45 { return true }
             }
+            // Under the top bar of a sheet, or behind the box at the bottom of the chat
+            let send = form.app.buttons["Send"]
+            let bottom = send.exists ? send.frame.minY - 12 : form.app.frame.maxY
+            if types == .contrast, let frame = issue.element?.frame, issue.element?.label != "Send",
+               frame.minY < 145 || frame.maxY > bottom { return true }
             print("AUDIT \(look) \(page): \(issue.compactDescription) | \(label) | \(issue.element?.frame ?? .zero)")
             return false
         }
@@ -174,6 +185,14 @@ extension XCTestCase {
         XCTAssertTrue(form.any("option").waitForExistence(timeout: 10))
         try audit.check("swap")
         form.tap("Cancel")
+        form.tap("Ask the assistant")
+        form.expect("Meet the assistant")
+        try audit.check("assistant-notice")
+        form.scrollTo("Agree and start").tap()
+        form.tap("Swap today's dinner")
+        XCTAssertTrue(form.any("offer-new").waitForExistence(timeout: 20))
+        try audit.checkStill("assistant")
+        form.tap("Done")
         form.app.buttons["open-0-dinner"].tap()
         form.expect("Ingredients")
         try audit.check("recipe")

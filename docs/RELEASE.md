@@ -10,6 +10,13 @@
 - [ ] Add a contact email to `docs/PRIVACY.md`, put it on a public web page, and add that link to the Privacy page in the app. App Store rule 5.1.1 asks for it in both places
 - [ ] Pick the final app icon. The one in the app is a placeholder
 
+## Before the online assistant ships
+
+- [ ] Server is live, with a daily limit per person and a monthly spending cap
+- [ ] `docs/PRIVACY.md`, the Privacy page and `PrivacyInfo.xcprivacy` say what is sent, and to whom
+- [ ] The privacy label below is changed. It will no longer be Data Not Collected
+- [ ] The clinician also checks section 9b of the spec
+
 ## App Store Connect answers
 
 - Privacy label: Data Not Collected. True as long as nothing leaves the phone

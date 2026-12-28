@@ -6,7 +6,7 @@ A person fills in a short form. The app works out daily calories and macros, bui
 
 **Users** are friends and students, many of them Indian and living in the US. They cook at home, watch their budget and want simple steps.
 
-**Not in version 1** are accounts, social features, barcode scanning, photo food logging, AI chat, Android and iPad layouts.
+**Not in version 1** are accounts, social features, barcode scanning, photo food logging, Android and iPad layouts.
 
 ### Where each part comes from
 
@@ -274,6 +274,25 @@ Creatine, salt and carbs move water weight. Home scale body fat readings are rou
 
 Do not shame missed days. No red warnings for eating over target.
 
+## 9b. Assistant
+
+The person asks for a change in their own words. The AI only picks a change. The app checks it, does all the math and shows it, and nothing is saved until a tap on Apply.
+
+| Change | Rules |
+|---|---|
+| Swap a meal | Only meals the Swap button would offer. If the wish does not fit, show the 3 closest |
+| New week | Tries 12 weeks. Keeps the one that misses the fewest targets, then fits the wish best |
+| Skipped foods, cooking time, budget | Same limits as the form. Needs a new week |
+
+- The AI can not change calories, macros, diet type, allergies or health answers. There is no such change to ask for.
+- A reply with a calorie, gram or medicine number is not shown.
+- Worries about eating or self harm are caught on the phone first. They are not sent, and a support note is shown.
+- Behind a safety gate there is no assistant.
+- Sent to the server, after the person agrees: words typed, planned meals, recipes that fit, and the full food list. Never sent by the app: name, age, weight, health answers, allergies, skipped foods, photos.
+- The chat is not saved.
+
+Status: debug builds have a practice version that knows a few words and sends nothing. App Store builds hide the assistant until the server exists.
+
 ## 10. Screens
 
 | Screen | Shows |
@@ -284,6 +303,7 @@ Do not shame missed days. No red warnings for eating over target.
 | Plan | The week, cook days, tap to swap |
 | Recipe | Serving stepper, grams, steps, timers, safety notes |
 | Grocery | List by aisle, checkboxes, prices, total |
+| Assistant | Chat, before and after, Apply. Opened from Today and Plan |
 | Progress | Weight average, waist, photos |
 | Settings | Units, export, delete all data, privacy, sources. Opened with the gear on every main screen |
 

@@ -315,7 +315,7 @@ private struct FoodPage: View {
                 Text("Your kitchen").font(.headline)
                 checks(tools, $draft.tools)
                 Stepper("Cooking time: \(draft.cookMinutes) minutes a day", value: $draft.cookMinutes,
-                        in: 10...180, step: 10)
+                        in: FormLimits.cookMinutes, step: 10)
             }
             Card {
                 Field(label: "Food budget (optional)", unit: "USD a month", text: $draft.budget)

@@ -137,6 +137,16 @@ struct Week {
         return refs
     }
 
+    // Such as "today's lunch and dinner on Tuesday"
+    func names(_ refs: [MealRef]) -> String {
+        refs.map { ref in
+            let meal = ref.slot.title.lowercased()
+            let day = Day.name(saved[ref.day].date, today: today)
+            return ["Today", "Tomorrow"].contains(day) ? "\(day.lowercased())'s \(meal)" : "\(meal) on \(day)"
+        }
+        .formatted(.list(type: .and))
+    }
+
     func setEaten(_ eaten: Bool, _ ref: MealRef, in context: ModelContext) throws {
         let next = meals[ref.day].map { SavedMeal(meal: $0.meal, eaten: $0.meal.slot == ref.slot ? eaten : $0.eaten) }
         saved[ref.day].mealsData = try JSONEncoder().encode(next)

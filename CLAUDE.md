@@ -8,7 +8,7 @@ Read `docs/SPEC.md` before writing code. It has the rules, screens, data model a
 
 - Swift and SwiftUI, SwiftData for storage, Swift Charts for trends, XCTest or Swift Testing for tests
 - Core logic lives in a local Swift package named `DietCore` with no UI imports, so it can be tested alone
-- Works offline. No backend, no account and no analytics in version 1
+- Works offline, except the assistant. No account and no analytics
 - Builds on a MacBook Air M4 with 16 GB RAM
 
 ## Files here
@@ -37,8 +37,9 @@ Never edit the JSON by hand. Change `tools/build_data.py` and run `python3 tools
 3. Every macro view shows calories, protein, carbs and fiber together. Fat goes on detail screens.
 4. Diet type and allergies are hard filters. A plan with a blocked food is a bug, not a low score.
 5. The app never diagnoses, never names a disease from a lab value and never suggests a medicine or dose.
-6. Health data stays on the device. Do not log it.
+6. Health data stays on the device. Do not log it. The assistant may only send what section 9b of the spec lists.
 7. Macros are always computed from ingredients. Never type a total by hand.
+8. The assistant only suggests changes. The app checks them, and the person taps Apply.
 
 ## Code style
 

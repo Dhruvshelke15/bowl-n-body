@@ -1,41 +1,389 @@
 // !$*UTF8*$!
 {
-archiveVersion = 1; classes = {}; objectVersion = 77;
-objects = {
-B0B000000000000000000001 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2730; TargetAttributes = {B0B000000000000000000021 = {TestTargetID = B0B000000000000000000020;};};}; buildConfigurationList = B0B000000000000000000030; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = B0B000000000000000000002; minimizedProjectReferenceProxies = 1; packageReferences = (B0B000000000000000000050,); preferredProjectObjectVersion = 77; productRefGroup = B0B000000000000000000003; projectDirPath = ""; projectRoot = ""; targets = (B0B000000000000000000020, B0B000000000000000000021,);};
-B0B000000000000000000002 = {isa = PBXGroup; children = (B0B000000000000000000004, B0B000000000000000000005, B0B000000000000000000006, B0B000000000000000000003,); sourceTree = "<group>";};
-B0B000000000000000000003 = {isa = PBXGroup; children = (B0B000000000000000000010, B0B000000000000000000011,); name = Products; sourceTree = "<group>";};
-B0B000000000000000000004 = {isa = PBXFileSystemSynchronizedRootGroup; path = BowlNBody; sourceTree = "<group>";};
-B0B000000000000000000005 = {isa = PBXFileSystemSynchronizedRootGroup; path = BowlNBodyUITests; sourceTree = "<group>";};
-B0B000000000000000000006 = {isa = PBXGroup; children = (B0B000000000000000000012, B0B000000000000000000013,); path = data; sourceTree = "<group>";};
-B0B000000000000000000010 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BowlNBody.app; sourceTree = BUILT_PRODUCTS_DIR;};
-B0B000000000000000000011 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BowlNBodyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR;};
-B0B000000000000000000012 = {isa = PBXFileReference; lastKnownFileType = text.json; path = foods.json; sourceTree = "<group>";};
-B0B000000000000000000013 = {isa = PBXFileReference; lastKnownFileType = text.json; path = recipes.json; sourceTree = "<group>";};
-B0B000000000000000000014 = {isa = PBXBuildFile; fileRef = B0B000000000000000000012;};
-B0B000000000000000000015 = {isa = PBXBuildFile; fileRef = B0B000000000000000000013;};
-B0B000000000000000000016 = {isa = PBXBuildFile; productRef = B0B000000000000000000051;};
-B0B000000000000000000020 = {isa = PBXNativeTarget; name = BowlNBody; productName = BowlNBody; productReference = B0B000000000000000000010; productType = "com.apple.product-type.application"; buildConfigurationList = B0B000000000000000000031; buildPhases = (B0B000000000000000000040, B0B000000000000000000041, B0B000000000000000000042,); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (B0B000000000000000000004,); packageProductDependencies = (B0B000000000000000000051,);};
-B0B000000000000000000021 = {isa = PBXNativeTarget; name = BowlNBodyUITests; productName = BowlNBodyUITests; productReference = B0B000000000000000000011; productType = "com.apple.product-type.bundle.ui-testing"; buildConfigurationList = B0B000000000000000000032; buildPhases = (B0B000000000000000000043, B0B000000000000000000044, B0B000000000000000000045,); buildRules = (); dependencies = (B0B000000000000000000022,); fileSystemSynchronizedGroups = (B0B000000000000000000005,);};
-B0B000000000000000000022 = {isa = PBXTargetDependency; target = B0B000000000000000000020; targetProxy = B0B000000000000000000023;};
-B0B000000000000000000023 = {isa = PBXContainerItemProxy; containerPortal = B0B000000000000000000001; proxyType = 1; remoteGlobalIDString = B0B000000000000000000020; remoteInfo = BowlNBody;};
-B0B000000000000000000050 = {isa = XCLocalSwiftPackageReference; relativePath = DietCore;};
-B0B000000000000000000051 = {isa = XCSwiftPackageProductDependency; productName = DietCore;};
-B0B000000000000000000040 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
-B0B000000000000000000041 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (B0B000000000000000000016,); runOnlyForDeploymentPostprocessing = 0;};
-B0B000000000000000000042 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (B0B000000000000000000014, B0B000000000000000000015,); runOnlyForDeploymentPostprocessing = 0;};
-B0B000000000000000000043 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
-B0B000000000000000000044 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
-B0B000000000000000000045 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
-B0B000000000000000000060 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; GCC_OPTIMIZATION_LEVEL = 0; ONLY_ACTIVE_ARCH = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; SWIFT_OPTIMIZATION_LEVEL = "-Onone";}; name = Debug;};
-B0B000000000000000000061 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SWIFT_COMPILATION_MODE = wholemodule; VALIDATE_PRODUCT = YES;}; name = Release;};
-B0B000000000000000000062 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 18.0; MARKETING_VERSION = 1.0; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SDKROOT = iphoneos; PRODUCT_NAME = "$(TARGET_NAME)";ENABLE_PREVIEWS = YES; INFOPLIST_KEY_CFBundleDisplayName = "Bowl n Body"; INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; INFOPLIST_KEY_NSCameraUsageDescription = "Take progress photos. They stay on this phone."; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness"; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; PRODUCT_BUNDLE_IDENTIFIER = com.dhruvshelke.dietplanner; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";}; name = Debug;};
-B0B000000000000000000063 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 18.0; MARKETING_VERSION = 1.0; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SDKROOT = iphoneos; PRODUCT_NAME = "$(TARGET_NAME)";ENABLE_PREVIEWS = YES; INFOPLIST_KEY_CFBundleDisplayName = "Bowl n Body"; INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; INFOPLIST_KEY_NSCameraUsageDescription = "Take progress photos. They stay on this phone."; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness"; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; PRODUCT_BUNDLE_IDENTIFIER = com.dhruvshelke.dietplanner; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";}; name = Release;};
-B0B000000000000000000064 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 18.0; MARKETING_VERSION = 1.0; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SDKROOT = iphoneos; PRODUCT_NAME = "$(TARGET_NAME)";PRODUCT_BUNDLE_IDENTIFIER = com.dhruvshelke.dietplanner.uitests; TEST_TARGET_NAME = BowlNBody;}; name = Debug;};
-B0B000000000000000000065 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 18.0; MARKETING_VERSION = 1.0; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SDKROOT = iphoneos; PRODUCT_NAME = "$(TARGET_NAME)";PRODUCT_BUNDLE_IDENTIFIER = com.dhruvshelke.dietplanner.uitests; TEST_TARGET_NAME = BowlNBody;}; name = Release;};
-B0B000000000000000000030 = {isa = XCConfigurationList; buildConfigurations = (B0B000000000000000000060, B0B000000000000000000061,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
-B0B000000000000000000031 = {isa = XCConfigurationList; buildConfigurations = (B0B000000000000000000062, B0B000000000000000000063,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
-B0B000000000000000000032 = {isa = XCConfigurationList; buildConfigurations = (B0B000000000000000000064, B0B000000000000000000065,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
-};
-rootObject = B0B000000000000000000001;
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B0B000000000000000000014 /* foods.json in Resources */ = {isa = PBXBuildFile; fileRef = B0B000000000000000000012 /* foods.json */; };
+		B0B000000000000000000015 /* recipes.json in Resources */ = {isa = PBXBuildFile; fileRef = B0B000000000000000000013 /* recipes.json */; };
+		B0B000000000000000000016 /* DietCore in Frameworks */ = {isa = PBXBuildFile; productRef = B0B000000000000000000051 /* DietCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B0B000000000000000000023 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B0B000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B0B000000000000000000020;
+			remoteInfo = BowlNBody;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		B0B000000000000000000010 /* BowlNBody.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BowlNBody.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0B000000000000000000011 /* BowlNBodyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BowlNBodyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0B000000000000000000012 /* foods.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = foods.json; sourceTree = "<group>"; };
+		B0B000000000000000000013 /* recipes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = recipes.json; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		B0B000000000000000000004 /* BowlNBody */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BowlNBody;
+			sourceTree = "<group>";
+		};
+		B0B000000000000000000005 /* BowlNBodyUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BowlNBodyUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B0B000000000000000000041 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0B000000000000000000016 /* DietCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0B000000000000000000044 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B0B000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				B0B000000000000000000004 /* BowlNBody */,
+				B0B000000000000000000005 /* BowlNBodyUITests */,
+				B0B000000000000000000006 /* data */,
+				B0B000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B0B000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B0B000000000000000000010 /* BowlNBody.app */,
+				B0B000000000000000000011 /* BowlNBodyUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B0B000000000000000000006 /* data */ = {
+			isa = PBXGroup;
+			children = (
+				B0B000000000000000000012 /* foods.json */,
+				B0B000000000000000000013 /* recipes.json */,
+			);
+			path = data;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B0B000000000000000000020 /* BowlNBody */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0B000000000000000000031 /* Build configuration list for PBXNativeTarget "BowlNBody" */;
+			buildPhases = (
+				B0B000000000000000000040 /* Sources */,
+				B0B000000000000000000041 /* Frameworks */,
+				B0B000000000000000000042 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B0B000000000000000000004 /* BowlNBody */,
+			);
+			name = BowlNBody;
+			packageProductDependencies = (
+				B0B000000000000000000051 /* DietCore */,
+			);
+			productName = BowlNBody;
+			productReference = B0B000000000000000000010 /* BowlNBody.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B0B000000000000000000021 /* BowlNBodyUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0B000000000000000000032 /* Build configuration list for PBXNativeTarget "BowlNBodyUITests" */;
+			buildPhases = (
+				B0B000000000000000000043 /* Sources */,
+				B0B000000000000000000044 /* Frameworks */,
+				B0B000000000000000000045 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B0B000000000000000000022 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B0B000000000000000000005 /* BowlNBodyUITests */,
+			);
+			name = BowlNBodyUITests;
+			productName = BowlNBodyUITests;
+			productReference = B0B000000000000000000011 /* BowlNBodyUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B0B000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2730;
+				TargetAttributes = {
+					B0B000000000000000000021 = {
+						TestTargetID = B0B000000000000000000020;
+					};
+				};
+			};
+			buildConfigurationList = B0B000000000000000000030 /* Build configuration list for PBXProject "BowlNBody" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B0B000000000000000000002;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				B0B000000000000000000050 /* XCLocalSwiftPackageReference "DietCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B0B000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B0B000000000000000000020 /* BowlNBody */,
+				B0B000000000000000000021 /* BowlNBodyUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B0B000000000000000000042 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0B000000000000000000014 /* foods.json in Resources */,
+				B0B000000000000000000015 /* recipes.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0B000000000000000000045 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B0B000000000000000000040 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0B000000000000000000043 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B0B000000000000000000022 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B0B000000000000000000020 /* BowlNBody */;
+			targetProxy = B0B000000000000000000023 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		B0B000000000000000000060 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B0B000000000000000000061 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B0B000000000000000000062 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MJ87Z8ZN4N;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bowl n Body";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take progress photos. They stay on this phone.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dhruvshelke.dietplanner;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B0B000000000000000000063 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MJ87Z8ZN4N;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bowl n Body";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take progress photos. They stay on this phone.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dhruvshelke.dietplanner;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		B0B000000000000000000064 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dhruvshelke.dietplanner.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = BowlNBody;
+			};
+			name = Debug;
+		};
+		B0B000000000000000000065 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dhruvshelke.dietplanner.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = BowlNBody;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B0B000000000000000000030 /* Build configuration list for PBXProject "BowlNBody" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0B000000000000000000060 /* Debug */,
+				B0B000000000000000000061 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B0B000000000000000000031 /* Build configuration list for PBXNativeTarget "BowlNBody" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0B000000000000000000062 /* Debug */,
+				B0B000000000000000000063 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B0B000000000000000000032 /* Build configuration list for PBXNativeTarget "BowlNBodyUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0B000000000000000000064 /* Debug */,
+				B0B000000000000000000065 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		B0B000000000000000000050 /* XCLocalSwiftPackageReference "DietCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = DietCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B0B000000000000000000051 /* DietCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DietCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = B0B000000000000000000001 /* Project object */;
 }

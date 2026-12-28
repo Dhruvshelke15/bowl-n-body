@@ -18,6 +18,7 @@ struct MainTabs: View {
     @State private var tab: Tab
     @State private var problem: PlanResult?
     @State private var failed = false
+    @State private var asking = false
 
     init(profile: Profile, request: PlanRequest, today: Int, startOnTargets: Bool, onEdit: @escaping () -> Void) {
         self.profile = profile
@@ -46,12 +47,12 @@ struct MainTabs: View {
     var body: some View {
         TabView(selection: $tab) {
             screen {
-                if let week { TodayView(week: week, request: request, profile: profile) } else { noPlan }
+                if let week { TodayView(week: week, request: request, profile: profile, onAsk: askAssistant) } else { noPlan }
             }
             .tabItem { Label("Today", systemImage: "sun.max") }.tag(Tab.today)
             screen {
                 if let week {
-                    PlanView(week: week, request: request) { Task { await makePlan(seed: .random(in: 1 ... .max)) } }
+                    PlanView(week: week, request: request, onAsk: askAssistant) { Task { await makePlan(seed: .random(in: 1 ... .max)) } }
                 } else { noPlan }
             }
             .tabItem { Label("Plan", systemImage: "calendar") }.tag(Tab.plan)
@@ -73,6 +74,18 @@ struct MainTabs: View {
             if week == nil { await makePlan(seed: UInt64(today)) }
         }
         .alert("Your plan could not be saved. Try again.", isPresented: $failed) {}
+        .sheet(isPresented: $asking) {
+            if let assistant = Assistant.current {
+                AssistantView(assistant: assistant, profile: profile, request: request, week: week) { plan, request in
+                    try Week.replace(all, with: plan, request: request, today: today, groceries: groceries, in: context)
+                }
+            }
+        }
+    }
+
+    // Nil when there is no assistant to talk to, which hides the button
+    private var askAssistant: (() -> Void)? {
+        Assistant.current == nil ? nil : { asking = true }
     }
 
     private func screen<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
@@ -136,6 +149,7 @@ struct TodayView: View {
     let week: Week
     let request: PlanRequest
     let profile: Profile
+    let onAsk: (() -> Void)?
 
     private var eaten: Macros {
         week.meals[week.todayIndex].filter(\.eaten).reduce(into: Macros()) { sum, item in
@@ -150,6 +164,7 @@ struct TodayView: View {
     var body: some View {
         Page {
             Title("Today")
+            AskButton(onAsk: onAsk)
             VStack(alignment: .leading, spacing: 10) {
                 Text("Left for today").font(.headline)
                 left("Calories", request.targets.calories, eaten.cal, unit: "")
@@ -185,6 +200,7 @@ struct TodayView: View {
 struct PlanView: View {
     let week: Week
     let request: PlanRequest
+    let onAsk: (() -> Void)?
     let onNewWeek: () -> Void
     @State private var asking = false
 
@@ -192,6 +208,7 @@ struct PlanView: View {
         let misses = request.misses(week.days)
         Page {
             Title("Your week")
+            AskButton(onAsk: onAsk)
             if !misses.isEmpty {
                 Card {
                     Text("Good to know").font(.headline)
@@ -301,7 +318,7 @@ private struct SwapSheet: View {
                 Title("Swap \(week.days[ref].title)")
                 Note("Now: \(week.days[ref].macros.line)")
                 if let others = options?.first?.changed.filter({ $0 != ref }), !others.isEmpty {
-                    Text("This dish is cooked once for more than one meal. Swapping it also changes \(names(others)).")
+                    Text("This dish is cooked once for more than one meal. Swapping it also changes \(week.names(others)).")
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if let options, options.isEmpty {
@@ -334,14 +351,5 @@ private struct SwapSheet: View {
             options = week.data.swaps(for: ref, in: week.days, request: request, locked: week.locked)
         }
         .alert("That could not be saved. Try again.", isPresented: $failed) {}
-    }
-
-    private func names(_ refs: [MealRef]) -> String {
-        refs.map { ref in
-            let meal = ref.slot.title.lowercased()
-            let day = Day.name(week.saved[ref.day].date, today: week.today)
-            return ["Today", "Tomorrow"].contains(day) ? "\(day.lowercased())'s \(meal)" : "\(meal) on \(day)"
-        }
-            .formatted(.list(type: .and))
     }
 }
