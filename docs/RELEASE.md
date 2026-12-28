@@ -1,5 +1,15 @@
 # Release checklist
 
+## Web app
+
+The web app needs no paid account. The iPhone list below is parked until the App Store is worth the cost.
+
+- [ ] Set a monthly spending limit in the Claude Console, since anyone with the link can use the assistant
+- [ ] `cd server && npm run deploy`
+- [ ] Open the link on an iPhone, add it to the home screen, and try it with the internet off
+- [ ] Add a contact email to `docs/PRIVACY.md` and the Privacy page before sharing the link widely
+- [ ] The clinician review and the 22 recipes below count for the web app too
+
 ## Needs a person
 
 - [ ] A clinician or dietitian fills in `docs/CLINICIAN_REVIEW.md`, and changes are made

@@ -300,6 +300,18 @@ The server is in `server/`, a Cloudflare Worker that asks Claude Haiku 5.5. It h
 
 Status: online for testing. Debug builds use the server. UI tests use a practice version that knows a few words and sends nothing. App Store builds hide the assistant until the list in `docs/RELEASE.md` is done.
 
+## 9c. Web app
+
+The same app for the browser, in `web/`. It can be installed from the browser and works offline after the first visit.
+
+- Same rules, screens and food data as the iPhone app. `web/src/core/` is `DietCore` in JavaScript, and tests compare it with answers made by the Swift code, down to the same week for the same seed.
+- A person behind a gate can not open a page with numbers, not even by typing its address.
+- All data stays in the browser. The person can save a copy, open it on another device, or delete everything.
+- An opened copy is checked field by field. Safety gates run on it like on any other answers.
+- Timers only ring while the app is open, since a web page can not ring on a locked phone. The screen is kept on until they end.
+- On an iPhone the home screen app has its own data, so the first page says to install it before filling in the form.
+- The assistant works as in section 9b. The server only takes questions from its own site, and allows 40 a minute for everyone together.
+
 ## 10. Screens
 
 | Screen | Shows |

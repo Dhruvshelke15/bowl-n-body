@@ -12,3 +12,13 @@ enabled = false
 name = "LIMIT"
 namespace_id = "1001"
 simple = { limit = 10, period = 60 }
+
+# 40 requests a minute for everyone together, so a stranger can not run up the bill fast
+[[ratelimits]]
+name = "LIMIT_ALL"
+namespace_id = "1002"
+simple = { limit = 40, period = 60 }
+
+# The web app. Files are served first, and everything else goes to index.js
+[assets]
+directory = "../web/dist"

@@ -18,7 +18,10 @@ Read `docs/SPEC.md` before writing code. It has the rules, screens, data model a
 | `BowlNBody/` | The app. SwiftUI screens and SwiftData storage |
 | `BowlNBodyUITests/` | UI tests. One for each safety gate, plus accessibility |
 | `DietCore/` | Safety gates, math, food data, form checks, the meal planner and the grocery list |
-| `server/` | The assistant server. Run `npm test` there. The API key goes in `.dev.vars` on the Mac, never in git |
+| `web/` | The web app, which can be installed from the browser. Preact and Vite. `npm run dev` to try it, `npm test` for the logic, `npm run test:ui` for the browser tests (add `BROWSER=webkit` for the Safari engine) |
+| `web/src/core/` | `DietCore` in JavaScript. Both must give the same answers, so change them together |
+| `tools/parity/` | Writes `web/test/swift.json` from `DietCore`. Run it after any change to the rules or the food data |
+| `server/` | The assistant server, which also hosts the web app. `npm run deploy` builds and publishes both. Run `npm test` there. The API key goes in `.dev.vars` on the Mac, never in git |
 | `data/foods.json` | 66 foods, macros per 100 g, tags, allowed diets, US prices |
 | `data/recipes.json` | 62 recipes with grams, steps, safety notes and computed macros |
 | `data/test_vectors.json` | 15 cases the Swift math must match exactly |

@@ -7,3 +7,6 @@ __pycache__/
 node_modules/
 .wrangler/
 .dev.vars
+
+# Web app
+web/dist/

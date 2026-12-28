@@ -11,7 +11,7 @@ const question = {
 const empty = { day: null, slot: null, recipeIds: [], diet: null, skipFoods: [], allowFoods: [], cookMinutes: null, monthlyBudget: null, aim: null }
 
 // Runs the server with a fake Claude. Gives the answer and what would have been sent
-async function ask({ body = question, reply, stop = "end_turn", status = 200, allowed = true, path = "/ask", method = "POST" }) {
+async function ask({ body = question, reply, stop = "end_turn", status = 200, allowed = true, allowedAll = true, origin, path = "/ask", method = "POST" }) {
   const sent = []
   const fake = async (url, init) => {
     sent.push(JSON.parse(init.body))
@@ -20,8 +20,8 @@ async function ask({ body = question, reply, stop = "end_turn", status = 200, al
       usage: { input_tokens: 1, output_tokens: 1 },
       content: [{ type: "thinking", thinking: "", signature: "x" }, ...(reply ? [{ type: "text", text: typeof reply === "string" ? reply : JSON.stringify(reply) }] : [])] })
   }
-  const request = new Request("https://x" + path, { method, body: method === "POST" ? (typeof body === "string" ? body : JSON.stringify(body)) : undefined })
-  const response = await handle(request, { ANTHROPIC_API_KEY: "test", LIMIT: { limit: async () => ({ success: allowed }) } }, fake)
+  const request = new Request("https://x" + path, { method, headers: origin ? { origin } : {}, body: method === "POST" ? (typeof body === "string" ? body : JSON.stringify(body)) : undefined })
+  const response = await handle(request, { ANTHROPIC_API_KEY: "test", LIMIT: { limit: async () => ({ success: allowed }) }, LIMIT_ALL: { limit: async () => ({ success: allowedAll }) } }, fake)
   return { status: response.status, body: await response.json(), sent }
 }
 
@@ -62,4 +62,13 @@ test("failures give a plain error and log no words", async (t) => {
     assert.deepEqual(body, { error: "no answer" })
   }
   assert.ok(!JSON.stringify(log.mock.calls.map((c) => c.arguments)).includes("vegan"))
+})
+
+test("other web sites and too many people at once are stopped before Claude is asked", async () => {
+  for (const [options, status] of [[{ origin: "https://other.example" }, 403], [{ origin: "null" }, 403], [{ allowedAll: false }, 429]]) {
+    const result = await ask({ ...options, reply: { message: "Hi", action: null } })
+    assert.equal(result.status, status)
+    assert.equal(result.sent.length, 0)
+  }
+  assert.equal((await ask({ origin: "https://x", reply: { message: "Hi", action: null } })).status, 200)
 })

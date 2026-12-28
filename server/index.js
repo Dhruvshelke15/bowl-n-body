@@ -78,10 +78,14 @@ export async function handle(request, env, fetch) {
   if (new URL(request.url).pathname !== "/ask") return answer(404, { error: "not found" })
   if (request.method !== "POST") return answer(405, { error: "use POST" })
 
-  // ponytail: a limit per network address and the spending cap are the only guards, so a stranger could still use up
-  // the cap. Add App Attest before the App Store, so only the real app gets in
-  const { success } = await env.LIMIT.limit({ key: request.headers.get("cf-connecting-ip") ?? "none" })
-  if (!success) return answer(429, { error: "too many requests" })
+  // Browsers always name the site a request comes from, so other sites can not use this one
+  const origin = request.headers.get("origin")
+  if (origin && origin !== new URL(request.url).origin) return answer(403, { error: "wrong site" })
+
+  // ponytail: these limits and the spending cap are the only guards, so a stranger could still use up the cap.
+  // Add an access code or a daily limit if that happens
+  const mine = await env.LIMIT.limit({ key: request.headers.get("cf-connecting-ip") ?? "none" })
+  if (!mine.success || !(await env.LIMIT_ALL.limit({ key: "all" })).success) return answer(429, { error: "too many requests" })
 
   const text = await request.text()
   if (text.length > 100_000) return answer(413, { error: "too long" })
