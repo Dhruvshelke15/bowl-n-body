@@ -60,7 +60,7 @@ const Welcome = ({ d, set }) => {
   return (
     <Page title="Bowl n Body">
       <p>Meals that fit you.</p>
-      {!state.profile && <InstallCard first />}
+      {!state.profile && <InstallCard />}
       <Card><Field label="Your name (optional)" mode="text" value={d.name} maxLength="60" onInput={(name) => set({ name })} /></Card>
       <Card>
         <p>Your answers stay on this device.</p>

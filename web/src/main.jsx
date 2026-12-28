@@ -7,6 +7,7 @@ import { bundled } from "./food-data.js"
 import { Form } from "./form.jsx"
 import { Gate, Help } from "./gates.jsx"
 import { EditFood, Grocery } from "./grocery.jsx"
+import { InstallPopup } from "./install.jsx"
 import { requestOf, resultOf } from "./person.js"
 import { CHOICE_TEXT, SLOT_NAMES, and, replaceWeek, weekOf } from "./plan.js"
 import { freshSeed, runJob } from "./planning.js"
@@ -59,6 +60,7 @@ function Root() {
       {unsaved && <div class="banner"><p role="alert" class="problem">That could not be saved. Try again.</p></div>}
       {update && <div class="banner"><Card><p>A new version is ready.</p><button class="tonal" onClick={update}>Update now</button></Card></div>}
       <TimerBanner />
+      <InstallPopup />
       {screenFor(route[0], route.slice(1), { state, today, data })}
     </App.Provider>
   )

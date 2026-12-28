@@ -99,7 +99,7 @@ export const Stepper = ({ label, name, value, min, max, step = 1, onChange }) =>
   </div>
 )
 
-export function Confirm({ title, text, yes, danger, onYes, onClose }) {
+export function Confirm({ title, text, children, yes, no = "Cancel", danger, onYes, onClose }) {
   const box = useRef(), id = useId()
   useEffect(() => { box.current.showModal() }, [])
   return (
@@ -107,8 +107,9 @@ export function Confirm({ title, text, yes, danger, onYes, onClose }) {
       <div>
         <h2 id={id}>{title}</h2>
         {text && <p>{text}</p>}
-        <button class={danger ? "tonal danger" : "filled"} onClick={() => { box.current.close(); onYes() }}>{yes}</button>
-        <button class="plain center danger" style="color: inherit" onClick={() => box.current.close()}>Cancel</button>
+        {children}
+        {yes && <button class={danger ? "tonal danger" : "filled"} onClick={() => { box.current.close(); onYes() }}>{yes}</button>}
+        <button class="plain center danger" style="color: inherit" onClick={() => box.current.close()}>{no}</button>
       </div>
     </dialog>
   )

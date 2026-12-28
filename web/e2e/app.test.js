@@ -295,6 +295,24 @@ describe("the app", { concurrency: 4 }, () => {
     }), start)
   })
 
+  test("the install popup shows once, with steps on iPhone and a button elsewhere", async () => {
+    const phone = await open({ userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)" })
+    await phone.getByRole("dialog").getByText("Add to Home Screen").waitFor()
+    await phone.getByRole("button", { name: "Got it" }).click()
+    await phone.reload()
+    await title(phone, "Bowl n Body")
+    assert.equal(await phone.getByRole("dialog").count(), 0)
+
+    const page = await open()
+    await title(page, "Bowl n Body")
+    assert.equal(await page.getByRole("dialog").count(), 0)
+    await page.evaluate(() => dispatchEvent(Object.assign(new Event("beforeinstallprompt"), { prompt: () => { window.asked = true } })))
+    await page.getByRole("dialog").getByRole("button", { name: "Install" }).click()
+    assert.ok(await page.evaluate(() => window.asked))
+    await page.getByRole("dialog").waitFor({ state: "detached" })
+    assert.deepEqual([...phone.errors, ...page.errors], [])
+  })
+
   test("two open tabs do not undo each other", async () => {
     const page = await ready(), other = await page.context().newPage()
     await other.goto(url)
